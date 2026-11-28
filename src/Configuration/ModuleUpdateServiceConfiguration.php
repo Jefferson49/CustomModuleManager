@@ -156,6 +156,7 @@ class ModuleUpdateServiceConfiguration
         '_gustine-history22_'                =>  ['update_service' => 'GithubModuleUpdate',   'params' => ['repository' => 'gustine/gustine-history22', 'no_release' => true, 'default_branch' => 'master', self::CATEGORY => self::CATEGORY_FACT]],
 
         '_hh-change-log_'                    =>  ['update_service' => 'GithubModuleUpdate',   'params' => ['repository' => 'hartenthaler/hh-change-log', self::CATEGORY => self::CATEGORY_FRONTEND_TAB]],
+        '_histoire-du-jour_'                 =>  ['update_service' => 'GithubModuleUpdate',   'params' => ['repository' => 'julienmayeur/webtrees-story-of-the-day', 'tag_prefix' => 'v', self::CATEGORY => self::CATEGORY_FRONTEND]],
         '_hh_courtship_radius_'              =>  ['update_service' => 'GithubModuleUpdate',   'params' => ['repository' => 'hartenthaler/hh-courtship-radius', 'tag_prefix' => 'v', self::CATEGORY => self::CATEGORY_CHARTS]],
         '_hh_exid_'                          =>  ['update_service' => 'GithubModuleUpdate',   'params' => ['repository' => 'hartenthaler/hh_exid', 'tag_prefix' => 'v', self::CATEGORY => self::CATEGORY_GEDCOM]],
         '_hh_extended_family_'               =>  ['update_service' => 'GithubModuleUpdate',   'params' => ['repository' => 'hartenthaler/hh_extended_family', 'tag_prefix' => 'v', self::CATEGORY => self::CATEGORY_FRONTEND_TAB]],
