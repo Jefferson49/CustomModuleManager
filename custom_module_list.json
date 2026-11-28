@@ -784,30 +784,6 @@
             {
                 "version": "2.0.6",
                 "time": "2026-11-16",
-                "name": "elysch/webtrees-mitalteli-chart-family-book",
-                "description": "A chart of an individual\u2019s ancestors and descendants, as a family book (enhanced with marriages, images, and more).",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_mitalteli-chart-family-book_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "elysch/webtrees-mitalteli-chart-family-book",
-                            "category": "charts",
-                            "title": "Enhanced family book",
-                            "description": "A chart of an individual\u2019s ancestors and descendants, as a family book (enhanced with marriages, images, and more)."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "elysch"
-                    }
-                ]
-            },
-            {
-                "version": "2.0.3",
-                "time": "2026-06-17",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -895,30 +871,6 @@
             {
                 "version": "4.3.1",
                 "time": "2026-11-15",
-                "name": "elysch/webtrees-mitalteli-show-xref",
-                "description": "A sidebar to show XREF and UID values.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_mitalteli-show-xref_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "elysch/webtrees-mitalteli-show-xref",
-                            "category": "frontend_sidebar",
-                            "title": "XREF and UID values module.",
-                            "description": "A sidebar to show XREF and UID values."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "elysch"
-                    }
-                ]
-            },
-            {
-                "version": "4.2.1",
-                "time": "2026-06-18",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
