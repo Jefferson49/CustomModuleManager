@@ -100,6 +100,7 @@ class CustomModuleUpdatePage implements RequestHandlerInterface
             'version_selected'                                => $version_selected,
             CustomModuleManager::PREF_MODULES_TO_SHOW         => $custom_module_manager->getPreference(CustomModuleManager::PREF_MODULES_TO_SHOW, CustomModuleManager::PREF_SHOW_ALL),
             CustomModuleManager::PREF_SHOW_COLUMN_DESCR       => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_DESCR, '1')),
+            CustomModuleManager::PREF_SHOW_COLUMN_FOLDER      => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_FOLDER, '1')),
             CustomModuleManager::PREF_SHOW_COLUMN_CATEGORY    => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_CATEGORY, '1')),
             CustomModuleManager::PREF_SHOW_COLUMN_DATE_ADDED  => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_DATE_ADDED, '1')),
             CustomModuleManager::PREF_SHOW_COLUMN_UPD_SERV    => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_UPD_SERV, '1')),

@@ -12,6 +12,7 @@ use Fisharebest\Webtrees\Session;
 use Fisharebest\Webtrees\View;
 use Fisharebest\Webtrees\Webtrees;
 use Illuminate\Support\Collection as IllluminateCollection;
+use Jefferson49\Webtrees\Helpers\ClassName;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleCompatibility;
@@ -40,6 +41,7 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInforma
  * @var bool                             $fetch_latest
  * @var string                           $modules_to_show
  * @var bool                             $show_column_description
+ * @var bool                             $show_column_folder
  * @var bool                             $show_column_category
  * @var bool                             $show_column_date_added
  * @var bool                             $show_column_compatibility
@@ -54,12 +56,6 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInforma
  * @var string                           $module_name_selected
  */
 
-// ControlPanel class
-if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
-    $control_panel = \Fisharebest\Webtrees\Http\Controllers\ControlPanel::class;
-} else {
-    $control_panel = \Fisharebest\Webtrees\Http\RequestHandlers\ControlPanel::class;
-}
 
 // Class for module update table
 if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
@@ -69,7 +65,7 @@ if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
 }
 
 // Configuration of module update table
-$sort_column = 7;
+$sort_column = 6;
 
 // Title
 $data_colums[] = ['type' => 'html'];
@@ -81,7 +77,10 @@ if ($show_column_description) {
 }
 
 // Folder
-$data_colums[] = null;
+if ($show_column_folder) {
+    $data_colums[] = null;
+    $sort_column++;
+}
 
 // Category
 if ($show_column_category) {
@@ -142,7 +141,7 @@ $order = [[$sort_column, 'desc']];
 ?>
 
 <?= view('components/breadcrumbs', ['links' => [
-    route($control_panel) => MoreI18N::xlate('Control panel'),
+    route(ClassName::get(ClassName::CONTROL_PANEL)) => MoreI18N::xlate('Control panel'),
     $custom_module_manager->getConfigLink() => $custom_module_manager->title(),
     $title
     ]]) ?>
@@ -218,7 +217,9 @@ $order = [[$sort_column, 'desc']];
                     <?php if ($show_column_description) : ?>
                         <th><?= MoreI18N::xlate('Description') ?></th>
                     <?php endif ?>
-                    <th><?= I18N::translate('Folder (within modules_v4)') ?></th>
+                    <?php if ($show_column_folder) : ?>
+                        <th><?= I18N::translate('Folder (within modules_v4)') ?></th>
+                    <?php endif ?>
                     <?php if ($show_column_category) : ?>
                         <th><?= MoreI18N::xlate('Category') ?></th>
                     <?php endif ?>
@@ -353,9 +354,11 @@ $order = [[$sort_column, 'desc']];
                         <?php endif ?>
 
                         <!-- Folder -->
-                        <td data-sort="<?= e($installation_folder) ?>">
-                            <?= e($installation_folder) ?>
-                        </td>
+                        <?php if ($show_column_folder) : ?>
+                            <td data-sort="<?= e($installation_folder) ?>">
+                                <?= e($installation_folder) ?>
+                            </td>
+                        <?php endif ?>
 
                         <!--Category -->
                         <?php if ($show_column_category) : ?>

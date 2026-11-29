@@ -145,6 +145,8 @@ class CustomModuleManager extends AbstractModule implements
     public const PREF_SHOW_COLUMN_UPD_SERV    = 'show_column_update_service';
     public const PREF_SHOW_COLUMN_DOWNLOADS   = 'show_column_downloads';
     public const PREF_SHOW_COLUMN_SELECT_VERS = 'show_column_select_version';
+    public const PREF_SHOW_COLUMN_FOLDER      = 'show_column_folder';
+
     public const PREF_TABLE_LAYOUT            = 'table_layout';
     public const PREF_VESTA_CONFIRMED         = 'vesta_confirmed';
     public const PREF_COMP_WEBTREES_VERSION   = 'webtrees_version';

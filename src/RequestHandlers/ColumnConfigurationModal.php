@@ -61,6 +61,7 @@ class ColumnConfigurationModal implements RequestHandlerInterface
         return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::modals/column_configuration', [
             'title'                                           => I18N::translate('Configure columns and table layout'),
             CustomModuleManager::PREF_SHOW_COLUMN_DESCR       => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_DESCR, '1')),
+            CustomModuleManager::PREF_SHOW_COLUMN_FOLDER      => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_FOLDER, '1')),
             CustomModuleManager::PREF_SHOW_COLUMN_CATEGORY    => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_CATEGORY, '1')),
             CustomModuleManager::PREF_SHOW_COLUMN_DATE_ADDED  => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_DATE_ADDED, '1')),
             CustomModuleManager::PREF_SHOW_COLUMN_UPD_SERV    => boolval($custom_module_manager->getPreference(CustomModuleManager::PREF_SHOW_COLUMN_UPD_SERV, '1')),

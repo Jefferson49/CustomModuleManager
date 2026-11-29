@@ -50,6 +50,7 @@ class ColumnConfigurationAction implements RequestHandlerInterface
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         $show_column_description    = Validator::parsedBody($request)->boolean(CustomModuleManager::PREF_SHOW_COLUMN_DESCR, false);
+        $show_column_folder         = Validator::parsedBody($request)->boolean(CustomModuleManager::PREF_SHOW_COLUMN_FOLDER, false);
         $show_column_category       = Validator::parsedBody($request)->boolean(CustomModuleManager::PREF_SHOW_COLUMN_CATEGORY, false);
         $show_column_date_added     = Validator::parsedBody($request)->boolean(CustomModuleManager::PREF_SHOW_COLUMN_DATE_ADDED, false);
         $show_column_update_service = Validator::parsedBody($request)->boolean(CustomModuleManager::PREF_SHOW_COLUMN_UPD_SERV, false);
@@ -72,6 +73,7 @@ class ColumnConfigurationAction implements RequestHandlerInterface
         $custom_module_manager = Registry::container()->get(CustomModuleManager::class);
 
         $custom_module_manager->setPreference(CustomModuleManager::PREF_SHOW_COLUMN_DESCR, $show_column_description ? '1' : '0');
+        $custom_module_manager->setPreference(CustomModuleManager::PREF_SHOW_COLUMN_FOLDER, $show_column_folder ? '1' : '0');
         $custom_module_manager->setPreference(CustomModuleManager::PREF_SHOW_COLUMN_CATEGORY, $show_column_category ? '1' : '0');
         $custom_module_manager->setPreference(CustomModuleManager::PREF_SHOW_COLUMN_DATE_ADDED, $show_column_date_added ? '1' : '0');
         $custom_module_manager->setPreference(CustomModuleManager::PREF_SHOW_COLUMN_UPD_SERV, $show_column_update_service ? '1' : '0');

@@ -10,6 +10,7 @@ use function view;
 /**
  * @var string $title
  * @var bool   $show_column_description
+ * @var bool   $show_column_folder
  * @var bool   $show_column_category
  * @var bool   $show_column_date_added
  * @var bool   $show_column_update_service
@@ -32,6 +33,14 @@ use function view;
             </legend>
             <div class="col-sm-9 wt-page-options-value">
                 <?= view('components/checkbox', ['label' => MoreI18N::xlate('Show'), 'name' => CustomModuleManager::PREF_SHOW_COLUMN_DESCR, 'checked' => $show_column_description]) ?>
+            </div>
+        </fieldset>
+        <fieldset class="row">
+            <legend class="col-sm-3 col-form-label wt-page-options-label">
+                <?= I18N::translate('Folder') ?>
+            </legend>
+            <div class="col-sm-9 wt-page-options-value">
+                <?= view('components/checkbox', ['label' => MoreI18N::xlate('Show'), 'name' => CustomModuleManager::PREF_SHOW_COLUMN_FOLDER, 'checked' => $show_column_folder]) ?>
             </div>
         </fieldset>
         <fieldset class="row">
