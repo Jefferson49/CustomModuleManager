@@ -584,8 +584,8 @@
         ],
         "bschwede/linkenhancer": [
             {
-                "version": "1.7.0",
-                "time": "2026-10-28",
+                "version": "1.8.0",
+                "time": "2026-11-28",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0",
                     "elysch/webtrees-mitalteli-misc-features": "*"
@@ -2586,6 +2586,40 @@
                 ]
             }
         ],
+        "julienmayeur/webtrees-story-of-the-day": [
+            {
+                "version": "1.2.0",
+                "time": "2026-06-28",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2.6 || >=2.3.0"
+                },
+                "name": "julienmayeur/webtrees-story-of-the-day",
+                "description": "Feature a person from native webtrees stories and notes each day.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_story-of-the-day_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "julienmayeur/webtrees-story-of-the-day",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Story of the day",
+                            "description": "Discover a person through their stories and notes."
+                        },
+                        "date_added": "2026-11-29"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "authors": [
+                    {
+                        "name": "Julien Mayeur"
+                    }
+                ],
+                "type": "webtrees-module"
+            }
+        ],
         "justcarmen/webtrees-fancy-imagebar": [
             {
                 "version": "2.4.2",
@@ -4242,9 +4276,7 @@
         "thobgg/api4webtrees": [
             {
                 "version": "1.30.0",
-                "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
-                },
+                "time": "2026-11-24",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
@@ -4266,6 +4298,54 @@
                         "name": "Thomas Bugge"
                     }
                 ]
+            }
+        ],
+        "thobgg/dna4webtrees": [
+            {
+                "version": "0.23.1",
+                "time": "2026-11-29",
+                "name": "thobgg/dna4webtrees",
+                "description": "webtrees custom module: inheritance lines for Y-DNA, mtDNA and X-DNA",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_dna4webtrees_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "thobgg/dna4webtrees",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "dna4webtrees",
+                            "description": "webtrees custom module: inheritance lines for Y-DNA, mtDNA and X-DNA"
+                        },
+                        "date_added": "2026-11-29"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Thomas Bugge"
+                    }
+                ],
+                "require": {
+                    "php": "^8.3"
+                },
+                "require-dev": {
+                    "phpunit/phpunit": "^11.0"
+                },
+                "license": "GPL-3.0-or-later",
+                "type": "webtrees-module",
+                "autoload": {
+                    "psr-4": {
+                        "Dna4Webtrees\\": "src/"
+                    }
+                },
+                "autoload-dev": {
+                    "psr-4": {
+                        "Dna4Webtrees\\Tests\\": "tests/"
+                    }
+                },
+                "scripts": {
+                    "test": "@php vendor/bin/phpunit"
+                }
             }
         ],
         "thobgg/ofb4webtrees": [
