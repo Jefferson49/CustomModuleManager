@@ -191,7 +191,7 @@ class ModuleUpdateServiceConfiguration
             }
         }
         // Try to load the configuration from a local custom module list
-        if (empty(self::$module_update_service_config)) {
+        if (!isset($json_config)) {
             try {
                 $json_config = self::getLocalCustomModuleList();
             }
