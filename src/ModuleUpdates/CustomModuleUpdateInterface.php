@@ -32,7 +32,6 @@ declare(strict_types=1);
 namespace Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates;
 
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
-use Illuminate\Support\Collection;
 use Jefferson49\Webtrees\Exceptions\HostingPlatformCommunicationError;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleCompatibility;
@@ -118,13 +117,6 @@ interface CustomModuleUpdateInterface
      * @return string
      */
     public function getUnzipFolder(): string;
-
-    /**
-     * A collection of folder names within the module, which shall be cleaned after an upgrade
-     *
-     * @return Collection<int,string>
-     */
-    public function getFoldersToClean(): Collection;
 
     /**
      * Get a list of all module names, which are needed to perform updates with this update service

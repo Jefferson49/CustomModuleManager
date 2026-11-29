@@ -172,7 +172,6 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
             $zip_file         = Webtrees::ROOT_DIR . self::ZIP_FILENAME;
             $module_names     = $this->module_update_service->getModuleNamesToUpdate();
             $unzip_folder     = $this->module_update_service->getUnzipFolder();
-            $folders_to_clean = $this->module_update_service->getFoldersToClean();
         }
 
         switch ($step) {
@@ -192,7 +191,7 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                 return $this->wizardStepUnzip($zip_file, $unzip_folder);
 
             case self::STEP_COPY:
-                return $this->wizardStepCopyAndCleanUp($module_names, $zip_file, $folders_to_clean, $action);
+                return $this->wizardStepCopyAndCleanUp($module_names, $zip_file, $action);
 
             case self::STEP_ROLLBACK:
                 return $this->wizardStepRollback($module_names, CustomModuleManager::ACTION_UPDATE, $error_message);
@@ -415,7 +414,6 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
     /**
      * @param array                  $module_names         A list with all module names, which shall be updated
      * @param string                 $zip_file             The ZIP file name
-     * @param Collection<int,string> $folders_to_clean     A collection of folder names within the module, which shall be cleaned
      * @param string                 $action               The action to be performed, i.e. update or install
      *
      * @return ResponseInterface
@@ -423,7 +421,6 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
     private function wizardStepCopyAndCleanUp(
         array      $module_names,
         string     $zip_file,
-        Collection $folders_to_clean = new Collection([]),
         string     $action = CustomModuleManager::ACTION_UPDATE
     ): ResponseInterface {
 
@@ -478,10 +475,6 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
         }
 
         $this->maintenance_mode_service->online();
-
-        // While we have time, clean up any old files.
-        $files_to_keep = $this->customModuleZipContents($zip_file);
-        $this->webtrees_upgrade_service->cleanFiles($destination_filesystem, $folders_to_clean, $files_to_keep);
 
         //If the module has just been installed, we can immediately test (i.e. load the code) and rollback in case of errors
         if ($action === CustomModuleManager::ACTION_INSTALL) {

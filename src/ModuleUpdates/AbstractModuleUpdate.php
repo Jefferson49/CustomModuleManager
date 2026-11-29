@@ -301,16 +301,6 @@ abstract class AbstractModuleUpdate
     }
 
     /**
-     * A collection of folder names within the module, which shall be cleaned after an upgrade
-     *
-     * @return Collection<int,string>
-     */
-    public function getFoldersToClean(): Collection
-    {
-        return new Collection([]);
-    }
-
-    /**
      * Get the folder, into which the module zip-file shalled be unzipped
      *
      * @return string
