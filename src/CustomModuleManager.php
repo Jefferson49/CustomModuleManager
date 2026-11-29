@@ -64,7 +64,6 @@ use Jefferson49\Webtrees\Helpers\Functions;
 use Jefferson49\Webtrees\Helpers\GithubService;
 use Jefferson49\Webtrees\Http\Middleware\RequireHttpPostMethod;
 use Jefferson49\Webtrees\Log\CustomModuleLogInterface;
-use Jefferson49\Webtrees\Module\CustomModuleManager\Configuration\DefaultTitlesAndDescriptions;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Configuration\ModuleUpdateServiceConfiguration;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Factories\CustomModuleUpdateFactory;
 use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\CodebergModuleUpdate;
@@ -72,7 +71,6 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\GithubModuleUp
 use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\PlatformModuleUpdate;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ColumnConfigurationAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ColumnConfigurationModal;
-use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleActivateAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleUpdateAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleUpdatePage;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\IgnoreUpdateAction;
@@ -207,9 +205,6 @@ class CustomModuleManager extends AbstractModule implements
 
     //Switch to generate new default titles and description (in class DefaultTitlesAndDescriptions.php)
     public const GENERATE_DEFAULT_TITLES_AND_DESCRIPTIONS = false;
-
-    //Switch to generate a JSON file with the custom module update configuration (in module_update_service_configuration.json)
-    public const GENERATE_CUSTOM_MODULE_UPDATE_CONFIG = false;
 
     //Switch to generate a JSON file with the custom module list
     public const GENERATE_CUSTOM_MODULE_LIST = false;
@@ -390,16 +385,11 @@ class CustomModuleManager extends AbstractModule implements
     public function getAdminAction(ServerRequestInterface $request): ResponseInterface
     {
         //Before generating configuration files, we need to initialize the configuration
-        $config = self::getConfig();
+        $config = ModuleUpdateServiceConfiguration::getModuleUpdateServiceConfig();
 
         //If the corresponding switch is turned on, we generate default titles and descriptions
         if (self::GENERATE_DEFAULT_TITLES_AND_DESCRIPTIONS) {
             self::generateDefaultTitlesAndDescriptions();
-        }
-
-        //If the corresponding switch is turned on, we generate a JSON file for custom module update configuration
-        if (self::GENERATE_CUSTOM_MODULE_UPDATE_CONFIG) {
-            self::generateModuleUpdateServiceConfig();
         }
 
         //If the corresponding switch is turned on, we generate a JSON file for the custom module list
@@ -623,20 +613,20 @@ class CustomModuleManager extends AbstractModule implements
             }
         }
 
-        $json_file = __DIR__ . '/Configuration/DefaultTitlesAndDescriptions.php';
+        $file = __DIR__ . self::PATH_DEFAULT_TITLES_AND_DESCRIPTIONS;
 
         //Delete file if already existing
-        if (file_exists($json_file)) {
-            unlink($json_file);
+        if (file_exists($file)) {
+            unlink($file);
         }
 
         //Open stream
-        if (!$stream = fopen($json_file, "c")) {
-            throw new RuntimeException('Cannot open file: ' . $json_file);
+        if (!$stream = fopen($file, "c")) {
+            throw new RuntimeException('Cannot open file: ' . $file);
         }
 
         if (fwrite($stream, "<?php\n\n") === false) {
-            throw new RuntimeException('Cannot write to file: ' . $json_file);
+            throw new RuntimeException('Cannot write to file: ' . $file);
         }
 
         fwrite($stream, "declare(strict_types=1);\n\n");
@@ -679,39 +669,7 @@ class CustomModuleManager extends AbstractModule implements
     }
 
     /**
-     * Gemerate a JSON file from the module update service configuration
-     *
-     * @return void
-     */
-    public static function generateModuleUpdateServiceConfig(): void {
-
-        $json_file = __DIR__ . self::PATH_LOCAL_CONFIG;
-
-        //Delete file if already existing
-        if (file_exists($json_file)) {
-            unlink($json_file);
-        }
-
-        //Open stream
-        if (!$stream = fopen($json_file, "c")) {
-            throw new RuntimeException('Cannot open file: ' . $json_file);
-        }
-
-        //Create JSON from configuration
-        $json_config = json_encode(self::getConfig(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-
-        try {
-            fwrite($stream, $json_config);
-        }
-        catch (Throwable $th) {
-            throw new RuntimeException('Cannot write to file: ' . $json_file);
-        }
-
-        return;
-    }
-
-    /**
-     * Gemerate a custom module list in based on the Packagist API v2 JSON format
+     * Generate a custom module list based on the Packagist API v2 JSON format
      *
      * Documentation:     https://packagist.org/apidoc#get-package-data
      * Example JSON file: https://repo.packagist.org/p2/monolog/monolog.json
@@ -722,10 +680,8 @@ class CustomModuleManager extends AbstractModule implements
      */
     private function generateCustomModuleList(bool $replace_existing_versions = false): void {
 
-        //Load existing custom module list
-        $custom_module_list = self::readCustomModuleList();
-
-        $config = self::getConfig();
+        $custom_module_list = ModuleUpdateServiceConfiguration::getCustomModuleList();
+        $config             = ModuleUpdateServiceConfiguration::getModuleUpdateServiceConfig();
 
         $modified = false;
 
@@ -788,7 +744,7 @@ class CustomModuleManager extends AbstractModule implements
                 if (!isset($composer_json['time']) && in_array($module_update_service::NAME, [GithubModuleUpdate::NAME, CodebergModuleUpdate::NAME], true)) {
                     $release_info = $module_update_service->fetchReleasesInfoCached();
 
-                    if (isset($release_info['published_at']) && $release_info['tag'] === $tag) {
+                    if (isset($release_info['published_at']) && CustomModuleManager::versionCompare($module_name, $release_info['tag'], $tag) === 0) {
 
                         $dt = new DateTimeImmutable($release_info['published_at']);
                         $composer_json['time'] = $dt->format("Y-m-d");
@@ -823,7 +779,12 @@ class CustomModuleManager extends AbstractModule implements
                     }
                 }
 
-                $extra = ['module_name' => $module_name] + $config[$module_name];
+                // Remove conflicts from module configuration if they exist
+                if (isset($module_config['params']['conflicts'])) {
+                    unset($module_config['params']['conflicts']);
+                }
+
+                $extra = ['module_name' => $module_name] + $module_config;
                 $composer_json['extra'] = ['custom-module-manager' => $extra];
 
                 //Sort composer.json data
@@ -868,7 +829,7 @@ class CustomModuleManager extends AbstractModule implements
         $custom_module_list = self::readCustomModuleList();
         $modifed = false;
 
-        $config = self::getConfig();
+        $config = ModuleUpdateServiceConfiguration::getModuleUpdateServiceConfig();
 
         foreach ($config as $module_name => $module_config) {
 
@@ -926,7 +887,7 @@ class CustomModuleManager extends AbstractModule implements
         $custom_module_list = self::readCustomModuleList();
         $modifed = false;
 
-        $config = self::getConfig();
+        $config = ModuleUpdateServiceConfiguration::getModuleUpdateServiceConfig();
 
         foreach ($config as $module_name => $module_config) {
 
@@ -1019,53 +980,6 @@ class CustomModuleManager extends AbstractModule implements
 
         return;
 
-    }
-
-    /**
-     * Get the configuration
-     *
-     * @return array
-     */
-    private static function getConfig(): array {
-
-        // If the config is already available, take it
-        if (!empty(self::$configuration)) {
-            return self::$configuration;
-        }
-
-        //Get data from current a json file (either local or remote)
-        $config_from_file = ModuleUpdateServiceConfiguration::getModuleUpdateServiceConfig();
-
-        //Get the configuration from the code
-		$configuration = (array) ModuleUpdateServiceConfiguration::MODULE_UPDATE_SERVICE_CONFIG;
-
-        //Add titles and descriptions
-        $titles_all_languages = DefaultTitlesAndDescriptions::MODULE_TITLES;
-        $descriptions_all_languages = DefaultTitlesAndDescriptions::MODULE_DESCRIPTIONS;
-        $titles = json_decode($titles_all_languages[CustomModuleManager::DEFAULT_LANGUAGE], true);
-        $descriptions = json_decode($descriptions_all_languages[CustomModuleManager::DEFAULT_LANGUAGE], true);
-
-        foreach ($configuration as $module_name => $module_config) {
-            $configuration[$module_name]['params']['title']       = $titles[$module_name] ?? '';
-            $configuration[$module_name]['params']['description'] = $descriptions[$module_name] ?? '';
-        }
-
-        //Date added
-        foreach ($configuration as $module_name => $module_config) {
-
-            //If date added does not exist already, we insert the current date
-            if (!isset($config_from_file[$module_name]['date_added'])) {
-                $configuration[$module_name]['date_added'] = date("Y-m-d");
-            }
-            //Otherwise, we take the existing value
-            else {
-                $configuration[$module_name]['date_added'] = $config_from_file[$module_name]['date_added'];
-            }
-        }
-
-        self::$configuration = $configuration;
-
-        return $configuration;
     }
 
     /**
