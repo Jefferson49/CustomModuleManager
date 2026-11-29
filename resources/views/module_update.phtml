@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Jefferson49\Webtrees\Module\CustomModuleManager;
 
+use Fisharebest\Collection\Collection;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Session;
 use Fisharebest\Webtrees\View;
 use Fisharebest\Webtrees\Webtrees;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Collection as IllluminateCollection;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleCompatibility;
@@ -30,27 +31,27 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInforma
 
 
 /**
- * @var string              $title
- * @var CustomModuleManager $custom_module_manager
- * @var ModuleService       $module_service
- * @var Collection          $custom_modules
- * @var Collection          $themes
- * @var array               $module_names
- * @var bool                $fetch_latest
- * @var string              $modules_to_show
- * @var bool                $show_column_description
- * @var bool                $show_column_category
- * @var bool                $show_column_date_added
- * @var bool                $show_column_compatibility
- * @var bool                $show_column_update_service
- * @var bool                $show_column_downloads
- * @var bool                $show_column_select_version
- * @var bool                $show_column_downloads
- * @var string              $table_layout
- * @var bool                $vesta_confirmed
- * @var string              $webtrees_version
- * @var string              $version_selected
- * @var string              $module_name_selected
+ * @var string                           $title
+ * @var CustomModuleManager              $custom_module_manager
+ * @var ModuleService                    $module_service
+ * @var Collection|IllluminateCollection $custom_modules
+ * @var Collection|IllluminateCollection $themes
+ * @var array                            $module_names
+ * @var bool                             $fetch_latest
+ * @var string                           $modules_to_show
+ * @var bool                             $show_column_description
+ * @var bool                             $show_column_category
+ * @var bool                             $show_column_date_added
+ * @var bool                             $show_column_compatibility
+ * @var bool                             $show_column_update_service
+ * @var bool                             $show_column_downloads
+ * @var bool                             $show_column_select_version
+ * @var bool                             $show_column_downloads
+ * @var string                           $table_layout
+ * @var bool                             $vesta_confirmed
+ * @var string                           $webtrees_version
+ * @var string                           $version_selected
+ * @var string                           $module_name_selected
  */
 
 // ControlPanel class
