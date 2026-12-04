@@ -1341,8 +1341,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.15",
-                "time": "2026-09-27",
+                "version": "2.2.6.17",
+                "time": "2026-12-03",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -2884,8 +2884,8 @@
         ],
         "magicsunday/webtrees-descendants-chart": [
             {
-                "version": "2.8.1",
-                "time": "2026-11-30",
+                "version": "2.8.2",
+                "time": "2026-12-01",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -2910,7 +2910,7 @@
                     "ext-dom": "*",
                     "ext-json": "*",
                     "fisharebest/webtrees": "~2.2.0",
-                    "magicsunday/webtrees-module-base": "^3.13.0",
+                    "magicsunday/webtrees-module-base": "^3.13.1",
                     "magicsunday/webtrees-module-installer-plugin": "^2.0"
                 },
                 "require-dev": {
@@ -3080,8 +3080,8 @@
         ],
         "magicsunday/webtrees-fan-chart": [
             {
-                "version": "3.9.1",
-                "time": "2026-11-30",
+                "version": "3.9.2",
+                "time": "2026-12-01",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3106,7 +3106,7 @@
                     "ext-dom": "*",
                     "ext-json": "*",
                     "fisharebest/webtrees": "~2.2.0",
-                    "magicsunday/webtrees-module-base": "^3.13.0",
+                    "magicsunday/webtrees-module-base": "^3.13.1",
                     "magicsunday/webtrees-module-installer-plugin": "^2.0"
                 },
                 "require-dev": {
@@ -3276,8 +3276,8 @@
         ],
         "magicsunday/webtrees-pedigree-chart": [
             {
-                "version": "2.9.2",
-                "time": "2026-11-30",
+                "version": "2.9.3",
+                "time": "2026-12-01",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3302,7 +3302,7 @@
                     "ext-dom": "*",
                     "ext-json": "*",
                     "fisharebest/webtrees": "~2.2.0",
-                    "magicsunday/webtrees-module-base": "^3.13.0",
+                    "magicsunday/webtrees-module-base": "^3.13.1",
                     "magicsunday/webtrees-module-installer-plugin": "^2.0"
                 },
                 "require-dev": {
