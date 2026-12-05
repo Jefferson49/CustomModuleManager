@@ -1908,11 +1908,8 @@
         ],
         "jefferson49/custommodulemanager": [
             {
-                "version": "3.0.0",
-                "time": "2026-07-21",
-                "conflict": {
-                    "fisharebest/webtrees": "<2.2.3"
-                },
+                "version": "3.1.0",
+                "time": "2026-12-05",
                 "name": "jefferson49/custommodulemanager",
                 "description": "A webtrees custom module to manage custom modules within webtrees",
                 "extra": {
@@ -1932,7 +1929,7 @@
                 "require": {
                     "php": ">=8.3",
                     "composer/semver": "=3.4.4",
-                    "jefferson49/webtrees-common": ">=1.4.82"
+                    "jefferson49/webtrees-common": ">=1.4.86"
                 },
                 "authors": [
                     {
