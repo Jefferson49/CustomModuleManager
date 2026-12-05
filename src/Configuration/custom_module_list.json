@@ -350,6 +350,9 @@
             {
                 "version": "1.0.0.5",
                 "time": "2026-09-07",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
                 "name": "ardhtu/finnish-historical-facts",
                 "description": "Historical facts (in Finnish) - p\u00e4\u00e4ministerit, presidentit, suuriruhtinaat ja kuninkaat",
                 "extra": {
@@ -581,8 +584,8 @@
         ],
         "bschwede/linkenhancer": [
             {
-                "version": "1.7.0",
-                "time": "2026-10-28",
+                "version": "1.8.0",
+                "time": "2026-11-28",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0",
                     "elysch/webtrees-mitalteli-misc-features": "*"
@@ -637,66 +640,6 @@
                 "version": "1.0.5",
                 "time": "2026-10-29",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.2"
-                },
-                "name": "schwendinger/webtrees-module-cronjob",
-                "description": "webtrees custom module: cron job scheduler service (time-based maintenance jobs with admin UI, run history and manual trigger)",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_cronjob_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "bschwede/wt-cronjob",
-                            "tag_prefix": "v",
-                            "category": "admin",
-                            "title": "Cron Job Scheduler",
-                            "description": "Schedule and monitor maintenance jobs: cron expressions, run history and manual trigger."
-                        },
-                        "date_added": "2026-09-21"
-                    }
-                },
-                "require": {
-                    "php": ">=8.3",
-                    "dragonmantank/cron-expression": "^3.4",
-                    "bschwede/wt-shared-libs": "^1.1.4"
-                },
-                "authors": [
-                    {
-                        "name": "Bernd Schwendinger",
-                        "homepage": "https://github.com/bschwede",
-                        "role": "Developer"
-                    }
-                ],
-                "homepage": "https://github.com/bschwede/wt-cronjob",
-                "support": {
-                    "issues": "https://github.com/bschwede/wt-cronjob/issues"
-                },
-                "type": "project",
-                "keywords": [
-                    "webtrees",
-                    "custom module"
-                ],
-                "license": "GPL-3.0-or-later",
-                "repositories": [
-                    {
-                        "type": "path",
-                        "url": "../wt-shared-libs",
-                        "options": {
-                            "symlink": false
-                        }
-                    }
-                ],
-                "config": {
-                    "platform": {
-                        "php": "8.3.0"
-                    },
-                    "prepend-autoloader": false
-                }
-            },
-            {
-                "version": "1.0.4",
-                "time": "2026-10-10",
-                "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
                 "name": "schwendinger/webtrees-module-cronjob",
@@ -704,7 +647,7 @@
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_cronjob_",
-                        "update_service": "GitHubModuleUpdate",
+                        "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "bschwede/wt-cronjob",
                             "tag_prefix": "v",
@@ -841,30 +784,6 @@
             {
                 "version": "2.0.6",
                 "time": "2026-11-16",
-                "name": "elysch/webtrees-mitalteli-chart-family-book",
-                "description": "A chart of an individual\u2019s ancestors and descendants, as a family book (enhanced with marriages, images, and more).",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_mitalteli-chart-family-book_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "elysch/webtrees-mitalteli-chart-family-book",
-                            "category": "charts",
-                            "title": "Enhanced family book",
-                            "description": "A chart of an individual\u2019s ancestors and descendants, as a family book (enhanced with marriages, images, and more)."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "elysch"
-                    }
-                ]
-            },
-            {
-                "version": "2.0.3",
-                "time": "2026-06-17",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -894,30 +813,6 @@
             {
                 "version": "1.2.0",
                 "time": "2026-11-15",
-                "name": "elysch/webtrees-mitalteli-misc-features",
-                "description": "Adds UID/UUID markdown links, extended birth/death place search, </br>COHABITATION marriage type, and more.</br></br><div class=\"markdown-alert\" dir=\"auto\">\ud83d\uded1<g-emoji class=\"g-emoji\" alias=\"warning\">\u26a0\ufe0f</g-emoji> Critical Performance Warning (Scalability Limits)</div><div class=\"markdown-alert markdown-alert-caution\" dir=\"auto\"><p class=\"markdown-alert-title\" dir=\"auto\"><svg data-component=\"Octicon\" class=\"octicon octicon-stop mr-2\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Caution</p><p dir=\"auto\"><strong>Severe Slowdowns on Large Trees (UID / _UID Searches)</strong>\n<code>webtrees</code> lacks database indexes on <code>UID</code> and <code>_UID</code> fields. Because of how the current database architecture is structured, there is no way to add manual indexes to mitigate the underlying performance bottleneck.</p>\n</div>",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_mitalteli-misc-features_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "elysch/webtrees-mitalteli-misc-features",
-                            "category": "gedcom",
-                            "title": "Mitalteli Misc Features",
-                            "description": "Adds UID/UUID markdown links, extended birth/death place search, </br>COHABITATION marriage type, and more.</br></br><div class=\"markdown-alert\" dir=\"auto\">\ud83d\uded1<g-emoji class=\"g-emoji\" alias=\"warning\">\u26a0\ufe0f</g-emoji> Critical Performance Warning (Scalability Limits)</div><div class=\"markdown-alert markdown-alert-caution\" dir=\"auto\"><p class=\"markdown-alert-title\" dir=\"auto\"><svg data-component=\"Octicon\" class=\"octicon octicon-stop mr-2\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Caution</p><p dir=\"auto\"><strong>Severe Slowdowns on Large Trees (UID / _UID Searches)</strong>\n<code>webtrees</code> lacks database indexes on <code>UID</code> and <code>_UID</code> fields. Because of how the current database architecture is structured, there is no way to add manual indexes to mitigate the underlying performance bottleneck.</p>\n</div>"
-                        },
-                        "date_added": "2026-05-31"
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "elysch"
-                    }
-                ]
-            },
-            {
-                "version": "1.1.0",
-                "time": "2026-06-17",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -976,30 +871,6 @@
             {
                 "version": "4.3.1",
                 "time": "2026-11-15",
-                "name": "elysch/webtrees-mitalteli-show-xref",
-                "description": "A sidebar to show XREF and UID values.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_mitalteli-show-xref_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "elysch/webtrees-mitalteli-show-xref",
-                            "category": "frontend_sidebar",
-                            "title": "XREF and UID values module.",
-                            "description": "A sidebar to show XREF and UID values."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "elysch"
-                    }
-                ]
-            },
-            {
-                "version": "4.2.1",
-                "time": "2026-06-18",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -1114,8 +985,8 @@
         ],
         "gregorwolf1973/webtrees-lebensbuehne": [
             {
-                "version": "1.15.0",
-                "time": "2026-11-15",
+                "version": "1.15.1",
+                "time": "2026-12-04",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -1470,8 +1341,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.15",
-                "time": "2026-09-27",
+                "version": "2.2.6.17",
+                "time": "2026-12-03",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -1599,13 +1470,13 @@
         ],
         "hartenthaler/hh_legal_notice": [
             {
-                "version": "2.2.6.10",
-                "time": "2026-09-26",
+                "version": "2.2.6.12",
+                "time": "2026-11-30",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
-                "name": "hartenthaler/hh_legal_notice",
-                "description": "Legal notice as a footer element for this site.",
+                "name": "hartenthaler/hh-legal-notice",
+                "description": "Adds a legal notice and privacy-policy page to webtrees.",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_hh_legal_notice_",
@@ -1624,7 +1495,12 @@
                     {
                         "name": "Hermann Hartenthaler"
                     }
-                ]
+                ],
+                "homepage": "https://github.com/hartenthaler/hh_legal_notice",
+                "support": {
+                    "issues": "https://github.com/hartenthaler/hh_legal_notice/issues"
+                },
+                "license": "GPL-3.0-or-later"
             }
         ],
         "hartenthaler/hh_occupation_standardizer": [
@@ -1690,6 +1566,7 @@
         "haylau-ronzo/enhanced-charts": [
             {
                 "version": "0.3.2",
+                "time": "2026-11-22",
                 "name": "haylau-ronzo/enhanced-charts",
                 "description": "A configurable tree home-page charts block with built-in chart wrappers plus a module-side Enhanced Hourglass mode based on the built-in webtrees layout.",
                 "extra": {
@@ -2146,7 +2023,7 @@
                 "version": "4.3.2",
                 "time": "2026-10-25",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.1"
+                    "fisharebest/webtrees": "<2.1 || >=2.3.0"
                 },
                 "name": "jefferson49/extendedimportexport",
                 "description": "A webtrees custom module for advanced GEDCOM import, export, and filter operations. The module also supports remote downloads/uploads via URL requests.",
@@ -2185,47 +2062,6 @@
                 ],
                 "license": [
                     "GPL-3.0-or-later"
-                ],
-                "repositories": [
-                    {
-                        "url": "https://github.com/Jefferson49/webtrees-common.git",
-                        "type": "git"
-                    }
-                ],
-                "config": {
-                    "prepend-autoloader": false
-                }
-            },
-            {
-                "version": "4.2.14",
-                "time": "2026-06-27",
-                "conflict": {
-                    "fisharebest/webtrees": "<2.1 || >=2.3.0"
-                },
-                "name": "jefferson49/extendedimportexport",
-                "description": "A custom module for advanced GEDCOM import, export, and filter operations. The module also supports remote downloads/uploads/filters via URL requests.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_extended_import_export_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "Jefferson49/ExtendedImportExport",
-                            "tag_prefix": "v",
-                            "category": "gedcom",
-                            "title": "Extended Import/Export",
-                            "description": "A custom module for advanced GEDCOM import, export, and filter operations. The module also supports remote downloads/uploads/filters via URL requests."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "require": {
-                    "php": ">=8.1",
-                    "jefferson49/webtrees-common": ">=1.2.24"
-                },
-                "authors": [
-                    {
-                        "name": "Markus Hemprich"
-                    }
                 ],
                 "repositories": [
                     {
@@ -2331,7 +2167,7 @@
                 "version": "1.3.0",
                 "time": "2026-11-01",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.2"
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
                 "name": "jefferson49/webtrees-api",
                 "description": "A webtrees custom module to provide a Web based API, also supporting MCP.",
@@ -2407,66 +2243,6 @@
                         "php-http/discovery": true
                     }
                 }
-            },
-            {
-                "version": "1.2.3",
-                "time": "2026-08-06",
-                "conflict": {
-                    "fisharebest/webtrees": "<2.1 || >=2.3.0"
-                },
-                "name": "jefferson49/webtrees-api",
-                "description": "A custom module to provide an API for webtrees.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_webtrees-api_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "Jefferson49/webtrees-API",
-                            "tag_prefix": "v",
-                            "category": "admin",
-                            "title": "webtrees API",
-                            "description": "A custom module to provide an API for webtrees."
-                        },
-                        "date_added": "2026-02-15"
-                    }
-                },
-                "require": {
-                    "jefferson49/webtrees-common": ">=1.2.44",
-                    "zircote/swagger-php": "<6.0.0",
-                    "liberu-genealogy/php-gedcom": "dev-main",
-                    "league/oauth2-server": "*"
-                },
-                "replace": {
-                    "psr/clock": "*",
-                    "psr/event-dispatcher": "*",
-                    "psr/http-factory": "*",
-                    "psr/http-message": "*",
-                    "psr/http-server-handler": "*",
-                    "psr/http-server-middleware": "*",
-                    "psr/log": "*",
-                    "symfony/deprecation-contracts": "*",
-                    "symfony/polyfill-ctype": "*"
-                },
-                "authors": [
-                    {
-                        "name": "Markus Hemprich"
-                    }
-                ],
-                "repositories": [
-                    {
-                        "url": "https://github.com/Jefferson49/webtrees-common.git",
-                        "type": "git"
-                    }
-                ],
-                "config": {
-                    "prepend-autoloader": false
-                },
-                "_custom_repositories": [
-                    {
-                        "url": "https://github.com/Jefferson49/php-gedcom.git",
-                        "type": "git"
-                    }
-                ]
             }
         ],
         "jefferson49/webtrees-oauth2-client": [
@@ -2474,7 +2250,7 @@
                 "version": "1.2.2",
                 "time": "2026-10-25",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.1"
+                    "fisharebest/webtrees": "<2.1 || >=2.3.0"
                 },
                 "name": "jefferson49/webtrees-oauth2-client",
                 "description": "A webtrees custom module to manage custom modules within webtrees",
@@ -2526,67 +2302,6 @@
                 ],
                 "license": [
                     "GPL-3.0-or-later"
-                ],
-                "repositories": [
-                    {
-                        "url": "https://github.com/Jefferson49/webtrees-common.git",
-                        "type": "git"
-                    },
-                    {
-                        "url": "https://github.com/jefferson49/oauth2-kanidm.git",
-                        "type": "git"
-                    },
-                    {
-                        "url": "https://github.com/jefferson49/oauth2-authelia.git",
-                        "type": "git"
-                    }
-                ],
-                "config": {
-                    "prepend-autoloader": false
-                }
-            },
-            {
-                "version": "1.1.11",
-                "time": "2026-04-18",
-                "conflict": {
-                    "fisharebest/webtrees": "<2.1 || >=2.3.0"
-                },
-                "name": "jefferson49/webtrees-oauth2-client",
-                "description": "A custom module to implement a OAuth2 client for webtrees.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_oauth2_client_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "Jefferson49/webtrees-oauth2-client",
-                            "tag_prefix": "v",
-                            "category": "signin",
-                            "title": "OAuth2 Client",
-                            "description": "A custom module to implement a OAuth2 client for webtrees."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "require": {
-                    "bahuma/oauth2-nextcloud": "=2.1.0",
-                    "jefferson49/oauth2-authelia": ">=1.0.0",
-                    "jefferson49/oauth2-kanidm": ">=1.1.1",
-                    "jefferson49/webtrees-common": "=1.2.19",
-                    "league/oauth2-client": "=2.9.0",
-                    "league/oauth2-github": "=3.1.1",
-                    "league/oauth2-google": "=4.2.0",
-                    "stevenmaguire/oauth2-dropbox": "=3.1.0",
-                    "stevenmaguire/oauth2-keycloak": "=5.1.0"
-                },
-                "replace": {
-                    "firebase/php-jwt": "*",
-                    "guzzlehttp/guzzle": "*",
-                    "paragonie/random_compat": "*"
-                },
-                "authors": [
-                    {
-                        "name": "Markus Hemprich"
-                    }
                 ],
                 "repositories": [
                     {
@@ -2876,6 +2591,40 @@
                 ]
             }
         ],
+        "julienmayeur/webtrees-story-of-the-day": [
+            {
+                "version": "1.2.2",
+                "time": "2026-12-05",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2.6 || >=2.3.0"
+                },
+                "name": "julienmayeur/webtrees-story-of-the-day",
+                "description": "Feature a person from native webtrees stories and notes each day.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_story-of-the-day_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "julienmayeur/webtrees-story-of-the-day",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Story of the day",
+                            "description": "Discover a person through their stories and notes."
+                        },
+                        "date_added": "2026-11-29"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "authors": [
+                    {
+                        "name": "Julien Mayeur"
+                    }
+                ],
+                "type": "webtrees-module"
+            }
+        ],
         "justcarmen/webtrees-fancy-imagebar": [
             {
                 "version": "2.4.2",
@@ -3135,8 +2884,8 @@
         ],
         "magicsunday/webtrees-descendants-chart": [
             {
-                "version": "2.8.0",
-                "time": "2026-11-19",
+                "version": "2.8.2",
+                "time": "2026-12-01",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3161,12 +2910,12 @@
                     "ext-dom": "*",
                     "ext-json": "*",
                     "fisharebest/webtrees": "~2.2.0",
-                    "magicsunday/webtrees-module-base": "^3.13.0",
+                    "magicsunday/webtrees-module-base": "^3.13.1",
                     "magicsunday/webtrees-module-installer-plugin": "^2.0"
                 },
                 "require-dev": {
                     "infection/infection": "^0.35.8",
-                    "magicsunday/coding-standard": "^3.12.0",
+                    "magicsunday/coding-standard": "^3.13.1",
                     "phpat/phpat": "^0.12.4",
                     "shipmonk/phpstan-rules": "^4.4",
                     "spaze/phpstan-disallowed-calls": "^4.13",
@@ -3232,7 +2981,10 @@
                                 "PKSA-scnn-p8mm-jbft": "UPSTREAM-PINNED: league/commonmark CVE-2026-71478, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-w9tt-7782-78jx": "UPSTREAM-PINNED: league/flysystem CVE-2026-102601, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-z7t6-zt6p-wtng": "UPSTREAM-PINNED: symfony/cache CVE-2026-45073, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-9t6c-d2hr-ss6w": "UPSTREAM-PINNED: symfony/expression-language CVE-2026-134791, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-vq1j-sc3k-jzzk": "UPSTREAM-PINNED: symfony/expression-language CVE-2026-109449, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-vqxj-j8fm-1q3k": "UPSTREAM-PINNED: symfony/mailer CVE-2026-133751, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-9r8k-3vgs-8f3v": "UPSTREAM-PINNED: symfony/mailer CVE-2026-133755, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-28rh-rzzn-djk4": "UPSTREAM-PINNED: symfony/mailer CVE-2026-45068, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version."
                             }
                         }
@@ -3328,8 +3080,8 @@
         ],
         "magicsunday/webtrees-fan-chart": [
             {
-                "version": "3.9.0",
-                "time": "2026-11-19",
+                "version": "3.9.2",
+                "time": "2026-12-01",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3354,12 +3106,12 @@
                     "ext-dom": "*",
                     "ext-json": "*",
                     "fisharebest/webtrees": "~2.2.0",
-                    "magicsunday/webtrees-module-base": "^3.13.0",
+                    "magicsunday/webtrees-module-base": "^3.13.1",
                     "magicsunday/webtrees-module-installer-plugin": "^2.0"
                 },
                 "require-dev": {
                     "infection/infection": "^0.35.8",
-                    "magicsunday/coding-standard": "^3.12.0",
+                    "magicsunday/coding-standard": "^3.13.0",
                     "phpat/phpat": "^0.12.4",
                     "shipmonk/phpstan-rules": "^4.4",
                     "spaze/phpstan-disallowed-calls": "^4.13",
@@ -3425,7 +3177,10 @@
                                 "PKSA-scnn-p8mm-jbft": "UPSTREAM-PINNED: league/commonmark CVE-2026-71478, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-w9tt-7782-78jx": "UPSTREAM-PINNED: league/flysystem CVE-2026-102601, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-z7t6-zt6p-wtng": "UPSTREAM-PINNED: symfony/cache CVE-2026-45073, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-9t6c-d2hr-ss6w": "UPSTREAM-PINNED: symfony/expression-language CVE-2026-134791, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-vq1j-sc3k-jzzk": "UPSTREAM-PINNED: symfony/expression-language CVE-2026-109449, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-vqxj-j8fm-1q3k": "UPSTREAM-PINNED: symfony/mailer CVE-2026-133751, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-9r8k-3vgs-8f3v": "UPSTREAM-PINNED: symfony/mailer CVE-2026-133755, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-28rh-rzzn-djk4": "UPSTREAM-PINNED: symfony/mailer CVE-2026-45068, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version."
                             }
                         }
@@ -3521,8 +3276,8 @@
         ],
         "magicsunday/webtrees-pedigree-chart": [
             {
-                "version": "2.9.1",
-                "time": "2026-11-20",
+                "version": "2.9.3",
+                "time": "2026-12-01",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3547,12 +3302,12 @@
                     "ext-dom": "*",
                     "ext-json": "*",
                     "fisharebest/webtrees": "~2.2.0",
-                    "magicsunday/webtrees-module-base": "^3.13.0",
+                    "magicsunday/webtrees-module-base": "^3.13.1",
                     "magicsunday/webtrees-module-installer-plugin": "^2.0"
                 },
                 "require-dev": {
                     "infection/infection": "^0.35.8",
-                    "magicsunday/coding-standard": "^3.13.0",
+                    "magicsunday/coding-standard": "^3.13.1",
                     "phpat/phpat": "^0.12.4",
                     "shipmonk/phpstan-rules": "^4.4",
                     "spaze/phpstan-disallowed-calls": "^4.13",
@@ -3618,7 +3373,10 @@
                                 "PKSA-scnn-p8mm-jbft": "UPSTREAM-PINNED: league/commonmark CVE-2026-71478, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-w9tt-7782-78jx": "UPSTREAM-PINNED: league/flysystem CVE-2026-102601, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-z7t6-zt6p-wtng": "UPSTREAM-PINNED: symfony/cache CVE-2026-45073, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-9t6c-d2hr-ss6w": "UPSTREAM-PINNED: symfony/expression-language CVE-2026-134791, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-vq1j-sc3k-jzzk": "UPSTREAM-PINNED: symfony/expression-language CVE-2026-109449, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-vqxj-j8fm-1q3k": "UPSTREAM-PINNED: symfony/mailer CVE-2026-133751, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
+                                "PKSA-9r8k-3vgs-8f3v": "UPSTREAM-PINNED: symfony/mailer CVE-2026-133755, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version.",
                                 "PKSA-28rh-rzzn-djk4": "UPSTREAM-PINNED: symfony/mailer CVE-2026-45068, fixed in a public release but exact-pinned below it by every fisharebest/webtrees 2.2.x release. Transitive dependency of the required fisharebest/webtrees, the module ships none. Remove once the supported webtrees range no longer pins an affected version."
                             }
                         }
@@ -3969,6 +3727,9 @@
             {
                 "version": "0.1.0",
                 "time": "2025-11-06",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
                 "name": "p-ja/polish-historic-events",
                 "description": "Historia Polski",
                 "extra": {
@@ -4226,6 +3987,9 @@
             {
                 "version": "1.0.0-rc.6",
                 "time": "2026-07-18",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
                 "name": "pottsnet/potts-life-story-engine",
                 "description": "Creates an intelligent, illustrated biography from the genealogy records visible to each visitor.",
                 "extra": {
@@ -4376,6 +4140,9 @@
             {
                 "version": "1.0.2",
                 "time": "2026-08-25",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
                 "name": "pottsnet/potts_fact_ages",
                 "description": "Displays a person\u2019s calculated age at dated facts and events.",
                 "extra": {
@@ -4522,8 +4289,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.29.0",
-                "time": "2026-11-17",
+                "version": "1.30.0",
+                "time": "2026-11-24",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
@@ -4545,34 +4312,54 @@
                         "name": "Thomas Bugge"
                     }
                 ]
-            },
+            }
+        ],
+        "thobgg/dna4webtrees": [
             {
-                "version": "1.26.0",
-                "time": "2026-11-11",
-                "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
-                },
-                "name": "thobgg/api4webtrees",
-                "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
+                "version": "0.23.1",
+                "time": "2026-11-29",
+                "name": "thobgg/dna4webtrees",
+                "description": "webtrees custom module: inheritance lines for Y-DNA, mtDNA and X-DNA",
                 "extra": {
                     "custom-module-manager": {
-                        "module_name": "_api4webtrees_",
+                        "module_name": "_dna4webtrees_",
                         "update_service": "GithubModuleUpdate",
                         "params": {
-                            "repository": "thobgg/api4webtrees",
+                            "repository": "thobgg/dna4webtrees",
                             "tag_prefix": "v",
                             "category": "admin",
-                            "title": "api4webtrees",
-                            "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user."
+                            "title": "dna4webtrees",
+                            "description": "webtrees custom module: inheritance lines for Y-DNA, mtDNA and X-DNA"
                         },
-                        "date_added": "2026-10-25"
+                        "date_added": "2026-11-29"
                     }
                 },
                 "authors": [
                     {
                         "name": "Thomas Bugge"
                     }
-                ]
+                ],
+                "require": {
+                    "php": "^8.3"
+                },
+                "require-dev": {
+                    "phpunit/phpunit": "^11.0"
+                },
+                "license": "GPL-3.0-or-later",
+                "type": "webtrees-module",
+                "autoload": {
+                    "psr-4": {
+                        "Dna4Webtrees\\": "src/"
+                    }
+                },
+                "autoload-dev": {
+                    "psr-4": {
+                        "Dna4Webtrees\\Tests\\": "tests/"
+                    }
+                },
+                "scripts": {
+                    "test": "@php vendor/bin/phpunit"
+                }
             }
         ],
         "thobgg/ofb4webtrees": [
@@ -5446,8 +5233,8 @@
         ],
         "vytux-com/vytux_cousins": [
             {
-                "version": "2.2.3",
-                "time": "2026-11-18",
+                "version": "2.2.4",
+                "time": "2026-11-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
