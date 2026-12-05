@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CustomModuleManager for webtrees 2\n"
-"POT-Creation-Date: \n"
+"POT-Creation-Date: 2026-12-05 09:40+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9,50 +9,103 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-KeywordsList: translate\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: src/CustomModuleManager.php:249
+#: src/CustomModuleManager.php:289
 msgid "Custom Module Manager"
 msgstr "Gestionnaire de modules personnalisés"
 
-#: src/CustomModuleManager.php:262
+#: src/CustomModuleManager.php:302
 msgid "A custom module to manage webtrees custom modules."
 msgstr "Un module pour gérer les modules personnalisés pour webtrees."
 
-#: src/CustomModuleManager.php:336 src/ModuleUpdates/GithubModuleUpdate.php:157
-#: src/ModuleUpdates/GithubModuleUpdate.php:228
-msgid "Communication error with %s"
-msgstr "Erreur de communication avec %s"
-
-#: src/CustomModuleManager.php:512
+#: src/CustomModuleManager.php:465
+#, php-format
 msgid "The preferences for the module \"%s\" were updated."
 msgstr "Les préférences pour le module \"%s\" ont été mises à jour."
 
-#: src/CustomModuleManager.php:558
+#: src/CustomModuleManager.php:511
 msgid "Rollback Custom Module Update"
 msgstr "Annulation de la mise à jour du module"
 
-#: src/CustomModuleManager.php:559
+#: src/CustomModuleManager.php:512
 msgid "Rollback"
 msgstr "Annulation"
 
-#: src/CustomModuleManager.php:586
-msgid "The preferences for the custom module \"%s\" were sucessfully updated to the new module version %s."
-msgstr "Les préférences pour le module personnalisé \"%s\" ont été mises à jour avec succès vers la nouvelle version %s du module."
+#: src/CustomModuleManager.php:539
+#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:206
+#, php-format
+msgid ""
+"The preferences for the custom module \"%s\" were sucessfully updated to the "
+"new module version %s."
+msgstr ""
+"Les préférences pour le module personnalisé \"%s\" ont été mises à jour avec "
+"succès vers la nouvelle version %s du module."
 
-#: src/ModuleUpdates/GithubModuleUpdate.php:89
-#: src/ModuleUpdates/UrlModuleUpdate.php:65
-msgid "Could not create the %s update service. Configuration parameter \"%s\" missing."
-msgstr "Impossible de créer le service de mise à jour %s. Il manque le paramètre de configuration « %s »."
+#: src/Enums/CustomModuleCompatibility.php:50
+msgid "Compatibility not available"
+msgstr ""
 
-#: src/ModuleUpdates/GithubModuleUpdate.php:158
-msgid "Cannot retrieve download URL."
-msgstr "Impossible de récupérer l'URL de téléchargement."
+#: src/Enums/CustomModuleCompatibility.php:51
+msgid "Not compatible"
+msgstr ""
 
-#: src/RequestHandlers/CustomModuleUpdatePage.php:80
+#: src/Enums/CustomModuleCompatibility.php:52
+msgid "Possibly compatible"
+msgstr ""
+
+#: src/Enums/CustomModuleCompatibility.php:53
+msgid "Presumably compatible"
+msgstr ""
+
+#: src/Enums/CustomModuleCompatibility.php:54
+msgid "Compatible"
+msgstr ""
+
+#: src/Enums/CustomModuleStatus.php:48
+msgid "Not installed"
+msgstr "Non installé"
+
+#: src/Enums/CustomModuleStatus.php:49
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: src/Enums/CustomModuleStatus.php:50
+msgid "Enabled"
+msgstr ""
+
+#: src/ModuleUpdates/AbstractModuleUpdate.php:171
+#: src/ModuleUpdates/AbstractModuleUpdate.php:173
+#: src/ModuleUpdates/AbstractModuleUpdate.php:175
+msgid "Frontend"
+msgstr "Interface utilisateur"
+
+#: src/ModuleUpdates/AbstractModuleUpdate.php:199
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: src/ModuleUpdates/AbstractModuleUpdate.php:203
+msgid "Data validation"
+msgstr "Validation des données"
+
+#: src/ModuleUpdates/PlatformModuleUpdate.php:104
+#: src/ModuleUpdates/UrlModuleUpdate.php:72
+#, php-format
+msgid ""
+"Could not create the %s update service. Configuration parameter \"%s\" "
+"missing."
+msgstr ""
+"Impossible de créer le service de mise à jour %s. Il manque le paramètre de "
+"configuration « %s »."
+
+#: src/RequestHandlers/ColumnConfigurationModal.php:62
+msgid "Configure columns and table layout"
+msgstr ""
+
+#: src/RequestHandlers/CustomModuleUpdatePage.php:92
 msgid "Custom Module Updates"
 msgstr "Mises à jour des modules personnalisés"
 
@@ -60,291 +113,517 @@ msgstr "Mises à jour des modules personnalisés"
 msgid "Module Information"
 msgstr "Information sur le module"
 
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:113
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:107
+msgid "Could not identify a suitable module upgrade service for custom module"
+msgstr ""
+"Impossible de trouver un service de mise à niveau adapté pour le module "
+"personnalisé"
+
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:115
 msgid "Error during retrieving download URL"
 msgstr "Erreur lors de la récupération de l'URL de téléchargement"
 
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:165
-msgid "Create temporary folders…"
-msgstr "Création des dossiers temporaires…"
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:156
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:170
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:158
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:172
 msgid "Backup…"
 msgstr "Sauvegarde…"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:137
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:159
+msgid "Delete…"
+msgstr "Supprimer…"
+
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:166
+msgid "Check version…"
+msgstr "Vérifier la version…"
+
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:167
+msgid "Create temporary folders…"
+msgstr "Création des dossiers temporaires…"
+
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:147
 msgid "Update Wizard was aborted"
 msgstr "L'assistant de mise à niveau a été interrompu"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:220
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:235
+#, php-format
 msgid "Installing module \"%s\" (to folder: \"/module_v4/%s\")"
 msgstr "Installation du module « %s » (dans le dossier : « /module_v4/%s »)"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:223
-msgid "Upgrading module \"%s\" (in folder: \"/module_v4/%s\")"
-msgstr "Mise à niveau du module « %s » (dans le dossier : « /module_v4/%s »)"
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:238
+#, php-format
+msgid "Updating module \"%s\" (in folder: \"/module_v4/%s\")"
+msgstr ""
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:233
-msgid "Version % is the latest version of the custom module. No upgrade is available."
-msgstr "La version % est la dernière version du module personnalisé. Aucune mise à niveau n'est disponible."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:243
+#, php-format
+msgid ""
+"This custom module can only be used with a webtrees version greater or equal "
+"than %s"
+msgstr ""
+"Ce module personnalisé ne peut être utilisé qu'avec une version de webtrees "
+"supérieure ou égale à %s"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:252
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:255
-msgid "Installing version: \"%s\""
-msgstr "Installation de la version : \"%s\""
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:248
+msgid ""
+"The PHP extension \"zip\" is not installed. In order to use the custom "
+"module, your PHP installation needs to include the \"zip\" extension. You "
+"have to activate the extension in your \"php.ini\" file."
+msgstr ""
+"L'extension PHP « zip » n'est pas installée. Pour pouvoir utiliser le module "
+"personnalisé, l'installation PHP doit inclure l'extension « zip ». Il faut "
+"activer cette extension dans le fichier « php.ini »."
 
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:256
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:264
+msgid "Latest version"
+msgstr "Dernière version"
+
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:256
 #: src/RequestHandlers/ModuleUpgradeWizardStep.php:259
-msgid "Upgrading the module from version \"%s\" to version \"%s\""
-msgstr "Mise à niveau du module de la version « %s » à la version « %s »"
+#, php-format
+msgid "Installing version: %s"
+msgstr ""
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:330
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:264
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:267
+#, php-format
+msgid "Upgrading the module to version: %s"
+msgstr ""
+
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:344
+#, php-format
 msgid "A backup of the current module was created in %s seconds."
 msgstr "Une sauvegarde du module courant a été faite en %s secondes."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:335
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:349
 msgid "Failed to create a backup of the current module."
 msgstr "La création de la sauvegarde du module courant a échoué."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:362
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:376
 msgid "Error during downloading the module zip file."
 msgstr "Erreur lors du téléchargement du fichier zip du module."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:394
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:408
 msgid "Error during unzipping the module zip file."
 msgstr "Erreur lors du décompactage du fichier zip du module."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:511
-msgid "The module %s was rolled back to the current version, because the update created errors."
-msgstr "Le module %s a été rétabli dans sa version actuelle car la mise à jour a rencontré des erreurs."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:537
+#, php-format
+msgid ""
+"The module %s was rolled back to the current version, because the update "
+"created errors."
+msgstr ""
+"Le module %s a été rétabli dans sa version actuelle car la mise à jour a "
+"rencontré des erreurs."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:514
-msgid "The installation of module %s was rolled back, because the module created errors."
-msgstr "L'installation du module %s a été annulée car le module a généré des erreurs."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:540
+#, php-format
+msgid ""
+"The installation of module %s was rolled back, because the module created "
+"errors."
+msgstr ""
+"L'installation du module %s a été annulée car le module a généré des erreurs."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:524
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:550
+#, php-format
 msgid "A roll back of the module %s to the current version failed."
 msgstr "Le rétablissement du module %s à sa version actuelle a échoué."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:526
-msgid "Please try to manually roll back by copying the files from \"/data/tmp/backup/modules_4/%s\" to \"/modules_v4/%s\"."
-msgstr "Essayez de revenir en arrière en copiant les fichiers de \"/data/tmp/backup/modules_4/%s\" vers \"/modules_v4/%s\"."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:552
+#, php-format
+msgid ""
+"Please try to manually roll back by copying the files from \"/data/tmp/"
+"backup/modules_4/%s\" to \"/modules_v4/%s\"."
+msgstr ""
+"Essayez de revenir en arrière en copiant les fichiers de \"/data/tmp/backup/"
+"modules_4/%s\" vers \"/modules_v4/%s\"."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:529
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:555
+#, php-format
 msgid "A roll back of the installation of module %s failed."
 msgstr "Le rétablissement de l'installation du module %s a échoué."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:531
-msgid "Please try to manually roll back by deleting the folder \"/modules_v4/%s\""
-msgstr "Essayez de revenir en arrière en effaçant le dossier \"/modules_v4/%s\""
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:557
+#, php-format
+msgid ""
+"Please try to manually roll back by deleting the folder \"/modules_v4/%s\""
+msgstr ""
+"Essayez de revenir en arrière en effaçant le dossier \"/modules_v4/%s\""
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:714
-msgid "continue (reload)"
-msgstr "continuer (recharger)"
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:605
+#, php-format
+msgid "The module was successfully deleted in %s seconds."
+msgstr "Le module a été supprimé avec succès en %s secondes."
 
-#: resources/views/modals/module_information.phtml:63
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:610
+msgid "Error during deleting the module."
+msgstr "Erreur lors de la suppression du module."
+
+#: src/RequestHandlers/ReleaseNotesModal.php:71
+msgid "No release notes available"
+msgstr "Aucune note de version disponible"
+
+#: src/RequestHandlers/ReleaseNotesModal.php:80
+msgid "Release notes"
+msgstr "Notes de version"
+
+#: src/RequestHandlers/VestaInformationModal.php:59
+msgid "Vesta Module Information"
+msgstr ""
+
+#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:202
+#, php-format
+msgid ""
+"Error while trying to update the custom module \"%s\" to the new module "
+"version %s: "
+msgstr ""
+
+#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:257
+#, php-format
+msgid ""
+"Error in custom view registration. The custom view \"%s\" has already been "
+"registered by another module. This can lead to unintended behavior. It is "
+"strongly recommended to deactivate one of the modules. The path of the "
+"module with the parallel view is: %s"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:40
+msgid "Folder"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:56
+#: resources/views/module_update.phtml:227
+msgid "Date Added"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:64
+#: resources/views/modals/module_information.phtml:94
+#: resources/views/module_update.phtml:239
+msgid "Update Service"
+msgstr "Service de mise à jour"
+
+#: resources/views/modals/column_configuration.phtml:72
+msgid "Downloads"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:80
+#: resources/views/module_update.phtml:246
+msgid "Select Version"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:88
+msgid "Compatiblity with webtrees version"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:93
+msgid "If empty, column will not be shown."
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:95
+#, php-format
+msgid ""
+"Compatibility information is only available for webtrees versions >= %s."
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:103
+#: resources/views/settings.phtml:109
+msgid "Table layout"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:108
+#: resources/views/settings.phtml:114
+msgid "Table"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:109
+msgid "Table with fixed header row"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:110
+#: resources/views/settings.phtml:116
+msgid "Responsive table (for small screens)"
+msgstr ""
+
+#: resources/views/modals/module_information.phtml:64
 msgid "Documentation"
 msgstr "Documentation"
 
 #: resources/views/modals/module_information.phtml:99
-#: resources/views/module_update.phtml:96
-msgid "Update Service"
-msgstr "Service de mise à jour"
-
-#: resources/views/modals/module_information.phtml:104
 msgid "Module folder"
 msgstr "Dossier du module"
 
-#: resources/views/modals/module_information.phtml:109
-#: resources/views/module_update.phtml:94
+#: resources/views/modals/module_information.phtml:104
+#: resources/views/module_update.phtml:229
 msgid "Current Version"
 msgstr "Version actuelle"
 
-#: resources/views/modals/module_information.phtml:114
-#: resources/views/modals/release_notes.phtml:31
-#: resources/views/module_update.phtml:95
-msgid "Latest Version"
-msgstr "Dernière version"
-
-#: resources/views/modals/module_information.phtml:119
+#: resources/views/modals/module_information.phtml:110
 msgid "⚶ Vesta homepage"
 msgstr "⚶ Page d'accueil Vesta"
 
-#: resources/views/modals/module_information.phtml:168
+#: resources/views/modals/module_information.phtml:119
+#, php-format
+msgid "%s repository"
+msgstr ""
+
+#: resources/views/modals/module_information.phtml:159
 #: resources/views/module_usage.phtml:38
 msgid "Module Usage"
 msgstr "Utilisation du module"
 
-#: resources/views/module_update.phtml:55
-msgid "Typically, custom modules versions are updated every 24 hours. You can check if later versions are available."
-msgstr "En règle générale, les versions des modules personnalisés sont mises à jour toutes les 24 heures. Vous pouvez vérifier si des versions plus récentes sont disponibles."
-
-#: resources/views/module_update.phtml:85
-msgid "Module Updates"
-msgstr "Mises à jour du module"
-
-#: resources/views/module_update.phtml:92
-msgid "Folder (within modules_v4)"
-msgstr "Dossier (dans modules_v4)"
-
-#: resources/views/module_update.phtml:104
-#: resources/views/module_update.phtml:249
-msgid "not installed"
-msgstr "pas installé"
-
-#: resources/views/module_update.phtml:138
-#: resources/views/module_update.phtml:151
-#: resources/views/module_update.phtml:152
-msgid "not available"
-msgstr "indisponible"
-
-#: resources/views/module_update.phtml:252
-msgid "Update module"
-msgstr "Mise à jour du module"
-
-#: resources/views/module_update.phtml:255
-msgid "Install module"
-msgstr "Installation du module"
-
-#: resources/views/settings.phtml:41
-msgid "Manage custom modules"
-msgstr "Gérer les modules personnalisés"
-
-#: resources/views/settings.phtml:70
-msgid "Selection of the custom modules to show"
-msgstr "Sélection des modules personnalisés à afficher"
-
-#: resources/views/settings.phtml:75
-msgid "Modules to show"
-msgstr "Modules à afficher"
-
-#: resources/views/settings.phtml:82
-msgid "Show all custom modules"
-msgstr "Afficher tous les modules personnalisés"
-
-#: resources/views/settings.phtml:89
-msgid "Show installed custom modules (in order to update modules)"
-msgstr "Afficher les modules personnalisés installés (afin de mettre à jour les modules)"
-
-#: resources/views/settings.phtml:96
-msgid "Show not installed custom modules (in order to install new modules)"
-msgstr "Afficher les modules personnalisés pas installés (afin de mettre à jour les modules)"
-
-#: resources/views/modals/module_information.phtml:128
-msgid "GitHub repository"
-msgstr "Dépôt GitHub"
-
-#: resources/views/settings.phtml:53
-msgid "Settings for List Menu"
-msgstr "Configuration de la liste des menus"
-
-#: resources/views/settings.phtml:58
-msgid "Show menu item in list menu"
-msgstr "Afficher l'élément de menu dans la liste déroulante"
-
-#: resources/views/settings.phtml:63
-msgid "If this option is selected, a link to the page \"%s\" will be shown as a list menu item."
-msgstr "Si cette option est sélectionnée, un lien vers la page « %s » s'affichera sous forme d'élément de menu dans la liste."
-
-#: resources/views/settings.phtml:103 resources/views/settings.phtml:109
-msgid "GitHub API token"
-msgstr "Jeton pour l'API de GitHub"
-
-#: resources/views/settings.phtml:105
-msgid "The custom module makes intensive use of the GitHub API to retrieve module versions and download URLs. However, GitHub limits the frequency of API calls for a certain IP address. In order to significantly increase the allowed frequency of GitHub API calls, GitHub requires to use a GitHub API token."
-msgstr "Le module personnalisé fait un usage intensif de l'API GitHub pour récupérer les versions des modules et télécharger les URL. Cependant, GitHub limite la fréquence des appels API pour une adresse IP donnée. Afin d'augmenter considérablement la fréquence autorisée des appels API GitHub, GitHub exige l'utilisation d'un jeton API GitHub."
-
-#: resources/views/settings.phtml:106
-msgid "Using a GitHub API token is recommended, if GitHub communication errors occur"
-msgstr "Il est recommandé d'utiliser un jeton API GitHub en cas d'erreurs de communication GitHub"
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:243
-msgid "The PHP extension \"zip\" is not installed. In order to use the custom module, your PHP installation needs to include the \"zip\" extension. You have to activate the extension in your \"php.ini\" file."
-msgstr "L'extension PHP « zip » n'est pas installée. Pour pouvoir utiliser le module personnalisé, l'installation PHP doit inclure l'extension « zip ». Il faut activer cette extension dans le fichier « php.ini »."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:238
-msgid "This custom module can only be used with a webtrees version greater or equal than %s"
-msgstr "Ce module personnalisé ne peut être utilisé qu'avec une version de webtrees supérieure ou égale à %s"
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:105
-msgid "Could not identify a suitable module upgrade service for custom module"
-msgstr "Impossible de trouver un service de mise à niveau adapté pour le module personnalisé"
-
-#: resources/views/module_update.phtml:52
-msgid "A new version of \"%s\" is available. It is recommended to upgrade to the latest version before other custom modules are installed/upgraded."
-msgstr "Une nouvelle version de « %s » est disponible. Il est recommandé de passer à la dernière version avant d'installer/mettre à niveau d'autres modules personnalisés."
-
-#: src/ModuleUpdates/AbstractModuleUpdate.php:155
-#: src/ModuleUpdates/AbstractModuleUpdate.php:157
-#: src/ModuleUpdates/AbstractModuleUpdate.php:159
-msgid "Frontend"
-msgstr "Interface utilisateur"
-
-#: src/ModuleUpdates/AbstractModuleUpdate.php:183
-msgid "Tags"
-msgstr "Étiquettes"
-
-#: src/ModuleUpdates/AbstractModuleUpdate.php:187
-msgid "Data validation"
-msgstr "Validation des données"
-
-#: src/ModuleUpdates/GithubModuleUpdate.php:265
-msgid "Could not retrieve release notes due to a communication error with GitHub."
-msgstr "Impossible de récupérer les notes de version en raison d'une erreur de communication avec GitHub."
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:157
-msgid "Delete…"
-msgstr "Supprimer…"
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:164
-msgid "Check version…"
-msgstr "Vérifier la version…"
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:571
-msgid "The module was successfully deleted in %s seconds."
-msgstr "Le module a été supprimé avec succès en %s secondes."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:576
-msgid "Error during deleting the module."
-msgstr "Erreur lors de la suppression du module."
-
-#: src/RequestHandlers/ReleaseNotesModal.php:76
-msgid "No release notes available"
-msgstr "Aucune note de version disponible"
-
-#: src/RequestHandlers/ReleaseNotesModal.php:85
-msgid "Release notes"
-msgstr "Notes de version"
-
-#: resources/views/module_update.phtml:273
-msgid "Delete module"
-msgstr "Supprimer le module"
-
-#: resources/views/module_update.phtml:298
-msgid "Press the save button to enable/disable modules according to the checkbox in the \"enabled\" column."
-msgstr "Appuyez sur le bouton Enregistrer pour activer/désactiver les modules en fonction de la case à cocher dans la colonne « activé »."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:252
-msgid "Latest version"
+#: resources/views/modals/release_notes.phtml:31
+#: resources/views/module_update.phtml:233
+msgid "Latest Version"
 msgstr "Dernière version"
 
-#: resources/views/module_update.phtml:98
-msgid "Install"
-msgstr "Installer"
-
-#: resources/views/modals/release_notes.phtml:55
+#: resources/views/modals/release_notes.phtml:58
 msgid "activate update for this version"
 msgstr "Activer la mise à jour pour cette version"
 
-#: resources/views/modals/release_notes.phtml:55
+#: resources/views/modals/release_notes.phtml:58
 msgid "ignore update for this version"
 msgstr "Ignorer la mise à jour pour cette version"
 
-#: resources/views/modals/module_information.phtml:90
-msgid "Disabled"
-msgstr "Désactivé"
+#: resources/views/modals/vesta_information.phtml:25
+msgid ""
+"Vesta modules are always handled as a bundle, because Vesta modules do have "
+"dependencies between each other and the module author does not provide "
+"separate releases and installation files for the single modules."
+msgstr ""
 
-#: resources/views/module_update.phtml:108
-#: resources/views/module_update.phtml:253
-msgid "Not installed"
-msgstr "Non installé"
+#: resources/views/modals/vesta_information.phtml:28
+msgid ""
+"If one Vesta module is installed, updated or deleted, all Vesta modules are "
+"installed, updated, or deleted at the same time."
+msgstr ""
+
+#: resources/views/modals/vesta_information.phtml:31
+msgid "Please confirm."
+msgstr ""
+
+#: resources/views/modals/vesta_information.phtml:43
+msgid "confirm"
+msgstr ""
+
+#: resources/views/module_update.phtml:157
+#, php-format
+msgid ""
+"A new version of \"%s\" is available. It is recommended to upgrade to the "
+"latest version before other custom modules are installed/upgraded."
+msgstr ""
+"Une nouvelle version de « %s » est disponible. Il est recommandé de passer à "
+"la dernière version avant d'installer/mettre à niveau d'autres modules "
+"personnalisés."
+
+#: resources/views/module_update.phtml:160
+msgid ""
+"Typically, custom modules versions are updated every 24 hours. You can check "
+"if later versions or download counts are available."
+msgstr ""
+
+#: resources/views/module_update.phtml:188
+msgid ""
+"Press the save button to enable/disable modules according to the checkbox in "
+"the \"enabled\" column."
+msgstr ""
+"Appuyez sur le bouton Enregistrer pour activer/désactiver les modules en "
+"fonction de la case à cocher dans la colonne « activé »."
+
+#: resources/views/module_update.phtml:211
+msgid "Module Updates"
+msgstr "Mises à jour du module"
+
+#: resources/views/module_update.phtml:221
+msgid "Folder (within modules_v4)"
+msgstr "Dossier (dans modules_v4)"
+
+#: resources/views/module_update.phtml:231
+msgid "Selected Version"
+msgstr ""
+
+#: resources/views/module_update.phtml:236
+msgid "Compatibility with webtrees"
+msgstr ""
+
+#: resources/views/module_update.phtml:242
+msgid "Down-loads"
+msgstr ""
+
+#: resources/views/module_update.phtml:248
+msgid "Install"
+msgstr "Installer"
+
+#: resources/views/module_update.phtml:294
+#: resources/views/module_update.phtml:385
+#: resources/views/module_update.phtml:422
+msgid "Not available"
+msgstr ""
+
+#: resources/views/module_update.phtml:374
+#: resources/views/module_update.phtml:490
+msgid "N/A"
+msgstr ""
+
+#: resources/views/module_update.phtml:458
+#: resources/views/module_update.phtml:592
+msgid "No compatible version available"
+msgstr ""
+
+#: resources/views/module_update.phtml:461
+msgid "Current version"
+msgstr ""
+
+#: resources/views/module_update.phtml:471
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: resources/views/module_update.phtml:560
+msgid "Update all Vesta modules"
+msgstr ""
+
+#: resources/views/module_update.phtml:562
+msgid "Update to latest version"
+msgstr ""
+
+#: resources/views/module_update.phtml:564
+#, php-format
+msgid "Update to version %s"
+msgstr ""
+
+#: resources/views/module_update.phtml:573
+msgid "Install all Vesta modules"
+msgstr ""
+
+#: resources/views/module_update.phtml:579
+msgid "Install latest version"
+msgstr ""
+
+#: resources/views/module_update.phtml:581
+#, php-format
+msgid "Install version %s"
+msgstr ""
+
+#: resources/views/module_update.phtml:590
+msgid "No update service available"
+msgstr ""
+
+#: resources/views/module_update.phtml:597
+msgid "Manual updating/merging required"
+msgstr ""
+
+#: resources/views/module_update.phtml:625
+msgid "Delete all Vesta modules"
+msgstr ""
+
+#: resources/views/module_update.phtml:628
+msgid "Delete module"
+msgstr "Supprimer le module"
+
+#: resources/views/settings.phtml:43
+msgid "Manage custom modules"
+msgstr "Gérer les modules personnalisés"
+
+#: resources/views/settings.phtml:54
+msgid "Settings for List Menu"
+msgstr "Configuration de la liste des menus"
+
+#: resources/views/settings.phtml:59
+msgid "Show menu item in list menu"
+msgstr "Afficher l'élément de menu dans la liste déroulante"
+
+#: resources/views/settings.phtml:64
+#, php-format
+msgid ""
+"If this option is selected, a link to the page \"%s\" will be shown as a "
+"list menu item."
+msgstr ""
+"Si cette option est sélectionnée, un lien vers la page « %s » s'affichera "
+"sous forme d'élément de menu dans la liste."
+
+#: resources/views/settings.phtml:71
+msgid "Selection of the custom modules to show"
+msgstr "Sélection des modules personnalisés à afficher"
+
+#: resources/views/settings.phtml:76
+msgid "Modules to show"
+msgstr "Modules à afficher"
+
+#: resources/views/settings.phtml:83
+msgid "Show all custom modules"
+msgstr "Afficher tous les modules personnalisés"
+
+#: resources/views/settings.phtml:90
+msgid "Show installed custom modules (in order to update modules)"
+msgstr ""
+"Afficher les modules personnalisés installés (afin de mettre à jour les "
+"modules)"
+
+#: resources/views/settings.phtml:97
+msgid "Show not installed custom modules (in order to install new modules)"
+msgstr ""
+"Afficher les modules personnalisés pas installés (afin de mettre à jour les "
+"modules)"
+
+#: resources/views/settings.phtml:104
+msgid "Layout of the custom modules table"
+msgstr ""
+
+#: resources/views/settings.phtml:115
+msgid "Table with fixed header"
+msgstr ""
+
+#: resources/views/settings.phtml:124
+msgid "GitHub/Codeberg API tokens"
+msgstr ""
+
+#: resources/views/settings.phtml:126
+msgid ""
+"The custom module makes intensive use of the GitHub and Codeberg API to "
+"retrieve module versions and download URLs. However, the frequency of API "
+"calls for a certain IP address is limited. In order to significantly "
+"increase the allowed frequency of API calls, API tokens are required."
+msgstr ""
+
+#: resources/views/settings.phtml:127
+msgid ""
+"Specifically, using Codeberg and GitHub API tokens is recommended, if "
+"Codeberg or GitHub communication errors occur."
+msgstr ""
+
+#: resources/views/settings.phtml:130
+msgid "Codeberg API token"
+msgstr ""
+
+#: resources/views/settings.phtml:138
+msgid "GitHub API token"
+msgstr "Jeton pour l'API de GitHub"
+
+#: resources/views/settings.phtml:148
+msgid "Settings for Website Logs"
+msgstr ""
+
+#: resources/views/settings.phtml:153
+msgid "Log custom module installation"
+msgstr ""
+
+#: resources/views/settings.phtml:158
+msgid ""
+"By selecting this option, information about custom module installation will "
+"be logged in the webtrees website logs."
+msgstr ""
+
+#: resources/views/settings.phtml:165
+msgid "Debug Settings"
+msgstr ""
+
+#: resources/views/settings.phtml:170
+msgid "Debug logs"
+msgstr ""
+
+#: resources/views/settings.phtml:175
+msgid ""
+"By selecting this option, additional debug information about communication "
+"errors with hosting platforms (e.g. GitHub, Codeberg) will be logged in the "
+"webtrees website logs."
+msgstr ""

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CustomModuleManager for webtrees 2\n"
-"POT-Creation-Date: \n"
+"POT-Creation-Date: 2026-12-05 09:41+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9,50 +9,104 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-KeywordsList: translate\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: src/CustomModuleManager.php:249
+#: src/CustomModuleManager.php:289
 msgid "Custom Module Manager"
 msgstr "Gestor de mòduls personalitzats"
 
-#: src/CustomModuleManager.php:262
+#: src/CustomModuleManager.php:302
 msgid "A custom module to manage webtrees custom modules."
-msgstr "Un mòdul personalitzat per gestionar els mòduls personalitzats d'arbres web."
+msgstr ""
+"Un mòdul personalitzat per gestionar els mòduls personalitzats d'arbres web."
 
-#: src/CustomModuleManager.php:336 src/ModuleUpdates/GithubModuleUpdate.php:157
-#: src/ModuleUpdates/GithubModuleUpdate.php:228
-msgid "Communication error with %s"
-msgstr "Error de comunicació amb %s"
-
-#: src/CustomModuleManager.php:512
+#: src/CustomModuleManager.php:465
+#, php-format
 msgid "The preferences for the module \"%s\" were updated."
 msgstr "S'han actualitzat les preferències del mòdul \"%s\"."
 
-#: src/CustomModuleManager.php:558
+#: src/CustomModuleManager.php:511
 msgid "Rollback Custom Module Update"
 msgstr "Revertir l'actualització del mòdul personalitzat"
 
-#: src/CustomModuleManager.php:559
+#: src/CustomModuleManager.php:512
 msgid "Rollback"
 msgstr "Tornar enrere"
 
-#: src/CustomModuleManager.php:586
-msgid "The preferences for the custom module \"%s\" were sucessfully updated to the new module version %s."
-msgstr "Les preferències per al mòdul personalitzat \"%s\" s'han actualitzat amb èxit a la nova versió del mòdul %s."
+#: src/CustomModuleManager.php:539
+#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:206
+#, php-format
+msgid ""
+"The preferences for the custom module \"%s\" were sucessfully updated to the "
+"new module version %s."
+msgstr ""
+"Les preferències per al mòdul personalitzat \"%s\" s'han actualitzat amb "
+"èxit a la nova versió del mòdul %s."
 
-#: src/ModuleUpdates/GithubModuleUpdate.php:89
-#: src/ModuleUpdates/UrlModuleUpdate.php:65
-msgid "Could not create the %s update service. Configuration parameter \"%s\" missing."
-msgstr "No s'ha pogut crear el servei d'actualització %s. Falta el paràmetre de configuració \"%s\"."
+#: src/Enums/CustomModuleCompatibility.php:50
+msgid "Compatibility not available"
+msgstr ""
 
-#: src/ModuleUpdates/GithubModuleUpdate.php:158
-msgid "Cannot retrieve download URL."
-msgstr "No es pot recuperar l'URL de descàrrega."
+#: src/Enums/CustomModuleCompatibility.php:51
+msgid "Not compatible"
+msgstr ""
 
-#: src/RequestHandlers/CustomModuleUpdatePage.php:80
+#: src/Enums/CustomModuleCompatibility.php:52
+msgid "Possibly compatible"
+msgstr ""
+
+#: src/Enums/CustomModuleCompatibility.php:53
+msgid "Presumably compatible"
+msgstr ""
+
+#: src/Enums/CustomModuleCompatibility.php:54
+msgid "Compatible"
+msgstr ""
+
+#: src/Enums/CustomModuleStatus.php:48
+msgid "Not installed"
+msgstr "No instal·lat"
+
+#: src/Enums/CustomModuleStatus.php:49
+msgid "Disabled"
+msgstr "Discapacitat"
+
+#: src/Enums/CustomModuleStatus.php:50
+msgid "Enabled"
+msgstr ""
+
+#: src/ModuleUpdates/AbstractModuleUpdate.php:171
+#: src/ModuleUpdates/AbstractModuleUpdate.php:173
+#: src/ModuleUpdates/AbstractModuleUpdate.php:175
+msgid "Frontend"
+msgstr "Interfície d'usuari"
+
+#: src/ModuleUpdates/AbstractModuleUpdate.php:199
+msgid "Tags"
+msgstr "Etiquetes"
+
+#: src/ModuleUpdates/AbstractModuleUpdate.php:203
+msgid "Data validation"
+msgstr "Validació de dades"
+
+#: src/ModuleUpdates/PlatformModuleUpdate.php:104
+#: src/ModuleUpdates/UrlModuleUpdate.php:72
+#, php-format
+msgid ""
+"Could not create the %s update service. Configuration parameter \"%s\" "
+"missing."
+msgstr ""
+"No s'ha pogut crear el servei d'actualització %s. Falta el paràmetre de "
+"configuració \"%s\"."
+
+#: src/RequestHandlers/ColumnConfigurationModal.php:62
+msgid "Configure columns and table layout"
+msgstr ""
+
+#: src/RequestHandlers/CustomModuleUpdatePage.php:92
 msgid "Custom Module Updates"
 msgstr "Actualitzacions de mòduls personalitzats"
 
@@ -60,291 +114,522 @@ msgstr "Actualitzacions de mòduls personalitzats"
 msgid "Module Information"
 msgstr "Informació del mòdul"
 
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:113
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:107
+msgid "Could not identify a suitable module upgrade service for custom module"
+msgstr ""
+"No s'ha pogut identificar un servei d'actualització de mòduls adequat per al "
+"mòdul personalitzat."
+
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:115
 msgid "Error during retrieving download URL"
 msgstr "Error en recuperar l'URL de descàrrega"
 
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:165
-msgid "Create temporary folders…"
-msgstr "Crea carpetes temporals..."
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:156
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:170
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:158
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:172
 msgid "Backup…"
 msgstr "Reserva..."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:137
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:159
+msgid "Delete…"
+msgstr "Suprimeix…"
+
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:166
+msgid "Check version…"
+msgstr "Comprova la versió…"
+
+#: src/RequestHandlers/ModuleUpgradeWizardPage.php:167
+msgid "Create temporary folders…"
+msgstr "Crea carpetes temporals..."
+
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:147
 msgid "Update Wizard was aborted"
 msgstr "L'auxiliar d'actualització s'ha avortat"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:220
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:235
+#, php-format
 msgid "Installing module \"%s\" (to folder: \"/module_v4/%s\")"
 msgstr "S'està instal·lant el mòdul \"%s\" (a la carpeta: \"/module_v4/%s\")"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:223
-msgid "Upgrading module \"%s\" (in folder: \"/module_v4/%s\")"
-msgstr "S'està actualitzant el mòdul \"%s\" (a la carpeta: \"/module_v4/%s\")"
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:238
+#, php-format
+msgid "Updating module \"%s\" (in folder: \"/module_v4/%s\")"
+msgstr ""
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:233
-msgid "Version % is the latest version of the custom module. No upgrade is available."
-msgstr "Versió % és la última versió del mòdul personalitzat. No hi ha cap actualització disponible."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:243
+#, php-format
+msgid ""
+"This custom module can only be used with a webtrees version greater or equal "
+"than %s"
+msgstr ""
+"Aquest mòdul personalitzat només es pot utilitzar amb una versió de webtrees "
+"superior o igual a %s"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:252
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:255
-msgid "Installing version: \"%s\""
-msgstr "Versió d'instal·lació: \"%s\""
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:248
+msgid ""
+"The PHP extension \"zip\" is not installed. In order to use the custom "
+"module, your PHP installation needs to include the \"zip\" extension. You "
+"have to activate the extension in your \"php.ini\" file."
+msgstr ""
+"L'extensió PHP \"zip\" no està instal·lada. Per utilitzar el mòdul "
+"personalitzat, la instal·lació de PHP ha d'incloure l'extensió \"zip\". Heu "
+"d'activar l'extensió al fitxer \"php.ini\"."
 
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:256
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:264
+msgid "Latest version"
+msgstr "Darrera versió"
+
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:256
 #: src/RequestHandlers/ModuleUpgradeWizardStep.php:259
-msgid "Upgrading the module from version \"%s\" to version \"%s\""
-msgstr "S'està actualitzant el mòdul de la versió \"%s\" a la versió \"%s\""
+#, php-format
+msgid "Installing version: %s"
+msgstr ""
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:330
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:264
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:267
+#, php-format
+msgid "Upgrading the module to version: %s"
+msgstr ""
+
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:344
+#, php-format
 msgid "A backup of the current module was created in %s seconds."
 msgstr "S'ha creat una còpia de seguretat del mòdul actual en %s segons."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:335
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:349
 msgid "Failed to create a backup of the current module."
 msgstr "No s'ha pogut crear una còpia de seguretat del mòdul actual."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:362
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:376
 msgid "Error during downloading the module zip file."
 msgstr "Error durant la descàrrega del fitxer zip del mòdul."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:394
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:408
 msgid "Error during unzipping the module zip file."
 msgstr "Error en descomprimir el fitxer zip del mòdul."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:511
-msgid "The module %s was rolled back to the current version, because the update created errors."
-msgstr "El mòdul %s s'ha revertit a la versió actual, perquè l'actualització ha creat errors."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:537
+#, php-format
+msgid ""
+"The module %s was rolled back to the current version, because the update "
+"created errors."
+msgstr ""
+"El mòdul %s s'ha revertit a la versió actual, perquè l'actualització ha "
+"creat errors."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:514
-msgid "The installation of module %s was rolled back, because the module created errors."
-msgstr "La instal·lació del mòdul %s s'ha revertit, perquè el mòdul ha creat errors."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:540
+#, php-format
+msgid ""
+"The installation of module %s was rolled back, because the module created "
+"errors."
+msgstr ""
+"La instal·lació del mòdul %s s'ha revertit, perquè el mòdul ha creat errors."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:524
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:550
+#, php-format
 msgid "A roll back of the module %s to the current version failed."
 msgstr "S'ha produït un error en la reversió del mòdul %s a la versió actual."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:526
-msgid "Please try to manually roll back by copying the files from \"/data/tmp/backup/modules_4/%s\" to \"/modules_v4/%s\"."
-msgstr "Si us plau, intenteu revertir manualment copiant els fitxers de \"/data/tmp/backup/modules_4/%s\" a \"/modules_v4/%s\"."
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:552
+#, php-format
+msgid ""
+"Please try to manually roll back by copying the files from \"/data/tmp/"
+"backup/modules_4/%s\" to \"/modules_v4/%s\"."
+msgstr ""
+"Si us plau, intenteu revertir manualment copiant els fitxers de \"/data/tmp/"
+"backup/modules_4/%s\" a \"/modules_v4/%s\"."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:529
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:555
+#, php-format
 msgid "A roll back of the installation of module %s failed."
 msgstr "S'ha produït un error en la reversió de la instal·lació del mòdul %s."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:531
-msgid "Please try to manually roll back by deleting the folder \"/modules_v4/%s\""
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:557
+#, php-format
+msgid ""
+"Please try to manually roll back by deleting the folder \"/modules_v4/%s\""
 msgstr "Proveu de revertir manualment suprimint la carpeta \"/modules_v4/%s\""
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:714
-msgid "continue (reload)"
-msgstr "continuar (recarregar)"
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:605
+#, php-format
+msgid "The module was successfully deleted in %s seconds."
+msgstr "El mòdul s'ha suprimit correctament en %s segons."
 
-#: resources/views/modals/module_information.phtml:63
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:610
+msgid "Error during deleting the module."
+msgstr "Error en suprimir el mòdul."
+
+#: src/RequestHandlers/ReleaseNotesModal.php:71
+msgid "No release notes available"
+msgstr "No hi ha notes de llançament disponibles"
+
+#: src/RequestHandlers/ReleaseNotesModal.php:80
+msgid "Release notes"
+msgstr "Notes de la versió"
+
+#: src/RequestHandlers/VestaInformationModal.php:59
+msgid "Vesta Module Information"
+msgstr ""
+
+#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:202
+#, php-format
+msgid ""
+"Error while trying to update the custom module \"%s\" to the new module "
+"version %s: "
+msgstr ""
+"Error en intentar actualitzar el mòdul personalitzat \"%s\" a la nova versió "
+"del mòdul %s: "
+
+#: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:257
+#, php-format
+msgid ""
+"Error in custom view registration. The custom view \"%s\" has already been "
+"registered by another module. This can lead to unintended behavior. It is "
+"strongly recommended to deactivate one of the modules. The path of the "
+"module with the parallel view is: %s"
+msgstr ""
+"Error en el registre de la vista personalitzada. La vista personalitzada "
+"\"%s\" ja ha estat registrada per un altre mòdul. Això pot provocar un "
+"comportament no desitjat. Es recomana fermament desactivar un dels mòduls. "
+"La ruta del mòdul amb la vista paral·lela és: %s"
+
+#: resources/views/modals/column_configuration.phtml:40
+msgid "Folder"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:56
+#: resources/views/module_update.phtml:227
+msgid "Date Added"
+msgstr "Data afegida"
+
+#: resources/views/modals/column_configuration.phtml:64
+#: resources/views/modals/module_information.phtml:94
+#: resources/views/module_update.phtml:239
+msgid "Update Service"
+msgstr "Servei d'actualització"
+
+#: resources/views/modals/column_configuration.phtml:72
+msgid "Downloads"
+msgstr "Descàrregues"
+
+#: resources/views/modals/column_configuration.phtml:80
+#: resources/views/module_update.phtml:246
+msgid "Select Version"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:88
+msgid "Compatiblity with webtrees version"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:93
+msgid "If empty, column will not be shown."
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:95
+#, php-format
+msgid ""
+"Compatibility information is only available for webtrees versions >= %s."
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:103
+#: resources/views/settings.phtml:109
+msgid "Table layout"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:108
+#: resources/views/settings.phtml:114
+msgid "Table"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:109
+msgid "Table with fixed header row"
+msgstr ""
+
+#: resources/views/modals/column_configuration.phtml:110
+#: resources/views/settings.phtml:116
+msgid "Responsive table (for small screens)"
+msgstr ""
+
+#: resources/views/modals/module_information.phtml:64
 msgid "Documentation"
 msgstr "Documentació"
 
 #: resources/views/modals/module_information.phtml:99
-#: resources/views/module_update.phtml:96
-msgid "Update Service"
-msgstr "Servei d'actualització"
-
-#: resources/views/modals/module_information.phtml:104
 msgid "Module folder"
 msgstr "Carpeta del mòdul"
 
-#: resources/views/modals/module_information.phtml:109
-#: resources/views/module_update.phtml:94
+#: resources/views/modals/module_information.phtml:104
+#: resources/views/module_update.phtml:229
 msgid "Current Version"
 msgstr "Versió actual"
 
-#: resources/views/modals/module_information.phtml:114
-#: resources/views/modals/release_notes.phtml:31
-#: resources/views/module_update.phtml:95
-msgid "Latest Version"
-msgstr "Última versió"
-
-#: resources/views/modals/module_information.phtml:119
+#: resources/views/modals/module_information.phtml:110
 msgid "⚶ Vesta homepage"
 msgstr "⚶ Pàgina d'inici de Vesta"
 
-#: resources/views/modals/module_information.phtml:168
+#: resources/views/modals/module_information.phtml:119
+#, php-format
+msgid "%s repository"
+msgstr ""
+
+#: resources/views/modals/module_information.phtml:159
 #: resources/views/module_usage.phtml:38
 msgid "Module Usage"
 msgstr "Ús del mòdul"
 
-#: resources/views/module_update.phtml:55
-msgid "Typically, custom modules versions are updated every 24 hours. You can check if later versions are available."
-msgstr "Normalment, les versions dels mòduls personalitzats s'actualitzen cada 24 hores. Podeu comprovar si hi ha versions posteriors disponibles."
+#: resources/views/modals/release_notes.phtml:31
+#: resources/views/module_update.phtml:233
+msgid "Latest Version"
+msgstr "Última versió"
 
-#: resources/views/module_update.phtml:85
-msgid "Module Updates"
-msgstr "Actualitzacions de mòduls"
-
-#: resources/views/module_update.phtml:92
-msgid "Folder (within modules_v4)"
-msgstr "Carpeta (dins del modules_v4)"
-
-#: resources/views/module_update.phtml:104
-#: resources/views/module_update.phtml:249
-msgid "not installed"
-msgstr "no instal·lat"
-
-#: resources/views/module_update.phtml:138
-#: resources/views/module_update.phtml:151
-#: resources/views/module_update.phtml:152
-msgid "not available"
-msgstr "no disponible"
-
-#: resources/views/module_update.phtml:252
-msgid "Update module"
-msgstr "Mòdul d'actualització"
-
-#: resources/views/module_update.phtml:255
-msgid "Install module"
-msgstr "Mòdul d'instal·lació"
-
-#: resources/views/settings.phtml:41
-msgid "Manage custom modules"
-msgstr "Gestionar els mòduls personalitzats"
-
-#: resources/views/settings.phtml:70
-msgid "Selection of the custom modules to show"
-msgstr "Selecció dels mòduls personalitzats a mostrar"
-
-#: resources/views/settings.phtml:75
-msgid "Modules to show"
-msgstr "Mòduls a mostrar"
-
-#: resources/views/settings.phtml:82
-msgid "Show all custom modules"
-msgstr "Mostra tots els mòduls personalitzats"
-
-#: resources/views/settings.phtml:89
-msgid "Show installed custom modules (in order to update modules)"
-msgstr "Mostra els mòduls personalitzats instal·lats (per actualitzar els mòduls)"
-
-#: resources/views/settings.phtml:96
-msgid "Show not installed custom modules (in order to install new modules)"
-msgstr "Mostra els mòduls personalitzats no instal·lats (per instal·lar nous mòduls)"
-
-#: resources/views/modals/module_information.phtml:128
-msgid "GitHub repository"
-msgstr "Repositori de GitHub"
-
-#: resources/views/settings.phtml:53
-msgid "Settings for List Menu"
-msgstr "Configuració del menú de llista"
-
-#: resources/views/settings.phtml:58
-msgid "Show menu item in list menu"
-msgstr "Mostra l'element del menú al menú de llista"
-
-#: resources/views/settings.phtml:63
-msgid "If this option is selected, a link to the page \"%s\" will be shown as a list menu item."
-msgstr "Si seleccioneu aquesta opció, es mostrarà un enllaç a la pàgina \"%s\" com a element del menú de llista."
-
-#: resources/views/settings.phtml:103 resources/views/settings.phtml:109
-msgid "GitHub API token"
-msgstr "Testimoni de l'API de GitHub"
-
-#: resources/views/settings.phtml:105
-msgid "The custom module makes intensive use of the GitHub API to retrieve module versions and download URLs. However, GitHub limits the frequency of API calls for a certain IP address. In order to significantly increase the allowed frequency of GitHub API calls, GitHub requires to use a GitHub API token."
-msgstr "El mòdul personalitzat fa un ús intensiu de l'API de GitHub per recuperar versions de mòduls i descarregar URL. Tanmateix, GitHub limita la freqüència de les crides a l'API per a una determinada adreça IP. Per tal d'augmentar significativament la freqüència permesa de crides a l'API de GitHub, GitHub requereix utilitzar un token de l'API de GitHub."
-
-#: resources/views/settings.phtml:106
-msgid "Using a GitHub API token is recommended, if GitHub communication errors occur"
-msgstr "Es recomana utilitzar un token de l'API de GitHub si es produeixen errors de comunicació de GitHub."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:243
-msgid "The PHP extension \"zip\" is not installed. In order to use the custom module, your PHP installation needs to include the \"zip\" extension. You have to activate the extension in your \"php.ini\" file."
-msgstr "L'extensió PHP \"zip\" no està instal·lada. Per utilitzar el mòdul personalitzat, la instal·lació de PHP ha d'incloure l'extensió \"zip\". Heu d'activar l'extensió al fitxer \"php.ini\"."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:238
-msgid "This custom module can only be used with a webtrees version greater or equal than %s"
-msgstr "Aquest mòdul personalitzat només es pot utilitzar amb una versió de webtrees superior o igual a %s"
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:105
-msgid "Could not identify a suitable module upgrade service for custom module"
-msgstr "No s'ha pogut identificar un servei d'actualització de mòduls adequat per al mòdul personalitzat."
-
-#: resources/views/module_update.phtml:52
-msgid "A new version of \"%s\" is available. It is recommended to upgrade to the latest version before other custom modules are installed/upgraded."
-msgstr "Hi ha disponible una nova versió de \"%s\". Es recomana actualitzar a la darrera versió abans d'instal·lar/actualitzar altres mòduls personalitzats."
-
-#: src/ModuleUpdates/AbstractModuleUpdate.php:155
-#: src/ModuleUpdates/AbstractModuleUpdate.php:157
-#: src/ModuleUpdates/AbstractModuleUpdate.php:159
-msgid "Frontend"
-msgstr "Interfície d'usuari"
-
-#: src/ModuleUpdates/AbstractModuleUpdate.php:183
-msgid "Tags"
-msgstr "Etiquetes"
-
-#: src/ModuleUpdates/AbstractModuleUpdate.php:187
-msgid "Data validation"
-msgstr "Validació de dades"
-
-#: src/ModuleUpdates/GithubModuleUpdate.php:265
-msgid "Could not retrieve release notes due to a communication error with GitHub."
-msgstr "No s'han pogut recuperar les notes de la versió a causa d'un error de comunicació amb el GitHub."
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:157
-msgid "Delete…"
-msgstr "Suprimeix…"
-
-#: src/RequestHandlers/ModuleUpgradeWizardPage.php:164
-msgid "Check version…"
-msgstr "Comprova la versió…"
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:571
-msgid "The module was successfully deleted in %s seconds."
-msgstr "El mòdul s'ha suprimit correctament en %s segons."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:576
-msgid "Error during deleting the module."
-msgstr "Error en suprimir el mòdul."
-
-#: src/RequestHandlers/ReleaseNotesModal.php:76
-msgid "No release notes available"
-msgstr "No hi ha notes de llançament disponibles"
-
-#: src/RequestHandlers/ReleaseNotesModal.php:85
-msgid "Release notes"
-msgstr "Notes de la versió"
-
-#: resources/views/module_update.phtml:273
-msgid "Delete module"
-msgstr "Suprimeix el mòdul"
-
-#: resources/views/module_update.phtml:298
-msgid "Press the save button to enable/disable modules according to the checkbox in the \"enabled\" column."
-msgstr "Premeu el botó Desa per activar/desactivar els mòduls segons la casella de selecció de la columna \"activat\"."
-
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:252
-msgid "Latest version"
-msgstr "Darrera versió"
-
-#: resources/views/module_update.phtml:98
-msgid "Install"
-msgstr "Instal·la"
-
-#: resources/views/modals/release_notes.phtml:55
+#: resources/views/modals/release_notes.phtml:58
 msgid "activate update for this version"
 msgstr "activa l'actualització per a aquesta versió"
 
-#: resources/views/modals/release_notes.phtml:55
+#: resources/views/modals/release_notes.phtml:58
 msgid "ignore update for this version"
 msgstr "ignora l'actualització per a aquesta versió"
 
-#: resources/views/modals/module_information.phtml:90
-msgid "Disabled"
-msgstr "Discapacitat"
+#: resources/views/modals/vesta_information.phtml:25
+msgid ""
+"Vesta modules are always handled as a bundle, because Vesta modules do have "
+"dependencies between each other and the module author does not provide "
+"separate releases and installation files for the single modules."
+msgstr ""
 
-#: resources/views/module_update.phtml:108
-#: resources/views/module_update.phtml:253
-msgid "Not installed"
-msgstr "No instal·lat"
+#: resources/views/modals/vesta_information.phtml:28
+msgid ""
+"If one Vesta module is installed, updated or deleted, all Vesta modules are "
+"installed, updated, or deleted at the same time."
+msgstr ""
+
+#: resources/views/modals/vesta_information.phtml:31
+msgid "Please confirm."
+msgstr ""
+
+#: resources/views/modals/vesta_information.phtml:43
+msgid "confirm"
+msgstr ""
+
+#: resources/views/module_update.phtml:157
+#, php-format
+msgid ""
+"A new version of \"%s\" is available. It is recommended to upgrade to the "
+"latest version before other custom modules are installed/upgraded."
+msgstr ""
+"Hi ha disponible una nova versió de \"%s\". Es recomana actualitzar a la "
+"darrera versió abans d'instal·lar/actualitzar altres mòduls personalitzats."
+
+#: resources/views/module_update.phtml:160
+msgid ""
+"Typically, custom modules versions are updated every 24 hours. You can check "
+"if later versions or download counts are available."
+msgstr ""
+"Normalment, les versions dels mòduls personalitzats s'actualitzen cada 24 "
+"hores. Pots comprovar si hi ha versions posteriors o recompte de "
+"descàrregues disponibles."
+
+#: resources/views/module_update.phtml:188
+msgid ""
+"Press the save button to enable/disable modules according to the checkbox in "
+"the \"enabled\" column."
+msgstr ""
+"Premeu el botó Desa per activar/desactivar els mòduls segons la casella de "
+"selecció de la columna \"activat\"."
+
+#: resources/views/module_update.phtml:211
+msgid "Module Updates"
+msgstr "Actualitzacions de mòduls"
+
+#: resources/views/module_update.phtml:221
+msgid "Folder (within modules_v4)"
+msgstr "Carpeta (dins del modules_v4)"
+
+#: resources/views/module_update.phtml:231
+msgid "Selected Version"
+msgstr ""
+
+#: resources/views/module_update.phtml:236
+msgid "Compatibility with webtrees"
+msgstr ""
+
+#: resources/views/module_update.phtml:242
+msgid "Down-loads"
+msgstr "Descàrregues descendents"
+
+#: resources/views/module_update.phtml:248
+msgid "Install"
+msgstr "Instal·la"
+
+#: resources/views/module_update.phtml:294
+#: resources/views/module_update.phtml:385
+#: resources/views/module_update.phtml:422
+msgid "Not available"
+msgstr ""
+
+#: resources/views/module_update.phtml:374
+#: resources/views/module_update.phtml:490
+msgid "N/A"
+msgstr "N/A"
+
+#: resources/views/module_update.phtml:458
+#: resources/views/module_update.phtml:592
+msgid "No compatible version available"
+msgstr ""
+
+#: resources/views/module_update.phtml:461
+msgid "Current version"
+msgstr ""
+
+#: resources/views/module_update.phtml:471
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: resources/views/module_update.phtml:560
+msgid "Update all Vesta modules"
+msgstr ""
+
+#: resources/views/module_update.phtml:562
+msgid "Update to latest version"
+msgstr ""
+
+#: resources/views/module_update.phtml:564
+#, php-format
+msgid "Update to version %s"
+msgstr ""
+
+#: resources/views/module_update.phtml:573
+msgid "Install all Vesta modules"
+msgstr ""
+
+#: resources/views/module_update.phtml:579
+msgid "Install latest version"
+msgstr ""
+
+#: resources/views/module_update.phtml:581
+#, php-format
+msgid "Install version %s"
+msgstr ""
+
+#: resources/views/module_update.phtml:590
+msgid "No update service available"
+msgstr ""
+
+#: resources/views/module_update.phtml:597
+msgid "Manual updating/merging required"
+msgstr ""
+
+#: resources/views/module_update.phtml:625
+msgid "Delete all Vesta modules"
+msgstr ""
+
+#: resources/views/module_update.phtml:628
+msgid "Delete module"
+msgstr "Suprimeix el mòdul"
+
+#: resources/views/settings.phtml:43
+msgid "Manage custom modules"
+msgstr "Gestionar els mòduls personalitzats"
+
+#: resources/views/settings.phtml:54
+msgid "Settings for List Menu"
+msgstr "Configuració del menú de llista"
+
+#: resources/views/settings.phtml:59
+msgid "Show menu item in list menu"
+msgstr "Mostra l'element del menú al menú de llista"
+
+#: resources/views/settings.phtml:64
+#, php-format
+msgid ""
+"If this option is selected, a link to the page \"%s\" will be shown as a "
+"list menu item."
+msgstr ""
+"Si seleccioneu aquesta opció, es mostrarà un enllaç a la pàgina \"%s\" com a "
+"element del menú de llista."
+
+#: resources/views/settings.phtml:71
+msgid "Selection of the custom modules to show"
+msgstr "Selecció dels mòduls personalitzats a mostrar"
+
+#: resources/views/settings.phtml:76
+msgid "Modules to show"
+msgstr "Mòduls a mostrar"
+
+#: resources/views/settings.phtml:83
+msgid "Show all custom modules"
+msgstr "Mostra tots els mòduls personalitzats"
+
+#: resources/views/settings.phtml:90
+msgid "Show installed custom modules (in order to update modules)"
+msgstr ""
+"Mostra els mòduls personalitzats instal·lats (per actualitzar els mòduls)"
+
+#: resources/views/settings.phtml:97
+msgid "Show not installed custom modules (in order to install new modules)"
+msgstr ""
+"Mostra els mòduls personalitzats no instal·lats (per instal·lar nous mòduls)"
+
+#: resources/views/settings.phtml:104
+msgid "Layout of the custom modules table"
+msgstr ""
+
+#: resources/views/settings.phtml:115
+msgid "Table with fixed header"
+msgstr ""
+
+#: resources/views/settings.phtml:124
+msgid "GitHub/Codeberg API tokens"
+msgstr ""
+
+#: resources/views/settings.phtml:126
+msgid ""
+"The custom module makes intensive use of the GitHub and Codeberg API to "
+"retrieve module versions and download URLs. However, the frequency of API "
+"calls for a certain IP address is limited. In order to significantly "
+"increase the allowed frequency of API calls, API tokens are required."
+msgstr ""
+
+#: resources/views/settings.phtml:127
+msgid ""
+"Specifically, using Codeberg and GitHub API tokens is recommended, if "
+"Codeberg or GitHub communication errors occur."
+msgstr ""
+
+#: resources/views/settings.phtml:130
+msgid "Codeberg API token"
+msgstr ""
+
+#: resources/views/settings.phtml:138
+msgid "GitHub API token"
+msgstr "Testimoni de l'API de GitHub"
+
+#: resources/views/settings.phtml:148
+msgid "Settings for Website Logs"
+msgstr ""
+
+#: resources/views/settings.phtml:153
+msgid "Log custom module installation"
+msgstr ""
+
+#: resources/views/settings.phtml:158
+msgid ""
+"By selecting this option, information about custom module installation will "
+"be logged in the webtrees website logs."
+msgstr ""
+
+#: resources/views/settings.phtml:165
+msgid "Debug Settings"
+msgstr ""
+
+#: resources/views/settings.phtml:170
+msgid "Debug logs"
+msgstr ""
+
+#: resources/views/settings.phtml:175
+msgid ""
+"By selecting this option, additional debug information about communication "
+"errors with hosting platforms (e.g. GitHub, Codeberg) will be logged in the "
+"webtrees website logs."
+msgstr ""
