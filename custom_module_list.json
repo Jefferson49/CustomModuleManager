@@ -985,8 +985,8 @@
         ],
         "gregorwolf1973/webtrees-lebensbuehne": [
             {
-                "version": "1.15.0",
-                "time": "2026-11-15",
+                "version": "1.15.1",
+                "time": "2026-12-04",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -2593,8 +2593,8 @@
         ],
         "julienmayeur/webtrees-story-of-the-day": [
             {
-                "version": "1.2.0",
-                "time": "2026-06-28",
+                "version": "1.2.2",
+                "time": "2026-12-05",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2.6 || >=2.3.0"
                 },
