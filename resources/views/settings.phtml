@@ -125,6 +125,7 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModule
 	</div>
 	<p><?= I18N::translate('The custom module makes intensive use of the GitHub and Codeberg API to retrieve module versions and download URLs. However, the frequency of API calls for a certain IP address is limited. In order to significantly increase the allowed frequency of API calls, API tokens are required.'); ?></p>
 	<p><?= I18N::translate('Specifically, using Codeberg and GitHub API tokens is recommended, if Codeberg or GitHub communication errors occur.') ?></p>
+	<p><?= I18N::translate('To create API tokens, use the buttons on the right side of the API token fields and follow the instructions on the respective platform. Also refer to the related "%s" chapter.', '<a href="https://github.com/Jefferson49/CustomModuleManager#github-and-codeberg-api-tokens" target="_blank">' . MoreI18N::xlate('Readme') . '</a>') ?></p>
 	<div class="row">
 		<label class="col-sm-3 col-form-label wt-page-options-label" for="codeberg_api_token">
 			<?= I18N::translate('Codeberg API token') ?>

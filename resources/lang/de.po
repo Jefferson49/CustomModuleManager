@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CustomModuleManager\n"
-"POT-Creation-Date: 2026-12-05 10:36+0100\n"
-"PO-Revision-Date: 2026-12-05 10:37+0100\n"
+"POT-Creation-Date: 2026-12-05 13:14+0100\n"
+"PO-Revision-Date: 2026-12-05 13:15+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -619,31 +619,42 @@ msgstr ""
 "Insbesondere wird die Verwendung von Codeberg/GitHub API-Tokens empfohlen, "
 "wenn Codeberg- oder GitHub-Kommunikationsfehler auftreten."
 
-#: resources/views/settings.phtml:130
+#: resources/views/settings.phtml:128
+#, php-format
+msgid ""
+"To create API tokens, use the buttons on the right side of the API token "
+"fields and follow the instructions on the respective platform. Also refer to "
+"the related \"%s\" chapter."
+msgstr ""
+"Um API-Token zu erstellen, verwenden Sie die Schaltflächen rechts neben den "
+"API-Token-Feldern und befolgen Sie die Anweisungen auf der jeweiligen "
+"Plattform. Beachten Sie zudem das entsprechende  „%s“ Kapitel."
+
+#: resources/views/settings.phtml:131
 msgid "Codeberg API token"
 msgstr "Codeberg API-Token"
 
-#: resources/views/settings.phtml:136
+#: resources/views/settings.phtml:137
 msgid "Create new API token at Codeberg"
 msgstr "Neues API-Token bei Codeberg erstellen"
 
-#: resources/views/settings.phtml:143
+#: resources/views/settings.phtml:144
 msgid "GitHub API token"
 msgstr "GitHub API-Token"
 
-#: resources/views/settings.phtml:149
+#: resources/views/settings.phtml:150
 msgid "Create new API token at GitHub"
 msgstr "Neues API-Token bei GitHub erstellen"
 
-#: resources/views/settings.phtml:158
+#: resources/views/settings.phtml:159
 msgid "Settings for Website Logs"
 msgstr "Einstellungen für Webseitenprotokolle"
 
-#: resources/views/settings.phtml:163
+#: resources/views/settings.phtml:164
 msgid "Log custom module installation"
 msgstr "Die Installation von Erweiterungsmodulen protokollieren"
 
-#: resources/views/settings.phtml:168
+#: resources/views/settings.phtml:169
 msgid ""
 "By selecting this option, information about custom module installation will "
 "be logged in the webtrees website logs."
@@ -651,15 +662,15 @@ msgstr ""
 "Bei Auswahl dieser Option werden Informationen zur Installation von "
 "Erweiterungsodulen in den Websiteprotokollen aufgezeichnet."
 
-#: resources/views/settings.phtml:175
+#: resources/views/settings.phtml:176
 msgid "Debug Settings"
 msgstr "Debug-Einstellungen"
 
-#: resources/views/settings.phtml:180
+#: resources/views/settings.phtml:181
 msgid "Debug logs"
 msgstr "Debug-Logeinträge"
 
-#: resources/views/settings.phtml:185
+#: resources/views/settings.phtml:186
 msgid ""
 "By selecting this option, additional debug information about communication "
 "errors with hosting platforms (e.g. GitHub, Codeberg) will be logged in the "
