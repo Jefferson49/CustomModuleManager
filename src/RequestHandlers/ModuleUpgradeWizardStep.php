@@ -45,7 +45,9 @@ use Fisharebest\Webtrees\User;
 use Fisharebest\Webtrees\Validator;
 use Fisharebest\Webtrees\Webtrees;
 use Illuminate\Support\Collection;
+use Jefferson49\Webtrees\Helpers\Functions;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
+use Jefferson49\Webtrees\Log\CustomModuleLog;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Factories\CustomModuleUpdateFactory;
 use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\AbstractModuleUpdate;
@@ -129,7 +131,7 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
         $this->webtrees_upgrade_service = $webtrees_upgrade_service;
         $this->maintenance_mode_service = $maintenance_mode_service;
         $this->timeout_service          = $timeout_service;
-        $this->custom_module_manager    = Registry::container()->get(CustomModuleManager::class);
+        $this->custom_module_manager    = Functions::getFromContainer(CustomModuleManager::class);
     }
 
     /**
@@ -191,7 +193,7 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                 return $this->wizardStepUnzip($zip_file, $unzip_folder);
 
             case self::STEP_COPY:
-                return $this->wizardStepCopyAndCleanUp($module_names, $zip_file, $action);
+                return $this->wizardStepCopyAndCleanUp($module_names, $action, $version);
 
             case self::STEP_ROLLBACK:
                 return $this->wizardStepRollback($module_names, CustomModuleManager::ACTION_UPDATE, $error_message);
@@ -413,15 +415,15 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
 
     /**
      * @param array                  $module_names         A list with all module names, which shall be updated
-     * @param string                 $zip_file             The ZIP file name
      * @param string                 $action               The action to be performed, i.e. update or install
+     * @param string                 $version              The version to be installed or updated to
      *
      * @return ResponseInterface
      */
     private function wizardStepCopyAndCleanUp(
         array      $module_names,
-        string     $zip_file,
-        string     $action = CustomModuleManager::ACTION_UPDATE
+        string     $action = CustomModuleManager::ACTION_UPDATE,
+        string     $version = ''
     ): ResponseInterface {
 
         if (!in_array($action, [CustomModuleManager::ACTION_UPDATE, CustomModuleManager::ACTION_INSTALL])) {
@@ -435,8 +437,8 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
 
         try {
             foreach ($module_names as $module_name => $standard_module_name) {
-                $installation_folder    = $module_update_service::getInstallationFolderFromModuleName($module_name);
-                $update_filesystem      = Registry::filesystem()->root(self::UPGRADE_FOLDER . Webtrees::MODULES_PATH);
+                $installation_folder = $module_update_service::getInstallationFolderFromModuleName($module_name);
+                $update_filesystem   = Registry::filesystem()->root(self::UPGRADE_FOLDER . Webtrees::MODULES_PATH);
 
                 // If Vesta, take standard Vesta folder
                 if ($module_update_service->name() === VestaModuleUpdate::NAME) {
@@ -463,6 +465,17 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                 $destination_filesystem = Registry::filesystem()->root(Webtrees::MODULES_PATH . $installation_folder);
 
                 $this->webtrees_upgrade_service->moveFiles($source_filesystem, $destination_filesystem);
+
+                // Log installation or update
+                if (boolval($this->custom_module_manager->getPreference(CustomModuleManager::PREF_LOG_MODULE_INSTALLATION, '1'))) {
+
+                    CustomModuleLog::addCustomModuleInstallationLog($this->custom_module_manager,
+                        ($action === CustomModuleManager::ACTION_INSTALL ? 'Installed custom module: ' : 'Updated custom module: ') .
+                        $this->module_update_service->title() .
+                        ', installation folder within modules_v4: ' . $installation_folder .
+                        ', version: ' . $version
+                    );
+                }
             }
 
             $alert      = MoreI18N::xlate('The update is complete.');
@@ -575,6 +588,16 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                 // Delete module files
                 $root_filesystem = Registry::filesystem()->root();
                 $root_filesystem->deleteDirectory(Webtrees::MODULES_PATH . $installation_folder);
+
+                // Log removal of module
+                if (boolval($this->custom_module_manager->getPreference(CustomModuleManager::PREF_LOG_MODULE_INSTALLATION, '1'))) {
+
+                    CustomModuleLog::addCustomModuleInstallationLog($this->custom_module_manager,
+                        'Removed custom module: ' .
+                        $this->module_update_service->title() .
+                        ', folder: ' . $installation_folder
+                    );
+                }
             }
 
             $end_time   = (float) Registry::timeStampFactory()->now()->format('U.u');

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dd51a50e1be94439f602fa0f52e44305",
+    "content-hash": "99d119bda70058fb4c37604a2c24757a",
     "packages": [
         {
             "name": "composer/semver",
@@ -532,7 +532,7 @@
         },
         {
             "name": "illuminate/conditionable",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/conditionable.git",
@@ -578,7 +578,7 @@
         },
         {
             "name": "illuminate/contracts",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/contracts.git",
@@ -626,7 +626,7 @@
         },
         {
             "name": "illuminate/macroable",
-            "version": "v12.74.0",
+            "version": "v12.75.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/macroable.git",
@@ -672,11 +672,11 @@
         },
         {
             "name": "jefferson49/webtrees-common",
-            "version": "1.4.84",
+            "version": "1.4.86",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Jefferson49/webtrees-common.git",
-                "reference": "3820a86ad183112743c69adde63a6808b8d16a3b"
+                "reference": "29a3106d5b5b25735d90f5e395f8ee4772b7c918"
             },
             "require": {
                 "composer/semver": "=3.4.4",
@@ -721,7 +721,7 @@
                 "webtrees",
                 "webtrees-module"
             ],
-            "time": "2026-11-28T14:05:03+00:00"
+            "time": "2026-12-05T05:32:00+00:00"
         },
         {
             "name": "psr/simple-cache",

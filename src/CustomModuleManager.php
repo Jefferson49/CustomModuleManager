@@ -64,6 +64,7 @@ use Jefferson49\Webtrees\Helpers\Functions;
 use Jefferson49\Webtrees\Helpers\GithubService;
 use Jefferson49\Webtrees\Http\Middleware\RequireHttpPostMethod;
 use Jefferson49\Webtrees\Log\CustomModuleLogInterface;
+use Jefferson49\Webtrees\Log\CustomModuleLogTrait;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Configuration\ModuleUpdateServiceConfiguration;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Factories\CustomModuleUpdateFactory;
 use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\CodebergModuleUpdate;
@@ -105,6 +106,7 @@ class CustomModuleManager extends AbstractModule implements
     use ModuleConfigTrait;
     use ModuleGlobalTrait;
     use ModuleListTrait;
+    use CustomModuleLogTrait;
 
 	//Custom module version
 	public const CUSTOM_VERSION = 'v3.0.0';
@@ -146,6 +148,7 @@ class CustomModuleManager extends AbstractModule implements
     public const PREF_SHOW_COLUMN_DOWNLOADS   = 'show_column_downloads';
     public const PREF_SHOW_COLUMN_SELECT_VERS = 'show_column_select_version';
     public const PREF_SHOW_COLUMN_FOLDER      = 'show_column_folder';
+    public const PREF_LOG_MODULE_INSTALLATION = 'log_module_installation';
 
     public const PREF_TABLE_LAYOUT            = 'table_layout';
     public const PREF_VESTA_CONFIRMED         = 'vesta_confirmed';
@@ -415,15 +418,16 @@ class CustomModuleManager extends AbstractModule implements
         return $this->viewResponse(
             self::viewsNamespace() . '::settings',
             [
-                'runs_with_webtrees_version'   => CustomModuleManager::runsWithInstalledWebtreesVersion(),
-                'php_extension_zip_missing'    => !extension_loaded('zip'),
-                'title'                        => $this->title(),
-                self::PREF_CODEBERG_API_TOKEN  => $this->getPreference(self::PREF_CODEBERG_API_TOKEN, ''),
-                self::PREF_GITHUB_API_TOKEN    => $this->getPreference(self::PREF_GITHUB_API_TOKEN, ''),
-                self::PREF_MODULES_TO_SHOW     => $this->getPreference(self::PREF_MODULES_TO_SHOW, self::PREF_SHOW_ALL),
-				self::PREF_SHOW_MENU_LIST_ITEM => boolval($this->getPreference(self::PREF_SHOW_MENU_LIST_ITEM, '1')),
-				self::PREF_TABLE_LAYOUT        => $this->getPreference(self::PREF_TABLE_LAYOUT, self::TABLE_LAYOUT_STICKY_HEAD),
-				self::PREF_DEBUGGING_ACTIVATED => boolval($this->getPreference(self::PREF_DEBUGGING_ACTIVATED, '0')),
+                'runs_with_webtrees_version'       => CustomModuleManager::runsWithInstalledWebtreesVersion(),
+                'php_extension_zip_missing'        => !extension_loaded('zip'),
+                'title'                            => $this->title(),
+                self::PREF_CODEBERG_API_TOKEN      => $this->getPreference(self::PREF_CODEBERG_API_TOKEN, ''),
+                self::PREF_GITHUB_API_TOKEN        => $this->getPreference(self::PREF_GITHUB_API_TOKEN, ''),
+                self::PREF_MODULES_TO_SHOW         => $this->getPreference(self::PREF_MODULES_TO_SHOW, self::PREF_SHOW_ALL),
+				self::PREF_SHOW_MENU_LIST_ITEM     => boolval($this->getPreference(self::PREF_SHOW_MENU_LIST_ITEM, '1')),
+				self::PREF_TABLE_LAYOUT            => $this->getPreference(self::PREF_TABLE_LAYOUT, self::TABLE_LAYOUT_STICKY_HEAD),
+				self::PREF_DEBUGGING_ACTIVATED     => boolval($this->getPreference(self::PREF_DEBUGGING_ACTIVATED, '0')),
+				self::PREF_LOG_MODULE_INSTALLATION => boolval($this->getPreference(self::PREF_LOG_MODULE_INSTALLATION, '1')),
             ]
         );
     }
@@ -437,13 +441,14 @@ class CustomModuleManager extends AbstractModule implements
      */
     public function postAdminAction(ServerRequestInterface $request): ResponseInterface
     {
-        $save                = Validator::parsedBody($request)->string('save', '');
-        $codeberg_api_token  = Validator::parsedBody($request)->string(self::PREF_CODEBERG_API_TOKEN, '');
-        $github_api_token    = Validator::parsedBody($request)->string(self::PREF_GITHUB_API_TOKEN, '');
-        $modules_to_show     = Validator::parsedBody($request)->string(self::PREF_MODULES_TO_SHOW, self::PREF_SHOW_ALL);
-        $show_menu_list_item = Validator::parsedBody($request)->boolean(self::PREF_SHOW_MENU_LIST_ITEM, false);
-        $table_layout        = Validator::parsedBody($request)->string(self::PREF_TABLE_LAYOUT, SELF::TABLE_LAYOUT_STICKY_HEAD);
-        $debugging_activated = Validator::parsedBody($request)->boolean(self::PREF_DEBUGGING_ACTIVATED, false);
+        $save                    = Validator::parsedBody($request)->string('save', '');
+        $codeberg_api_token      = Validator::parsedBody($request)->string(self::PREF_CODEBERG_API_TOKEN, '');
+        $github_api_token        = Validator::parsedBody($request)->string(self::PREF_GITHUB_API_TOKEN, '');
+        $modules_to_show         = Validator::parsedBody($request)->string(self::PREF_MODULES_TO_SHOW, self::PREF_SHOW_ALL);
+        $show_menu_list_item     = Validator::parsedBody($request)->boolean(self::PREF_SHOW_MENU_LIST_ITEM, false);
+        $table_layout            = Validator::parsedBody($request)->string(self::PREF_TABLE_LAYOUT, SELF::TABLE_LAYOUT_STICKY_HEAD);
+        $debugging_activated     = Validator::parsedBody($request)->boolean(self::PREF_DEBUGGING_ACTIVATED, false);
+        $log_module_installation = Validator::parsedBody($request)->boolean(self::PREF_LOG_MODULE_INSTALLATION, false);
 
         //Save the received settings to the user preferences
         if ($save === '1') {
@@ -453,6 +458,7 @@ class CustomModuleManager extends AbstractModule implements
 			$this->setPreference(self::PREF_SHOW_MENU_LIST_ITEM, $show_menu_list_item ? '1' : '0');
 			$this->setPreference(self::PREF_TABLE_LAYOUT, $table_layout);
 			$this->setPreference(self::PREF_DEBUGGING_ACTIVATED, $debugging_activated ? '1' : '0');
+			$this->setPreference(self::PREF_LOG_MODULE_INSTALLATION, $log_module_installation ? '1' : '0');
         }
 
         //Finally, show a success message
