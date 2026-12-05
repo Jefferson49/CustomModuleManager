@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CustomModuleManager\n"
-"POT-Creation-Date: 2026-12-03 06:26+0100\n"
-"PO-Revision-Date: 2026-12-03 06:29+0100\n"
+"POT-Creation-Date: 2026-12-05 10:36+0100\n"
+"PO-Revision-Date: 2026-12-05 10:37+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -15,28 +15,28 @@ msgstr ""
 "X-Poedit-KeywordsList: translate\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: src/CustomModuleManager.php:287
+#: src/CustomModuleManager.php:289
 msgid "Custom Module Manager"
 msgstr "Management von Erweiterungsmodulen"
 
-#: src/CustomModuleManager.php:300
+#: src/CustomModuleManager.php:302
 msgid "A custom module to manage webtrees custom modules."
 msgstr "Ein Erweiterungsmodul zum Verwalten von webtrees-Erweiterungsmodulen."
 
-#: src/CustomModuleManager.php:463
+#: src/CustomModuleManager.php:465
 #, php-format
 msgid "The preferences for the module \"%s\" were updated."
 msgstr "Die Einstellungen für das Modul \"%s\" wurden aktualisiert."
 
-#: src/CustomModuleManager.php:509
+#: src/CustomModuleManager.php:511
 msgid "Rollback Custom Module Update"
 msgstr "Aktualisierung des Erweiterungsmoduls rückgängig machen"
 
-#: src/CustomModuleManager.php:510
+#: src/CustomModuleManager.php:512
 msgid "Rollback"
 msgstr "Rückgängig machen"
 
-#: src/CustomModuleManager.php:537
+#: src/CustomModuleManager.php:539
 #: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:206
 #, php-format
 msgid ""
@@ -209,7 +209,7 @@ msgstr "Fehler beim Herunterladen der ZIP-Datei des Moduls."
 msgid "Error during unzipping the module zip file."
 msgstr "Fehler beim Entpacken der ZIP-Datei des Moduls."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:536
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:537
 #, php-format
 msgid ""
 "The module %s was rolled back to the current version, because the update "
@@ -218,7 +218,7 @@ msgstr ""
 "Das Modul %s wurde auf die bisherige Version zurückgesetzt, weil die "
 "Aktualisierung Fehler verursachte."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:539
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:540
 #, php-format
 msgid ""
 "The installation of module %s was rolled back, because the module created "
@@ -227,13 +227,13 @@ msgstr ""
 "Die Installation von Modul %s wurde rückgängig gemacht, weil das Modul "
 "Fehler verursachte."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:549
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:550
 #, php-format
 msgid "A roll back of the module %s to the current version failed."
 msgstr ""
 "Ein Rollback des Moduls %s auf die bisherige Version ist fehlgeschlagen."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:551
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:552
 #, php-format
 msgid ""
 "Please try to manually roll back by copying the files from \"/data/tmp/"
@@ -243,12 +243,12 @@ msgstr ""
 "Dateien von \"/data/tmp/backup/modules_4/%s\" nach \"/modules_v4/%s\" "
 "kopieren."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:554
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:555
 #, php-format
 msgid "A roll back of the installation of module %s failed."
 msgstr "Ein Rollback der Installation von Modul %s ist fehlgeschlagen."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:556
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:557
 #, php-format
 msgid ""
 "Please try to manually roll back by deleting the folder \"/modules_v4/%s\""
@@ -256,12 +256,12 @@ msgstr ""
 "Bitte versuchen Sie, die Dateien manuell zurückzusetzen, indem Sie den "
 "Ordner \"/modules_4/%s\" löschen"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:599
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:605
 #, php-format
 msgid "The module was successfully deleted in %s seconds."
 msgstr "Das Modul wurde in %s Sekunden erfolgreich gelöscht."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:604
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:610
 msgid "Error during deleting the module."
 msgstr "Fehler beim Löschen des Moduls."
 
@@ -623,19 +623,27 @@ msgstr ""
 msgid "Codeberg API token"
 msgstr "Codeberg API-Token"
 
-#: resources/views/settings.phtml:138
+#: resources/views/settings.phtml:136
+msgid "Create new API token at Codeberg"
+msgstr "Neues API-Token bei Codeberg erstellen"
+
+#: resources/views/settings.phtml:143
 msgid "GitHub API token"
 msgstr "GitHub API-Token"
 
-#: resources/views/settings.phtml:148
+#: resources/views/settings.phtml:149
+msgid "Create new API token at GitHub"
+msgstr "Neues API-Token bei GitHub erstellen"
+
+#: resources/views/settings.phtml:158
 msgid "Settings for Website Logs"
 msgstr "Einstellungen für Webseitenprotokolle"
 
-#: resources/views/settings.phtml:153
+#: resources/views/settings.phtml:163
 msgid "Log custom module installation"
 msgstr "Die Installation von Erweiterungsmodulen protokollieren"
 
-#: resources/views/settings.phtml:158
+#: resources/views/settings.phtml:168
 msgid ""
 "By selecting this option, information about custom module installation will "
 "be logged in the webtrees website logs."
@@ -643,15 +651,15 @@ msgstr ""
 "Bei Auswahl dieser Option werden Informationen zur Installation von "
 "Erweiterungsodulen in den Websiteprotokollen aufgezeichnet."
 
-#: resources/views/settings.phtml:165
+#: resources/views/settings.phtml:175
 msgid "Debug Settings"
 msgstr "Debug-Einstellungen"
 
-#: resources/views/settings.phtml:170
+#: resources/views/settings.phtml:180
 msgid "Debug logs"
 msgstr "Debug-Logeinträge"
 
-#: resources/views/settings.phtml:175
+#: resources/views/settings.phtml:185
 msgid ""
 "By selecting this option, additional debug information about communication "
 "errors with hosting platforms (e.g. GitHub, Codeberg) will be logged in the "

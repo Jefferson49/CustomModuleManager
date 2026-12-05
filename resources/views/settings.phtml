@@ -129,16 +129,26 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModule
 		<label class="col-sm-3 col-form-label wt-page-options-label" for="codeberg_api_token">
 			<?= I18N::translate('Codeberg API token') ?>
 		</label>
-		<div class="col-sm-9 wt-page-options-value">
-			<input class="form-control" id="codeberg_api_token" name="codeberg_api_token" type="text" value="<?= e($codeberg_api_token) ?>">
+		<div class="col-sm-6 col-md-9 wt-page-options-value">
+		    <div class="input-group">
+				<input class="form-control" id="codeberg_api_token" name="codeberg_api_token" type="text" value="<?= e($codeberg_api_token) ?>">
+				<a href="https://codeberg.org/user/settings/applications" target="_blank" class="btn btn-secondary">
+					<?= I18N::translate('Create new API token at Codeberg') ?>
+				</a>
+		    </div>
 		</div>
 	</div>
 	<div class="row">
 		<label class="col-sm-3 col-form-label wt-page-options-label" for="github_api_token">
 			<?= I18N::translate('GitHub API token') ?>
 		</label>
-		<div class="col-sm-9 wt-page-options-value">
-			<input class="form-control" id="github_api_token" name="github_api_token" type="text" value="<?= e($github_api_token) ?>">
+		<div class="col-sm-6 col-md-9 wt-page-options-value">
+		    <div class="input-group">
+				<input class="form-control" id="github_api_token" name="github_api_token" type="text" value="<?= e($github_api_token) ?>">
+				<a href="https://github.com/settings/tokens/new?description=Webtrees%20Custom%20Module%20Manager" target="_blank" class="btn btn-secondary">
+					<?= I18N::translate('Create new API token at GitHub') ?>
+				</a>
+		    </div>
 		</div>
 	</div>
 
