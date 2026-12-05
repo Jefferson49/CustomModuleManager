@@ -478,7 +478,7 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                 }
             }
 
-            $alert      = MoreI18N::xlate('The update is complete.');
+            $alert      = MoreI18N::xlate('The upgrade is complete.');
             $alert_type = self::ALERT_SUCCESS;
         }
         catch (Throwable $exception) {
