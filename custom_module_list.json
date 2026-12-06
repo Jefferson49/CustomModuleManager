@@ -1341,8 +1341,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.17",
-                "time": "2026-12-03",
+                "version": "2.2.6.18",
+                "time": "2026-12-05",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4882,7 +4882,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_classic_laf": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.6.2.1",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4966,7 +4966,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_extended_relationships": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.6.2.1",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5078,7 +5078,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.6.2.1",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
