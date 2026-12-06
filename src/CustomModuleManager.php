@@ -41,6 +41,7 @@ use Composer\Semver\VersionParser;
 use Fisharebest\Webtrees\Auth;
 use Fisharebest\Webtrees\FlashMessages;
 use Fisharebest\Webtrees\Http\Middleware\AuthAdministrator;
+use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Module\AbstractModule;
 use Fisharebest\Webtrees\Module\ModuleConfigInterface;
@@ -95,18 +96,20 @@ use Throwable;
 
 
 class CustomModuleManager extends AbstractModule implements
+    CustomModuleLogInterface,
     MiddlewareInterface,
-    ModuleCustomInterface,
 	ModuleConfigInterface,
+    ModuleCustomInterface,
     ModuleGlobalInterface,
-    ModuleListInterface,
-    CustomModuleLogInterface
+    ModuleListInterface
 {
-    use ModuleCustomTrait;
+    use CustomModuleLogTrait;
     use ModuleConfigTrait;
+    use ModuleCustomTrait;
     use ModuleGlobalTrait;
     use ModuleListTrait;
-    use CustomModuleLogTrait;
+    use ViewResponseTrait;
+
 
 	//Custom module version
 	public const CUSTOM_VERSION = 'v3.1.0';
