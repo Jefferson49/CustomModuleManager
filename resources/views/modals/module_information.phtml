@@ -23,6 +23,7 @@ use function view;
  * @var string                      $module_update_service_name
  * @var string                      $module_title
  * @var string                      $module_description
+ * @var string                      $default_module_description
  * @var bool                        $show_default_description
  * @var CustomModuleStatus          $module_status
  * @var bool                        $is_theme
@@ -30,6 +31,7 @@ use function view;
  * @var string                      $current_version
  * @var string                      $installation_folder
  * @var string                      $documentation_url
+ * @var string                      $current_language
  */
 
 ?>
@@ -53,9 +55,13 @@ use function view;
     <div class="row mb-3">
         <p>
             <?php if ($show_default_description) : ?>
-                <?= CustomModuleManager::DEFAULT_LANGUAGE_PREFIX ?><br>
+                <?php if (strpos($current_language, 'en-', 0) === false) : ?>
+                    <?= CustomModuleManager::DEFAULT_LANGUAGE_PREFIX ?><br>
+                <?php endif ?>
+                <?= e($default_module_description) ?>
+            <?php else : ?>
+                <?= e($module_description) ?>
             <?php endif ?>
-            <?= e($module_description) ?>
         </p>
     </div>
 

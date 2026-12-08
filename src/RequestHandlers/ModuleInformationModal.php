@@ -62,6 +62,7 @@ class ModuleInformationModal implements RequestHandlerInterface
         $module_title               = Validator::queryParams($request)->string('module_title', '');
         $show_default_title         = Validator::queryParams($request)->boolean('show_default_title', false);
         $module_description         = Validator::queryParams($request)->string('module_description', '');
+        $default_module_description = Validator::queryParams($request)->string('default_module_description', '');
         $show_default_description   = Validator::queryParams($request)->boolean('show_default_description', false);
         $module_status              = Validator::queryParams($request)->integer('module_status', CustomModuleStatus::NOT_INSTALLED->value);
         $is_theme                   = Validator::queryParams($request)->boolean('is_theme', false);
@@ -69,6 +70,7 @@ class ModuleInformationModal implements RequestHandlerInterface
         $current_version            = Validator::queryParams($request)->string('current_version', '');
         $installation_folder        = Validator::queryParams($request)->string('installation_folder', '');
         $documentation_url          = Validator::queryParams($request)->string('documentation_url', '');
+        $current_language           = Validator::queryParams($request)->string('current_language', '');
 
         $module_service = new ModuleService;
         $module = $module_service->findByName($module_name, true);
@@ -85,6 +87,7 @@ class ModuleInformationModal implements RequestHandlerInterface
                 'module_title'               => $module_title,
                 'show_default_title'         => $show_default_title,
                 'module_description'         => $module_description,
+                'default_module_description' => $default_module_description,
                 'show_default_description'   => $show_default_description,
                 'module_status'              => CustomModuleStatus::from($module_status),
                 'is_theme'                   => $is_theme,
@@ -92,6 +95,7 @@ class ModuleInformationModal implements RequestHandlerInterface
                 'current_version'            => $current_version,
                 'installation_folder'        => $installation_folder,
                 'documentation_url'          => $documentation_url,
+                'current_language'           => $current_language,
         ]);
     }
 }

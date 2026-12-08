@@ -311,12 +311,9 @@ $order = [[$sort_column, 'desc']];
                     <?php endif ?>
 
                     <?php $installation_folder = AbstractModuleUpdate::getInstallationFolderFromModuleName($module_name) ?>
-                    <?php $show_default_description = ($module_description === '' OR $module_description === $default_module_description) && strpos($current_language, 'en', 0) === false ?>
+                    <?php $show_default_description = $module_description === '' OR $module_description === $default_module_description ?>
                     <?php if ($module_title === '') : ?>
                         <?php $module_title = $default_module_title ?>
-                    <?php endif ?>
-                    <?php if ($show_default_description) : ?>
-                        <?php $module_description = $default_module_description ?>
                     <?php endif ?>
                     <?php $module_title_sort = str_replace(["\u26b6 ", "\u210d ", "\u210d&\u210dwt ", '⚶ ', 'ℍ ', 'ℍ&ℍwt ', ], '', $module_title) ?>
                     <?php $short_module_name = substr($module_name, 0, 25) . '_' ?>
@@ -330,6 +327,7 @@ $order = [[$sort_column, 'desc']];
                                 'module_update_service_name' => $module_update_service_name,
                                 'module_title'               => $module_title,
                                 'module_description'         => $module_description,
+                                'default_module_description' => $default_module_description,
                                 'date_added'                 => $date_added,
                                 'show_default_description'   => $show_default_description,
                                 'module_status'              => $module_status->value,
@@ -338,6 +336,7 @@ $order = [[$sort_column, 'desc']];
                                 'current_version'            => $current_version,
                                 'installation_folder'        => $installation_folder,
                                 'documentation_url'          => $documentation_url,
+                                'current_language'           => $current_language,
                             ])) ?>">
                             <?= e($module_title) ?>
                         </a>
@@ -347,9 +346,13 @@ $order = [[$sort_column, 'desc']];
                         <?php if ($show_column_description) : ?>
                             <td>
                                 <?php if ($show_default_description) : ?>
-                                    <?= CustomModuleManager::DEFAULT_LANGUAGE_PREFIX ?><br>
+                                    <?php if (strpos($current_language, 'en-', 0) === false) : ?>
+                                        <?= CustomModuleManager::DEFAULT_LANGUAGE_PREFIX ?><br>
+                                    <?php endif ?>
+                                    <?= substr($default_module_description, 0, 255) ?>
+                                <?php else : ?>
+                                    <?= substr($module_description, 0, 255) ?>
                                 <?php endif ?>
-                                <?= substr($module_description, 0, 255) ?>
                             </td>
                         <?php endif ?>
 
