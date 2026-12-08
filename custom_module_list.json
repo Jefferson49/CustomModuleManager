@@ -4309,6 +4309,34 @@
                         "name": "Thomas Bugge"
                     }
                 ]
+            },
+            {
+                "version": "1.26.0",
+                "time": "2026-11-01",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "thobgg/api4webtrees",
+                "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_api4webtrees_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "github_repo": "thobgg/api4webtrees",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "api4webtrees",
+                            "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user."
+                        },
+                        "date_added": "2026-10-25"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Thomas Bugge"
+                    }
+                ]
             }
         ],
         "thobgg/dna4webtrees": [
