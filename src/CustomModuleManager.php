@@ -1096,30 +1096,28 @@ class CustomModuleManager extends AbstractModule implements
     /**
      * Get version before
      *
-     * @param array  $module_versions
-     * @param string $version
+     * @param array  $module_versions  List of module versions sorted in descending order
+     * @param string $version          The version to find the one before
      *
-     * @return string
+     * @return string  The version before the given version, or an empty string if none was found
      */
     private static function getVersionBefore(array $module_versions, string $version): string {
 
+        // Sort module versions in descending order
         uasort($module_versions, function (array $a, array $b) {
                 return Comparator::greaterThan($a['version'], $b['version']) ? -1 : 1;
             }
         );
 
-        $version_before = '';
-
+        // Return the first version that is less than the given version
         foreach($module_versions as $module_version) {
 
-            if (Comparator::greaterThanOrEqualTo($module_version['version'], $version)) {
-                return $version_before;
+            if (Comparator::lessThan($module_version['version'], $version)) {
+                return $module_version['version'];
             }
-
-            $version_before = $module_version['version'];
         }
 
-        return $version_before;
+        return '';
     }
 
     /**
