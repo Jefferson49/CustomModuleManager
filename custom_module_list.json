@@ -1341,8 +1341,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.18",
-                "time": "2026-12-05",
+                "version": "2.2.6.19",
+                "time": "2026-12-09",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3752,8 +3752,8 @@
         ],
         "pewu/topola-webtrees": [
             {
-                "version": "2.2.0",
-                "time": "2025-01-27",
+                "version": "2.3.0",
+                "time": "2026-12-09",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4286,8 +4286,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.33.0",
-                "time": "2026-12-08",
+                "version": "1.34.0",
+                "time": "2026-12-09",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
