@@ -1637,7 +1637,7 @@
                         "params": {
                             "repository": "huhwt/huhwt-fta",
                             "tag_prefix": "v",
-                            "category": "frontend",
+                            "category": "admin",
                             "title": "\u210d Family trees Assistant",
                             "description": "A treeview-diagram, showing the ancestors and descendants of an individual."
                         },
