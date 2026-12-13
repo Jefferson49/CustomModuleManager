@@ -1296,6 +1296,49 @@
                 }
             }
         ],
+        "hartenthaler/hh_contextual_family_tree": [
+            {
+                "version": "2.2.6.0",
+                "time": "2026-12-13",
+                "name": "hartenthaler/hh_contextual_family_tree",
+                "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_hh_contextual_family_tree_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "hartenthaler/hh_contextual_family_tree",
+                            "tag_prefix": "v",
+                            "category": "charts",
+                            "title": "Contextual Family Tree",
+                            "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges."
+                        },
+                        "date_added": "2026-12-13"
+                    }
+                },
+                "require": {
+                    "php": ">=8.2",
+                    "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
+                },
+                "authors": [
+                    {
+                        "name": "Hermann Hartenthaler",
+                        "homepage": "https://github.com/hartenthaler"
+                    }
+                ],
+                "homepage": "https://github.com/hartenthaler/hh_contextual_family_tree",
+                "support": {
+                    "issues": "https://github.com/hartenthaler/hh_contextual_family_tree/issues"
+                },
+                "type": "webtrees-module",
+                "license": "GPL-3.0-or-later",
+                "autoload": {
+                    "psr-4": {
+                        "Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"
+                    }
+                }
+            }
+        ],
         "hartenthaler/hh_exid": [
             {
                 "version": "2.2.6.4",
