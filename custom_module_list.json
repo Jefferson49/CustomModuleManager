@@ -946,6 +946,60 @@
         ],
         "elysch/webtrees-mitalteli-report-researchtasks": [
             {
+                "version": "3.4.8",
+                "time": "2026-12-13",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.0.0"
+                },
+                "name": "elysch/mitalteli-report-researchtasks",
+                "description": "A webtrees custom module to add a report of Research Tasks.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_mitalteli-report-researchtasks_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "elysch/webtrees-mitalteli-report-researchtasks",
+                            "category": "reports",
+                            "title": "Research tasks report",
+                            "description": "A research tasks Report with filters and other options."
+                        },
+                        "date_added": ""
+                    }
+                },
+                "require": {
+                    "php": ">=7.4"
+                },
+                "authors": [
+                    {
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
+            },
+            {
                 "version": "3.4.7",
                 "time": "2026-12-10",
                 "conflict": {
@@ -1001,8 +1055,8 @@
         ],
         "elysch/webtrees-mitalteli-show-xref": [
             {
-                "version": "4.3.2",
-                "time": "2026-12-10",
+                "version": "4.3.3",
+                "time": "2026-12-13",
                 "conflict": {
                     "fisharebest/webtrees": "<2.0.0"
                 },
@@ -1051,7 +1105,8 @@
                 ],
                 "config": {
                     "prepend-autoloader": false
-                }
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
             },
             {
                 "version": "4.3.1",
@@ -4471,8 +4526,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.41.0",
-                "time": "2026-12-10",
+                "version": "1.45.0",
+                "time": "2026-12-12",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
