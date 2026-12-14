@@ -4627,6 +4627,36 @@
                 }
             }
         ],
+        "thobgg/family4webtrees": [
+            {
+                "version": "0.7.1",
+                "time": "2026-12-13",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "thobgg/family4webtrees",
+                "description": "A modern interface for webtrees, currently read-only.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_family4webtrees_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "thobgg/family4webtrees",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Family4Webtrees",
+                            "description": "A modern interface for webtrees, currently read-only."
+                        },
+                        "date_added": "2026-12-14"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Thomas Bugge"
+                    }
+                ]
+            }
+        ],
         "thobgg/ofb4webtrees": [
             {
                 "version": "0.1.0",
