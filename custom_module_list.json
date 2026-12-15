@@ -1538,8 +1538,8 @@
         ],
         "hartenthaler/hh_contextual_family_tree": [
             {
-                "version": "2.2.6.0",
-                "time": "2026-12-13",
+                "version": "2.2.6.1",
+                "time": "2026-12-15",
                 "name": "hartenthaler/hh_contextual_family_tree",
                 "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
                 "extra": {
@@ -1556,33 +1556,33 @@
                         "date_added": "2026-12-14"
                     }
                 },
+                "require": {
+                    "php": ">=8.2",
+                    "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
+                },
                 "authors": [
                     {
                         "name": "Hermann Hartenthaler",
                         "homepage": "https://github.com/hartenthaler"
                     }
                 ],
-                "type": "webtrees-module",
-                "license": "GPL-3.0-or-later",
-                "require": {
-                    "php": ">=8.2",
-                    "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"
-                    }
-                },
                 "homepage": "https://github.com/hartenthaler/hh_contextual_family_tree",
                 "support": {
                     "issues": "https://github.com/hartenthaler/hh_contextual_family_tree/issues"
                 },
+                "type": "webtrees-module",
                 "keywords": [
                     "webtrees",
                     "genealogy",
                     "chart",
                     "contextual-family-tree"
-                ]
+                ],
+                "license": "GPL-3.0-or-later",
+                "autoload": {
+                    "psr-4": {
+                        "Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"
+                    }
+                }
             }
         ],
         "hartenthaler/hh_exid": [
@@ -4575,8 +4575,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.46.0",
-                "time": "2026-12-14",
+                "version": "1.47.0",
+                "time": "2026-12-15",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
@@ -4678,8 +4678,8 @@
         ],
         "thobgg/family4webtrees": [
             {
-                "version": "0.8.0",
-                "time": "2026-12-14",
+                "version": "0.11.0",
+                "time": "2026-12-15",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
