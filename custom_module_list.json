@@ -1313,55 +1313,6 @@
                 ]
             }
         ],
-        "hartenthaler/hh_contextual_family_tree": [
-            {
-                "version": "2.2.6.0",
-                "time": "2026-12-13",
-                "name": "hartenthaler/hh_contextual_family_tree",
-                "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_hh_contextual_family_tree_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "hartenthaler/hh_contextual_family_tree",
-                            "tag-prefix": "v",
-                            "category": "charts",
-                            "title": "Contextual Family Tree",
-                            "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges."
-                        },
-                        "date_added": "2026-12-14"
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "Hermann Hartenthaler",
-                        "homepage": "https://github.com/hartenthaler"
-                    }
-                ],
-                "type": "webtrees-module",
-                "license": "GPL-3.0-or-later",
-                "require": {
-                    "php": ">=8.2",
-                    "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"
-                    }
-                },
-                "homepage": "https://github.com/hartenthaler/hh_contextual_family_tree",
-                "support": {
-                    "issues": "https://github.com/hartenthaler/hh_contextual_family_tree/issues"
-                },
-                "keywords": [
-                    "webtrees",
-                    "genealogy",
-                    "chart",
-                    "contextual-family-tree"
-                ]
-            }
-        ],
         "hartenthaler/german-chancellors-presidents": [
             {
                 "version": "2.2.1.3",
@@ -1583,6 +1534,55 @@
                         "Hartenthaler\\Webtrees\\Module\\UnlinkedIndividual\\": "./"
                     }
                 }
+            }
+        ],
+        "hartenthaler/hh_contextual_family_tree": [
+            {
+                "version": "2.2.6.0",
+                "time": "2026-12-13",
+                "name": "hartenthaler/hh_contextual_family_tree",
+                "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_hh_contextual_family_tree_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "hartenthaler/hh_contextual_family_tree",
+                            "tag-prefix": "v",
+                            "category": "charts",
+                            "title": "Contextual Family Tree",
+                            "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges."
+                        },
+                        "date_added": "2026-12-14"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Hermann Hartenthaler",
+                        "homepage": "https://github.com/hartenthaler"
+                    }
+                ],
+                "type": "webtrees-module",
+                "license": "GPL-3.0-or-later",
+                "require": {
+                    "php": ">=8.2",
+                    "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
+                },
+                "autoload": {
+                    "psr-4": {
+                        "Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"
+                    }
+                },
+                "homepage": "https://github.com/hartenthaler/hh_contextual_family_tree",
+                "support": {
+                    "issues": "https://github.com/hartenthaler/hh_contextual_family_tree/issues"
+                },
+                "keywords": [
+                    "webtrees",
+                    "genealogy",
+                    "chart",
+                    "contextual-family-tree"
+                ]
             }
         ],
         "hartenthaler/hh_exid": [
@@ -4041,8 +4041,8 @@
         ],
         "pewu/topola-webtrees": [
             {
-                "version": "2.3.0",
-                "time": "2026-12-09",
+                "version": "2.4.0",
+                "time": "2026-12-14",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4575,8 +4575,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.45.0",
-                "time": "2026-12-12",
+                "version": "1.46.0",
+                "time": "2026-12-14",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
@@ -4678,8 +4678,8 @@
         ],
         "thobgg/family4webtrees": [
             {
-                "version": "0.7.1",
-                "time": "2026-12-13",
+                "version": "0.8.0",
+                "time": "2026-12-14",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
