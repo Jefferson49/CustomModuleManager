@@ -1548,7 +1548,7 @@
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "hartenthaler/hh_contextual_family_tree",
-                            "tag-prefix": "v",
+                            "tag_prefix": "v",
                             "category": "charts",
                             "title": "Contextual Family Tree",
                             "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges."
