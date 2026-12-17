@@ -782,8 +782,8 @@
         ],
         "elysch/webtrees-mitalteli-chart-family-book": [
             {
-                "version": "2.0.7",
-                "time": "2026-12-10",
+                "version": "3.0.0",
+                "time": "2026-12-16",
                 "conflict": {
                     "fisharebest/webtrees": "<2.0.0"
                 },
@@ -832,7 +832,8 @@
                 ],
                 "config": {
                     "prepend-autoloader": false
-                }
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
             },
             {
                 "version": "2.0.6",
@@ -1538,8 +1539,8 @@
         ],
         "hartenthaler/hh_contextual_family_tree": [
             {
-                "version": "2.2.6.1",
-                "time": "2026-12-15",
+                "version": "2.2.6.2",
+                "time": "2026-12-16",
                 "name": "hartenthaler/hh_contextual_family_tree",
                 "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
                 "extra": {
