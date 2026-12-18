@@ -4483,6 +4483,66 @@
                 ]
             }
         ],
+        "schoaf/webtrees-contribution-request": [
+            {
+                "version": "0.3",
+                "time": "2026-10-25",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "schoaf/webtrees-contribution-request",
+                "description": "Asks someone without an account to fill in details about one person in the family tree.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-contribution-request_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "schoaf/webtrees-contribution-request",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Ask for information",
+                            "description": "Asks someone without an account to fill in details about one person in the family tree."
+                        },
+                        "date_added": "2026-12-18"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Andreas Scharf"
+                    }
+                ]
+            }
+        ],
+        "schoaf/webtrees-family-health": [
+            {
+                "version": "0.3",
+                "time": "2026-11-22",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "schoaf/webtrees-family-health",
+                "description": "Record illnesses in the family and sum them up for the doctor – visible only to your own blood relatives.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-family-health_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "schoaf/webtrees-family-health",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Family health",
+                            "description": "Record illnesses in the family and sum them up for the doctor – visible only to your own blood relatives."
+                        },
+                        "date_added": "2026-12-18"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Andreas Scharf"
+                    }
+                ]
+            }
+        ],
         "squatteur/webtrees-branch-statistics": [
             {
                 "version": "2.0",
