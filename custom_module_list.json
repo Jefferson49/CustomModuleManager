@@ -4543,6 +4543,37 @@
                 ]
             }
         ],
+        "serjnazarov/webtrees-telegram-tree": [
+            {
+                "version": "0.7.2",
+                "time": "2026-12-18",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "serjnazarov/webtrees-telegram-tree",
+                "description": "Turns a Telegram bot into a family-tree assistant: PNG charts of ancestors, descendants or an hourglass tree, birthdays and a scheduled digest, relationship charts, \"me in the tree\" card and tree statistics.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_telegram-tree_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "serjnazarov/webtrees-telegram-tree",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "Telegram Tree",
+                            "description": "Turns a Telegram bot into a family-tree assistant: PNG charts, birthdays and a digest, relationship charts and statistics."
+                        },
+                        "date_added": "2026-12-18"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Sergey Nazarov",
+                        "homepage": "https://github.com/serjnazarov"
+                    }
+                ]
+            }
+        ],
         "squatteur/webtrees-branch-statistics": [
             {
                 "version": "2.0",
