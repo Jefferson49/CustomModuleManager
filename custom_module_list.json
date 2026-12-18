@@ -1539,8 +1539,8 @@
         ],
         "hartenthaler/hh_contextual_family_tree": [
             {
-                "version": "2.2.6.2",
-                "time": "2026-12-16",
+                "version": "2.2.6.3",
+                "time": "2026-12-17",
                 "name": "hartenthaler/hh_contextual_family_tree",
                 "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
                 "extra": {
@@ -4485,7 +4485,7 @@
         ],
         "schoaf/webtrees-contribution-request": [
             {
-                "version": "0.3",
+                "version": "0.3.0",
                 "time": "2026-10-25",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
@@ -4521,7 +4521,7 @@
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
                 "name": "schoaf/webtrees-family-health",
-                "description": "Record illnesses in the family and sum them up for the doctor – visible only to your own blood relatives.",
+                "description": "Record illnesses in the family and sum them up for the doctor \u2013 visible only to your own blood relatives.",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_webtrees-family-health_",
@@ -4531,7 +4531,7 @@
                             "tag_prefix": "v",
                             "category": "frontend",
                             "title": "Family health",
-                            "description": "Record illnesses in the family and sum them up for the doctor – visible only to your own blood relatives."
+                            "description": "Record illnesses in the family and sum them up for the doctor \u2013 visible only to your own blood relatives."
                         },
                         "date_added": "2026-12-18"
                     }
