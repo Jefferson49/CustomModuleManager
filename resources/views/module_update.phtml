@@ -178,7 +178,7 @@ $order = [[$sort_column, 'desc']];
                 </button>
             </td>
             <td>
-                <div id="module-filter-bar" class="sticky-top">
+                <div id="module-filter-bar" class="sticky-top" style="z-index: 1;">
                     <!-- Search box will be moved here -->
                 </div>
             </td>
@@ -211,7 +211,7 @@ $order = [[$sort_column, 'desc']];
                 <?= I18N::translate('Module Updates') ?>
             </caption>
 
-            <thead <?= $table_layout === CustomModuleManager::TABLE_LAYOUT_STICKY_HEAD ? 'class="sticky-top"' : '' ?>>
+            <thead <?= $table_layout === CustomModuleManager::TABLE_LAYOUT_STICKY_HEAD ? 'class="sticky-top" style="z-index: 1;"' : '' ?>>
                 <tr>
                     <th><?= MoreI18N::xlate('Title') ?></th>
                     <?php if ($show_column_description) : ?>
