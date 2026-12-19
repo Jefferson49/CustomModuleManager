@@ -65,7 +65,7 @@ if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
 }
 
 // Configuration of module update table
-$sort_column = 6;
+$sort_column = 5;
 
 // Title
 $data_colums[] = ['type' => 'html'];
@@ -95,10 +95,10 @@ if ($show_column_date_added) {
 }
 
 // Current version
-$data_colums[] = ['sortable' => false];
+$data_colums[] = null;
 
 // Latest version
-$data_colums[] = ['sortable' => false];
+$data_colums[] = null;
 
 // Compatibility
 if ($show_column_compatibility) {
