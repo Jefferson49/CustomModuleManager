@@ -1539,8 +1539,8 @@
         ],
         "hartenthaler/hh_contextual_family_tree": [
             {
-                "version": "2.2.6.3",
-                "time": "2026-12-17",
+                "version": "2.2.6.4",
+                "time": "2026-12-18",
                 "name": "hartenthaler/hh_contextual_family_tree",
                 "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
                 "extra": {
@@ -4563,7 +4563,7 @@
                             "title": "Telegram Tree",
                             "description": "Turns a Telegram bot into a family-tree assistant: PNG charts, birthdays and a digest, relationship charts and statistics."
                         },
-                        "date_added": "2026-12-18"
+                        "date_added": "2026-12-19"
                     }
                 },
                 "authors": [
@@ -4890,8 +4890,8 @@
         ],
         "thobgg/webtrees-sammlungen": [
             {
-                "version": "1.10.0",
-                "time": "2026-10-11",
+                "version": "1.10.2",
+                "time": "2026-12-18",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
