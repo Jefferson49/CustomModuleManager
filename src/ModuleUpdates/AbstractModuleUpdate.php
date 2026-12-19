@@ -37,7 +37,6 @@ use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Webtrees;
-use Illuminate\Support\Collection;
 use Jefferson49\Webtrees\Exceptions\HostingPlatformCommunicationError;
 use Jefferson49\Webtrees\Helpers\Functions;
 use Jefferson49\Webtrees\Helpers\PlatformService;
@@ -224,6 +223,22 @@ abstract class AbstractModuleUpdate
      * @return string
      */
     public function getRepository(): string {
+        return '';
+    }
+
+    /**
+     * Get the repository owner of the module
+     *
+     * @return string
+     */
+    public function getRepositoryOwner(): string {
+
+        $delimiter_pos = strrpos($this->getRepository(), '/');
+
+        if ($delimiter_pos !== false) {
+            return substr($this->getRepository(), 0, $delimiter_pos);
+        }
+
         return '';
     }
 

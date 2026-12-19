@@ -258,6 +258,13 @@ interface CustomModuleUpdateInterface
     public function getRepository(): string;
 
     /**
+     * Get the repository owner of the module
+     *
+     * @return string
+     */
+    public function getRepositoryOwner(): string;
+
+    /**
      * Get the hosting platform of the module, e.g. GitHub or Codeberg
      *
      * @return string

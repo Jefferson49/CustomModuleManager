@@ -42,6 +42,7 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInforma
  * @var string                           $modules_to_show
  * @var bool                             $show_column_description
  * @var bool                             $show_column_folder
+ * @var bool                             $show_column_author
  * @var bool                             $show_column_category
  * @var bool                             $show_column_date_added
  * @var bool                             $show_column_compatibility
@@ -78,6 +79,12 @@ if ($show_column_description) {
 
 // Folder
 if ($show_column_folder) {
+    $data_colums[] = null;
+    $sort_column++;
+}
+
+// Author
+if ($show_column_author) {
     $data_colums[] = null;
     $sort_column++;
 }
@@ -220,6 +227,9 @@ $order = [[$sort_column, 'desc']];
                     <?php if ($show_column_folder) : ?>
                         <th><?= I18N::translate('Folder (within modules_v4)') ?></th>
                     <?php endif ?>
+                    <?php if ($show_column_author) : ?>
+                        <th><?= MoreI18N::xlate('Author') ?></th>
+                    <?php endif ?>
                     <?php if ($show_column_category) : ?>
                         <th><?= MoreI18N::xlate('Category') ?></th>
                     <?php endif ?>
@@ -360,6 +370,24 @@ $order = [[$sort_column, 'desc']];
                         <?php if ($show_column_folder) : ?>
                             <td data-sort="<?= e($installation_folder) ?>">
                                 <?= e($installation_folder) ?>
+                            </td>
+                        <?php endif ?>
+
+                        <!-- Author -->
+                        <?php if ($show_column_author) : ?>
+                            <td>
+                                <?php if ($update_service_available) : ?>
+                                    <?= e($module_update_service->getRepositoryOwner()) ?>
+                                <?php endif ?>
+                                <?php if ($module !== null && $module->customModuleAuthorName() !== '') : ?>
+                                    <?php if ($update_service_available) : ?>
+                                        <br><?= '(' ?>
+                                    <?php endif ?>
+                                    <?= $module->customModuleAuthorName() ?>
+                                    <?php if ($update_service_available) : ?>
+                                        <?= ')' ?>
+                                    <?php endif ?>
+                                <?php endif ?>
                             </td>
                         <?php endif ?>
 

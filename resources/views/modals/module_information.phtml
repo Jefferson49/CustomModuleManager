@@ -145,7 +145,7 @@ use function view;
         <?php endif ?>
         <?php if ($module !== null && $module->customModuleAuthorName() !== '') : ?>
             <?= view('icons/individual') ?>
-            <?= MoreI18N::xlate('Author' . ': ') ?>
+            <?= MoreI18N::xlate('Author') . ': ' ?>
             <?= $module->customModuleAuthorName() ?>
             <br>
         <?php endif ?>

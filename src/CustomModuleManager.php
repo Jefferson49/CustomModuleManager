@@ -144,6 +144,7 @@ class CustomModuleManager extends AbstractModule implements
     public const PREF_SHOW_MENU_LIST_ITEM     = 'show_menu_list_item';
     public const PREF_IGNORE_VERSION          = 'ignore';
     public const PREF_SHOW_COLUMN_DESCR       = 'show_column_description';
+    public const PREF_SHOW_COLUMN_AUTHOR      = 'show_column_author';
     public const PREF_SHOW_COLUMN_CATEGORY    = 'show_column_category';
     public const PREF_SHOW_COLUMN_DATE_ADDED  = 'show_column_date_added';
     public const PREF_SHOW_COLUMN_COMPATIB    = 'show_column_compatibility';
