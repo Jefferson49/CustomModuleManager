@@ -1631,8 +1631,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.19",
-                "time": "2026-12-09",
+                "version": "2.2.6.20",
+                "time": "2026-12-19",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -2450,6 +2450,84 @@
             }
         ],
         "jefferson49/webtrees-api": [
+            {
+                "version": "1.4.0",
+                "time": "2026-12-19",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2"
+                },
+                "name": "jefferson49/webtrees-api",
+                "description": "A webtrees custom module to provide a Web based API, also supporting MCP.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-api_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "Jefferson49/webtrees-API",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "webtrees API",
+                            "description": "A custom module to provide an API for webtrees."
+                        },
+                        "date_added": "2026-02-15"
+                    }
+                },
+                "require": {
+                    "php": ">=8.4",
+                    "fig/http-message-util": "1.1.5",
+                    "jefferson49/webtrees-common": ">=1.4.87",
+                    "mcp/sdk": "=v0.9.0",
+                    "zircote/swagger-php": "=5.8.3",
+                    "liberu-genealogy/php-gedcom": "=4.2.0",
+                    "league/oauth2-server": "*"
+                },
+                "replace": {
+                    "psr/event-dispatcher": "*",
+                    "psr/http-server-handler": "*",
+                    "psr/http-server-middleware": "*",
+                    "psr/log": "*",
+                    "symfony/polyfill-ctype": "*",
+                    "symfony/polyfill-php85": "*",
+                    "symfony/service-contracts": "*",
+                    "symfony/string": "*"
+                },
+                "authors": [
+                    {
+                        "name": "Markus Hemprich",
+                        "homepage": "https://github.com/jefferson49",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/jefferson49/webtrees-api",
+                "support": {
+                    "issues": "https://github.com/jefferson49/webtrees-api/issues"
+                },
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/Jefferson49/webtrees-common.git",
+                        "type": "git"
+                    }
+                ],
+                "custom_repositories": [
+                    {
+                        "url": "https://github.com/Jefferson49/php-gedcom.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false,
+                    "allow-plugins": {
+                        "php-http/discovery": true
+                    }
+                }
+            },
             {
                 "version": "1.3.0",
                 "time": "2026-11-01",
