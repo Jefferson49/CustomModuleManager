@@ -87,6 +87,7 @@ In order to get an API token from Codeberg, the following steps need to be taken
 + Press the "**Manage custom modules**" button
 + Optionally: Activate list menu item in the module settings
 + If activated: **Select menu "Lists" => "Custom Module Manager"**
++ Administrators are notified when installed custom modules have updates available. The update list is cached for 24 hours, so changes to installed or ignored versions may take up to 24 hours to appear. Notifications can be disabled in the module settings or hidden for 24 hours for the current administrator.
 
 ### View: Custom Module List
 ![Screenshot](resources/img/screenshot.jpg)

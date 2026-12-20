@@ -46,7 +46,7 @@ use function view;
         </fieldset>
         <fieldset class="row">
             <legend class="col-sm-3 col-form-label wt-page-options-label">
-                <?= I18N::translate('Author') ?>
+                <?= MoreI18N::xlate('Author') ?>
             </legend>
             <div class="col-sm-9 wt-page-options-value">
                 <?= view('components/checkbox', ['label' => MoreI18N::xlate('Show'), 'name' => CustomModuleManager::PREF_SHOW_COLUMN_AUTHOR, 'checked' => $show_column_author]) ?>

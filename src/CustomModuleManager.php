@@ -80,6 +80,7 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ModuleInform
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ModuleUpgradeWizardPage;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ModuleUpgradeWizardStep;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ReleaseNotesModal;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\UpdateNotificationAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInformationAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInformationModal;
 use Jefferson49\Webtrees\Module\ModuleCustomTrait;
@@ -126,37 +127,34 @@ class CustomModuleManager extends AbstractModule implements
     //Whether the current version is lower than the latest version of the module
     private static bool $is_lower_than_latest_version;
 
-    //The module configuration (including all available module data)
-    private static array $configuration = [];
-
-
     //Prefences, Settings
-	public const PREF_MODULE_VERSION          = 'module_version';
-    public const PREF_DEBUGGING_ACTIVATED     = 'debugging_activated';
-	public const PREF_CODEBERG_API_TOKEN      = 'codeberg_api_token';
-	public const PREF_GITHUB_API_TOKEN        = 'github_api_token';
-	public const PREF_LAST_UPDATED_MODULE     = 'last_updated_module';
-    public const PREF_ROLLBACK_ONGOING        = 'rollback_ongoing';
-    public const PREF_MODULES_TO_SHOW         = 'modules_to_show';
-    public const PREF_SHOW_ALL                = 'show_all_modules';
-    public const PREF_SHOW_INSTALLED          = 'show_installed_modules';
-    public const PREF_SHOW_NOT_INSTALLED      = 'show_not_installed_modules';
-    public const PREF_SHOW_MENU_LIST_ITEM     = 'show_menu_list_item';
-    public const PREF_IGNORE_VERSION          = 'ignore';
-    public const PREF_SHOW_COLUMN_DESCR       = 'show_column_description';
-    public const PREF_SHOW_COLUMN_AUTHOR      = 'show_column_author';
-    public const PREF_SHOW_COLUMN_CATEGORY    = 'show_column_category';
-    public const PREF_SHOW_COLUMN_DATE_ADDED  = 'show_column_date_added';
-    public const PREF_SHOW_COLUMN_COMPATIB    = 'show_column_compatibility';
-    public const PREF_SHOW_COLUMN_UPD_SERV    = 'show_column_update_service';
-    public const PREF_SHOW_COLUMN_DOWNLOADS   = 'show_column_downloads';
-    public const PREF_SHOW_COLUMN_SELECT_VERS = 'show_column_select_version';
-    public const PREF_SHOW_COLUMN_FOLDER      = 'show_column_folder';
-    public const PREF_LOG_MODULE_INSTALLATION = 'log_module_installation';
-
-    public const PREF_TABLE_LAYOUT            = 'table_layout';
-    public const PREF_VESTA_CONFIRMED         = 'vesta_confirmed';
-    public const PREF_COMP_WEBTREES_VERSION   = 'webtrees_version';
+	public const PREF_MODULE_VERSION            = 'module_version';
+    public const PREF_DEBUGGING_ACTIVATED       = 'debugging_activated';
+	public const PREF_CODEBERG_API_TOKEN        = 'codeberg_api_token';
+	public const PREF_GITHUB_API_TOKEN          = 'github_api_token';
+	public const PREF_LAST_UPDATED_MODULE       = 'last_updated_module';
+    public const PREF_ROLLBACK_ONGOING          = 'rollback_ongoing';
+    public const PREF_MODULES_TO_SHOW           = 'modules_to_show';
+    public const PREF_SHOW_ALL                  = 'show_all_modules';
+    public const PREF_SHOW_INSTALLED            = 'show_installed_modules';
+    public const PREF_SHOW_NOT_INSTALLED        = 'show_not_installed_modules';
+    public const PREF_SHOW_MENU_LIST_ITEM       = 'show_menu_list_item';
+    public const PREF_SHOW_UPDATE_NOTICES       = 'show_update_notices';
+    public const PREF_HIDE_UPDATE_NOTICES_UNTIL = 'hide_update_notices_until';
+    public const PREF_IGNORE_VERSION            = 'ignore';
+    public const PREF_SHOW_COLUMN_DESCR         = 'show_column_description';
+    public const PREF_SHOW_COLUMN_AUTHOR        = 'show_column_author';
+    public const PREF_SHOW_COLUMN_CATEGORY      = 'show_column_category';
+    public const PREF_SHOW_COLUMN_DATE_ADDED    = 'show_column_date_added';
+    public const PREF_SHOW_COLUMN_COMPATIB      = 'show_column_compatibility';
+    public const PREF_SHOW_COLUMN_UPD_SERV      = 'show_column_update_service';
+    public const PREF_SHOW_COLUMN_DOWNLOADS     = 'show_column_downloads';
+    public const PREF_SHOW_COLUMN_SELECT_VERS   = 'show_column_select_version';
+    public const PREF_SHOW_COLUMN_FOLDER        = 'show_column_folder';
+    public const PREF_LOG_MODULE_INSTALLATION   = 'log_module_installation';
+    public const PREF_TABLE_LAYOUT              = 'table_layout';
+    public const PREF_VESTA_CONFIRMED           = 'vesta_confirmed';
+    public const PREF_COMP_WEBTREES_VERSION     = 'webtrees_version';
 
     //Table layout
     public const TABLE_LAYOUT_TABLE       = 'table_layout_table';
@@ -180,6 +178,7 @@ class CustomModuleManager extends AbstractModule implements
     public const ROUTE_COLUMN_CONF_ACTION  = '/column-config-action';
     public const ROUTE_VESTA_INFORMATION   = '/vesta-information';
     public const ROUTE_VESTA_INFO_ACTION   = '/vesta-information-action';
+    public const ROUTE_UPDATE_NOTIFICATION = '/update-notification-action';
 
     //Language
     public const DEFAULT_LANGUAGE         = 'en-US';
@@ -193,6 +192,9 @@ class CustomModuleManager extends AbstractModule implements
 
     //Cache
     public const CACHE_REALEASE_INFO      = 'cmm-release-info-';
+    public const CACHE_MODULE_UPDATES     = 'cache-module-updates-v2';
+    public const UPDATE_CACHE_TTL         = 86400;
+    public const UPDATE_NOTICE_MARKER     = 'cmm-update-notice';
 
     //Config GitHub
     public const CONFIG_GITHUB_BRANCH      = 'config';
@@ -279,6 +281,81 @@ class CustomModuleManager extends AbstractModule implements
         Functions::registerRoute(self::ROUTE_COLUMN_CONF_ACTION, ColumnConfigurationAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_VESTA_INFORMATION, VestaInformationModal::class, null, [AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_VESTA_INFO_ACTION, VestaInformationAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
+        Functions::registerRoute(self::ROUTE_UPDATE_NOTIFICATION, UpdateNotificationAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
+    }
+
+    /**
+     * Return available updates for installed modules. The result is cached for 24 hours.
+     *
+     * @param bool $fetch_latest Whether to fetch the latest custom module versions
+     *
+     * @return array<string, string> Module name => available version
+     */
+    public function checkModuleUpdates(bool $fetch_latest = false): array
+    {
+        // If latest updates shall be fetched, we delete the cache in advance
+        if ($fetch_latest) {
+            Registry::cache()->file()->forget(self::CACHE_MODULE_UPDATES);
+        }
+
+        return Registry::cache()->file()->remember(self::CACHE_MODULE_UPDATES, function () use ($fetch_latest): array {
+            $module_service = new ModuleService();
+            $updates = [];
+
+            foreach (ModuleUpdateServiceConfiguration::getModuleNames() as $module_name => $standard_module_name) {
+                $module = $module_service->findByName($module_name, true);
+                if (!$module instanceof ModuleCustomInterface) {
+                    continue;
+                }
+
+                $update_service = CustomModuleUpdateFactory::make($module_name);
+                if ($update_service === null) {
+                    continue;
+                }
+
+                $version = $update_service->getCompatibleVersionInfo($fetch_latest)['version'];
+                $prefixes = ModuleUpdateServiceConfiguration::getPrefixList();
+                $prefix = $prefixes[$standard_module_name] ?? null;
+                $ignored_version = $this->getPreference(self::getShortModuleName($module_name) . self::PREF_IGNORE_VERSION, '');
+
+                if (!in_array($version, ['', self::VERSION_NOT_AVAILABLE], true)
+                    && $version !== $ignored_version
+                    && version_compare(self::normalizeVersionPrefix($version, $prefix), self::normalizeVersionPrefix($module->customModuleVersion(), $prefix)) > 0) {
+                    $updates[$module_name] = $version;
+                }
+            }
+
+            return $updates;
+        }, self::UPDATE_CACHE_TTL);
+    }
+
+    private function showUpdateNotice(): void
+    {
+        $already_queued = false;
+
+        foreach (FlashMessages::getMessages() as $message) {
+            $already_queued = $already_queued || str_contains($message->text, self::UPDATE_NOTICE_MARKER);
+            FlashMessages::addMessage($message->text, $message->status);
+        }
+
+        if ($already_queued) {
+            return;
+        }
+
+        $message = '<span ' . self::UPDATE_NOTICE_MARKER . '>' . I18N::translate('Custom module updates are available.') . ' ';
+        $message .= '<a class="alert-link" href="' . e(route(CustomModuleUpdatePage::class)) . '">' . I18N::translate('Manage custom modules') . '</a> | ';
+        $message .= '<a class="alert-link" href="#" data-wt-post-url="' . e(route(UpdateNotificationAction::class, ['action' => 'snooze'])) . '">' . I18N::translate('Hide for 24 hours') . '</a> | ';
+        $message .= '<a class="alert-link" href="#" data-wt-post-url="' . e(route(UpdateNotificationAction::class, ['action' => 'disable'])) . '">' . I18N::translate('Disable update notifications') . '</a></span>';
+        FlashMessages::addMessage($message, 'info');
+    }
+
+    public static function clearUpdateNotices(): void
+    {
+        foreach (FlashMessages::getMessages() as $message) {
+            if (!str_contains($message->text, self::UPDATE_NOTICE_MARKER)) {
+                FlashMessages::addMessage($message->text, $message->status);
+            }
+        }
     }
 
     /**
@@ -429,6 +506,7 @@ class CustomModuleManager extends AbstractModule implements
                 self::PREF_GITHUB_API_TOKEN        => $this->getPreference(self::PREF_GITHUB_API_TOKEN, ''),
                 self::PREF_MODULES_TO_SHOW         => $this->getPreference(self::PREF_MODULES_TO_SHOW, self::PREF_SHOW_ALL),
 				self::PREF_SHOW_MENU_LIST_ITEM     => boolval($this->getPreference(self::PREF_SHOW_MENU_LIST_ITEM, '1')),
+                self::PREF_SHOW_UPDATE_NOTICES     => boolval($this->getPreference(self::PREF_SHOW_UPDATE_NOTICES, '1')),
 				self::PREF_TABLE_LAYOUT            => $this->getPreference(self::PREF_TABLE_LAYOUT, self::TABLE_LAYOUT_STICKY_HEAD),
 				self::PREF_DEBUGGING_ACTIVATED     => boolval($this->getPreference(self::PREF_DEBUGGING_ACTIVATED, '0')),
 				self::PREF_LOG_MODULE_INSTALLATION => boolval($this->getPreference(self::PREF_LOG_MODULE_INSTALLATION, '1')),
@@ -450,6 +528,7 @@ class CustomModuleManager extends AbstractModule implements
         $github_api_token        = Validator::parsedBody($request)->string(self::PREF_GITHUB_API_TOKEN, '');
         $modules_to_show         = Validator::parsedBody($request)->string(self::PREF_MODULES_TO_SHOW, self::PREF_SHOW_ALL);
         $show_menu_list_item     = Validator::parsedBody($request)->boolean(self::PREF_SHOW_MENU_LIST_ITEM, false);
+        $show_update_notices     = Validator::parsedBody($request)->boolean(self::PREF_SHOW_UPDATE_NOTICES, false);
         $table_layout            = Validator::parsedBody($request)->string(self::PREF_TABLE_LAYOUT, SELF::TABLE_LAYOUT_STICKY_HEAD);
         $debugging_activated     = Validator::parsedBody($request)->boolean(self::PREF_DEBUGGING_ACTIVATED, false);
         $log_module_installation = Validator::parsedBody($request)->boolean(self::PREF_LOG_MODULE_INSTALLATION, false);
@@ -460,6 +539,10 @@ class CustomModuleManager extends AbstractModule implements
 			$this->setPreference(self::PREF_GITHUB_API_TOKEN, $github_api_token);
 			$this->setPreference(self::PREF_MODULES_TO_SHOW, $modules_to_show);
 			$this->setPreference(self::PREF_SHOW_MENU_LIST_ITEM, $show_menu_list_item ? '1' : '0');
+            $this->setPreference(self::PREF_SHOW_UPDATE_NOTICES, $show_update_notices ? '1' : '0');
+            if (!$show_update_notices) {
+                self::clearUpdateNotices();
+            }
 			$this->setPreference(self::PREF_TABLE_LAYOUT, $table_layout);
 			$this->setPreference(self::PREF_DEBUGGING_ACTIVATED, $debugging_activated ? '1' : '0');
 			$this->setPreference(self::PREF_LOG_MODULE_INSTALLATION, $log_module_installation ? '1' : '0');
@@ -474,7 +557,6 @@ class CustomModuleManager extends AbstractModule implements
 
     /**
      * Code here is executed before and after we process the request/response.
-     * We can block access by throwing an exception.
      *
      * @param ServerRequestInterface  $request
      * @param RequestHandlerInterface $handler
@@ -483,9 +565,24 @@ class CustomModuleManager extends AbstractModule implements
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        //If admin, check for module updates and show a flash message for update notices if applicable
+        if (Auth::check() && Auth::isAdmin()) {
+            $updates = $this->checkModuleUpdates(false);
+            if ($updates !== []
+                && boolval($this->getPreference(self::PREF_SHOW_UPDATE_NOTICES, '1'))
+                && (int) Auth::user()->getPreference(self::PREF_HIDE_UPDATE_NOTICES_UNTIL, '0') <= time())
+            {
+                $this->showUpdateNotice();
+            } else {
+                self::clearUpdateNotices();
+            }
+        } else {
+            self::clearUpdateNotices();
+        }
+
+        //If a module has recently been updated, check for potential module errors and rollback requirements
         $updated_module_name = $this->getPreference(CustomModuleManager::PREF_LAST_UPDATED_MODULE, '');
 
-        //If a module has recently been updated
         if ($updated_module_name !== '') {
 
             $rollback_ongoing = boolval($this->getPreference(CustomModuleManager::PREF_ROLLBACK_ONGOING, '0'));
@@ -493,13 +590,15 @@ class CustomModuleManager extends AbstractModule implements
             //If we are not already in the middle of an ongoing rollback
             if (!$rollback_ongoing) {
 
+                //Test the updated module for potential errors
                 $module_update_service = CustomModuleUpdateFactory::make($updated_module_name);
                 $test_result = $module_update_service !== null ? substr($module_update_service->testModuleUpdate(), 0, self::ERROR_MAX_LENGTH) : 'Error';
 
+                //If the module test failed, trigger a rollback of the updated module
                 if ($test_result !== '') {
+
                     //Trigger rollback of the udpated module
                     $this->setPreference(CustomModuleManager::PREF_ROLLBACK_ONGOING, '1');
-
                     $modal = Validator::queryParams($request)->boolean('modal', false);
 
                     if ($modal) {
@@ -516,10 +615,12 @@ class CustomModuleManager extends AbstractModule implements
                         'steps'    => [route(ModuleUpgradeWizardStep::class, ['step' => ModuleUpgradeWizardStep::STEP_ROLLBACK, 'module_name' => $updated_module_name, 'error_message' => $test_result, 'modal' => $modal]) => I18N::translate('Rollback')],
                     ]);
                 }
+
                 //After successful test, reset update information
                 $this->setPreference(CustomModuleManager::PREF_LAST_UPDATED_MODULE, '');
             }
         }
+
         return $handler->handle($request);
     }
 
@@ -1207,16 +1308,15 @@ class CustomModuleManager extends AbstractModule implements
         $module_name = ModuleUpdateServiceConfiguration::getStandardModuleName($module_name);
         $prefix_list = ModuleUpdateServiceConfiguration::getPrefixList();
 
-        //Only proceed, if prefix is found
-        if (array_key_exists($module_name, $prefix_list)) {
+        return self::normalizeVersionPrefix($version, $prefix_list[$module_name] ?? null);
+    }
 
-            $replaced_version = str_replace($prefix_list[$module_name], '', $version, $count);
-
-            // Only replace if prefix found once at start of version string
-            if (strpos($version, $prefix_list[$module_name], 0) === 0 && $count === 1) {
-
-                // Replace
-                $version = $replaced_version;
+    private static function normalizeVersionPrefix(string $version, ?string $prefix): string
+    {
+        if ($prefix !== null) {
+            $replaced_version = str_replace($prefix, '', $version, $count);
+            if (strpos($version, $prefix, 0) === 0 && $count === 1) {
+                return $replaced_version;
             }
         }
 

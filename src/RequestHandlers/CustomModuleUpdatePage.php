@@ -75,6 +75,8 @@ class CustomModuleUpdatePage implements RequestHandlerInterface
             return redirect(route(HomePage::class, ['tree' => $tree?->name()]));
         }
 
+        CustomModuleManager::clearUpdateNotices();
+
         $this->layout = 'layouts/administration';
 
         $module_service        = New ModuleService();
