@@ -729,8 +729,8 @@
         ],
         "ekdahl/webtrees-lantmateriet": [
             {
-                "version": "not available",
-                "time": "2026-09-07",
+                "version": "2.2.6.0",
+                "time": "2026-12-21",
                 "name": "ekdahl/webtrees-lantmateriet",
                 "description": "Create maps using <a href=\"https://www.lantmateriet.se\" dir=\"ltr\">www.lantmateriet.se</a>.",
                 "extra": {
@@ -739,8 +739,6 @@
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "ekdahl/webtrees-lantmateriet",
-                            "no_release": true,
-                            "default_branch": "main",
                             "category": "maps",
                             "title": "Lantm\u00e4teriet",
                             "description": "Create maps using <a href=\"https://www.lantmateriet.se\" dir=\"ltr\">www.lantmateriet.se</a>."
