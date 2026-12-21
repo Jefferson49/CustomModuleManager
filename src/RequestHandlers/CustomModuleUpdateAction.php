@@ -66,6 +66,7 @@ final class CustomModuleUpdateAction implements RequestHandlerInterface
             $module_names = [];
         }
 
+        //Determine whether a specific module/version is selected in the request
         foreach ($module_names as $module_name) {
             $version = Validator::parsedBody($request)->string('version' . $module_name, '');
             if ($version !== '') {

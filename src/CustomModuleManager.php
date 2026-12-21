@@ -155,6 +155,7 @@ class CustomModuleManager extends AbstractModule implements
     public const PREF_TABLE_LAYOUT              = 'table_layout';
     public const PREF_VESTA_CONFIRMED           = 'vesta_confirmed';
     public const PREF_COMP_WEBTREES_VERSION     = 'webtrees_version';
+    public const PREF_RESET_UPDATE_CACHE        = 'reset_update_cache';
 
     //Table layout
     public const TABLE_LAYOUT_TABLE       = 'table_layout_table';
@@ -287,14 +288,15 @@ class CustomModuleManager extends AbstractModule implements
     /**
      * Return available updates for installed modules. The result is cached for 24 hours.
      *
-     * @param bool $fetch_latest Whether to fetch the latest custom module versions
+     * @param bool $forget_cache  Whether to forget the cached updates
+     * @param bool $fetch_latest  Whether to fetch the latest custom module versions
      *
      * @return array<string, string> Module name => available version
      */
-    public function checkModuleUpdates(bool $fetch_latest = false): array
+    public function checkModuleUpdates(bool $forget_cache = false, bool $fetch_latest = false): array
     {
-        // If latest updates shall be fetched, we delete the cache in advance
-        if ($fetch_latest) {
+        // If forget cache or latest updates shall be fetched, we delete the cache in advance
+        if ($forget_cache OR $fetch_latest) {
             Registry::cache()->file()->forget(self::CACHE_MODULE_UPDATES);
         }
 
@@ -565,9 +567,19 @@ class CustomModuleManager extends AbstractModule implements
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        //If flagged, update the cache for the module updates
+        if (boolval($this->getPreference(CustomModuleManager::PREF_RESET_UPDATE_CACHE, '0'))) {
+
+            $this->checkModuleUpdates(true, false);
+
+            //After the cache was updated, reset the flag
+            $this->setPreference(CustomModuleManager::PREF_RESET_UPDATE_CACHE, '0');
+        }
+
         //If admin, check for module updates and show a flash message for update notices if applicable
         if (Auth::check() && Auth::isAdmin()) {
-            $updates = $this->checkModuleUpdates(false);
+
+            $updates = $this->checkModuleUpdates(false, false);
             if ($updates !== []
                 && boolval($this->getPreference(self::PREF_SHOW_UPDATE_NOTICES, '1'))
                 && (int) Auth::user()->getPreference(self::PREF_HIDE_UPDATE_NOTICES_UNTIL, '0') <= time())

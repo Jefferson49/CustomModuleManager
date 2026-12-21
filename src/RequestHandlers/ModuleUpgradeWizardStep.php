@@ -502,6 +502,9 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
         $this->custom_module_manager->setPreference(CustomModuleManager::PREF_LAST_UPDATED_MODULE, $this->module_update_service->getModuleName());
         $this->custom_module_manager->setPreference(CustomModuleManager::PREF_ROLLBACK_ONGOING, '0');
 
+        //Set flag to update the cache for the module updates
+        $this->custom_module_manager->setPreference(CustomModuleManager::PREF_RESET_UPDATE_CACHE, '1');
+
         $url = route(CustomModuleUpdatePage::class);
         return $this->viewAlert($alert, $alert_type, $url);
     }
@@ -612,8 +615,10 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
             $abort      = true;
         }
 
-        $url = route(CustomModuleUpdatePage::class);
+        //Set flag to update the cache for the module updates
+        $this->custom_module_manager->setPreference(CustomModuleManager::PREF_RESET_UPDATE_CACHE, '1');
 
+        $url = route(CustomModuleUpdatePage::class);
         return $this->viewAlert($alert, $alert_type, $url, $abort);
     }
 
