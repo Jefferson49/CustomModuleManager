@@ -850,15 +850,15 @@ class CustomModuleManager extends AbstractModule implements
                 //If we were not able to read composer.json data from the file, we try to retrieve it from GitHub
                 if ($composer_json === [] && in_array($module_update_service::NAME, [GithubModuleUpdate::NAME, CodebergModuleUpdate::NAME], true)) {
 
-                    try {
-                        if (in_array($module_update_service::NAME, [CodebergModuleUpdate::NAME, GithubModuleUpdate::NAME])) {
-                            $json = $module_update_service->getTextFileContent($module_update_service->getRepository(), $tag, 'composer.json');
-                        }
+                    if ($tag !== '' && in_array($module_update_service::NAME, [CodebergModuleUpdate::NAME, GithubModuleUpdate::NAME])) {
 
-                        $composer_json = json_decode($json, true);
-                    }
-                    catch (HostingPlatformCommunicationError $e) {
-                        //Fail gracefully if communication with GitHub failed
+                        try {
+                            $json = $module_update_service->getTextFileContent($module_update_service->getRepository(), $tag, 'composer.json');
+                            $composer_json = json_decode($json, true);
+                        }
+                        catch (HostingPlatformCommunicationError $e) {
+                            //Fail gracefully if communication with GitHub failed
+                        }
                     }
                 }
 
