@@ -315,14 +315,16 @@ class CustomModuleManager extends AbstractModule implements
                     continue;
                 }
 
-                $version = $update_service->getCompatibleVersionInfo($fetch_latest)['version'];
-                $prefixes = ModuleUpdateServiceConfiguration::getPrefixList();
-                $prefix = $prefixes[$standard_module_name] ?? null;
+                $version         = $update_service->getCompatibleVersionInfo($fetch_latest)['version'];
+                $current_version = $module->customModuleVersion();
                 $ignored_version = $this->getPreference(self::getShortModuleName($module_name) . self::PREF_IGNORE_VERSION, '');
+                $prefixes        = ModuleUpdateServiceConfiguration::getPrefixList();
+                $prefix          = $prefixes[$standard_module_name] ?? null;
 
                 if (!in_array($version, ['', self::VERSION_NOT_AVAILABLE], true)
+                    && $current_version !== ''
                     && $version !== $ignored_version
-                    && version_compare(self::normalizeVersionPrefix($version, $prefix), self::normalizeVersionPrefix($module->customModuleVersion(), $prefix)) > 0) {
+                    && version_compare(self::normalizeVersionPrefix($version, $prefix), self::normalizeVersionPrefix($current_version, $prefix)) > 0) {
                     $updates[$module_name] = $version;
                 }
             }
