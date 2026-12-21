@@ -1629,8 +1629,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.20",
-                "time": "2026-12-19",
+                "version": "2.2.6.21",
+                "time": "2026-12-21",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
