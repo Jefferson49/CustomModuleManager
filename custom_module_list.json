@@ -782,8 +782,8 @@
         ],
         "elysch/webtrees-mitalteli-chart-family-book": [
             {
-                "version": "3.0.0",
-                "time": "2026-12-16",
+                "version": "3.0.1",
+                "time": "2026-12-20",
                 "conflict": {
                     "fisharebest/webtrees": "<2.0.0"
                 },
@@ -2198,8 +2198,8 @@
         ],
         "jefferson49/custommodulemanager": [
             {
-                "version": "3.1.0",
-                "time": "2026-12-05",
+                "version": "3.2.0",
+                "time": "2026-12-21",
                 "name": "jefferson49/custommodulemanager",
                 "description": "A webtrees custom module to manage custom modules within webtrees",
                 "extra": {
