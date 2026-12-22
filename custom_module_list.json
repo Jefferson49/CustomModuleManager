@@ -729,7 +729,7 @@
         ],
         "ekdahl/webtrees-lantmateriet": [
             {
-                "version": "2.2.6.0",
+                "version": "2.2.6.1",
                 "time": "2026-12-21",
                 "name": "ekdahl/webtrees-lantmateriet",
                 "description": "Create maps using <a href=\"https://www.lantmateriet.se\" dir=\"ltr\">www.lantmateriet.se</a>.",
@@ -745,7 +745,12 @@
                         },
                         "date_added": ""
                     }
-                }
+                },
+                "authors": [
+                    {
+                        "name": "Fredrik Ekdahl"
+                    }
+                ]
             }
         ],
         "ekdahl/webtrees-primer-theme": [
@@ -780,8 +785,8 @@
         ],
         "elysch/webtrees-mitalteli-chart-family-book": [
             {
-                "version": "3.0.1",
-                "time": "2026-12-20",
+                "version": "3.0.2",
+                "time": "2026-12-21",
                 "conflict": {
                     "fisharebest/webtrees": "<2.0.0"
                 },
@@ -1911,13 +1916,13 @@
         ],
         "huhwt/huhwt-fta": [
             {
-                "version": "2.2.5.0",
-                "time": "2026-03-26",
+                "version": "2.2.6.0",
+                "time": "2026-12-22",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.2.3 || >=2.3"
                 },
                 "name": "huhwt/huhwt-fta",
-                "description": "A treeview-diagram, showing the ancestors and descendants of an individual.",
+                "description": "Webtrees 'Family tree assistant' \u2013 Admin panel: Enhanced views of duplicated individuals and unconnected individuals",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_huhwt-fta_",
@@ -1932,11 +1937,36 @@
                         "date_added": "2026-03-28"
                     }
                 },
+                "require": {
+                    "php": ">=8.3"
+                },
                 "authors": [
                     {
-                        "name": "EW.Heinrich"
+                        "name": "EW.Heinrich",
+                        "homepage": "https://github.com/huhwt",
+                        "role": "Developer"
                     }
-                ]
+                ],
+                "homepage": "https://github.com/huhwt/huhwt-fta",
+                "support": {
+                    "issues": "https://github.com/huhwt/huhwt-fta/issues"
+                },
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/huhwt/webtrees-common.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                }
             }
         ],
         "huhwt/huhwt-mtv": [
