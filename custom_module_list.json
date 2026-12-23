@@ -1062,7 +1062,7 @@
                 "version": "4.3.3",
                 "time": "2026-12-13",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.0.0"
+                    "fisharebest/webtrees": "<2.0.0 || >=2.3.0"
                 },
                 "name": "elysch/webtrees-mitalteli-show-xref",
                 "description": "A webtrees custom module to add a sidebar to each individual's view that shows the XREF and UID (identification strings) for him/her, all of his/her families, and all family members.",
@@ -1111,33 +1111,6 @@
                     "prepend-autoloader": false
                 },
                 "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
-            },
-            {
-                "version": "4.3.1",
-                "time": "2026-11-15",
-                "conflict": {
-                    "fisharebest/webtrees": "<2.0.0 || >=2.3.0"
-                },
-                "name": "elysch/webtrees-mitalteli-show-xref",
-                "description": "A sidebar to show XREF and UID values.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_mitalteli-show-xref_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "elysch/webtrees-mitalteli-show-xref",
-                            "category": "frontend_sidebar",
-                            "title": "XREF and UID values module.",
-                            "description": "A sidebar to show XREF and UID values."
-                        },
-                        "date_added": ""
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "elysch"
-                    }
-                ]
             }
         ],
         "garraflavatra/webtrees-media-folder-import": [
