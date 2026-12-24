@@ -1515,8 +1515,8 @@
         ],
         "hartenthaler/hh_contextual_family_tree": [
             {
-                "version": "2.2.6.4",
-                "time": "2026-12-18",
+                "version": "2.2.6.5",
+                "time": "2026-12-24",
                 "name": "hartenthaler/hh_contextual_family_tree",
                 "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
                 "extra": {
