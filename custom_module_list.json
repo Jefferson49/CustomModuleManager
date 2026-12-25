@@ -4567,8 +4567,8 @@
         ],
         "schoaf/webtrees-contribution-request": [
             {
-                "version": "0.3.0",
-                "time": "2026-10-25",
+                "version": "0.4.0",
+                "time": "2026-12-25",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
@@ -5403,7 +5403,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_classic_laf": [
             {
-                "version": "2.2.6.2.1",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5431,7 +5431,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_clippings_cart": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5459,7 +5459,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_common": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5487,7 +5487,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_extended_relationships": [
             {
-                "version": "2.2.6.2.1",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5515,7 +5515,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_gov4webtrees": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5543,7 +5543,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_location_data": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5571,7 +5571,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_personal_facts": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5599,7 +5599,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map": [
             {
-                "version": "2.2.6.2.1",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5627,7 +5627,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_relatives": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5655,7 +5655,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_research_suggestions": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5683,7 +5683,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_shared_places": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.7.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
