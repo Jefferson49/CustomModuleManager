@@ -1258,8 +1258,8 @@
         ],
         "gregorwolf1973/webtrees-lebensbuehne": [
             {
-                "version": "1.15.1",
-                "time": "2026-12-04",
+                "version": "1.16.0",
+                "time": "2026-12-26",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4623,8 +4623,8 @@
         ],
         "schoaf/webtrees-contribution-request": [
             {
-                "version": "0.4.0",
-                "time": "2026-12-25",
+                "version": "0.5.0",
+                "time": "2026-12-26",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
@@ -4805,8 +4805,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.47.0",
-                "time": "2026-12-15",
+                "version": "1.47.1",
+                "time": "2026-12-26",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
