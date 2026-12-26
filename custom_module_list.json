@@ -948,6 +948,62 @@
                 ]
             }
         ],
+        "elysch/webtrees-mitalteli-reminders": [
+            {
+                "version": "1.2.1",
+                "time": "2026-12-26",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.0.0"
+                },
+                "name": "elysch/webtrees-mitalteli-reminders",
+                "description": "A webtrees custom module that emails family members a personalised digest of upcoming events among their relatives (birthdays and, optionally, wedding anniversaries), and adds a relationship-aware panel to every individual's page.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_mitalteli-reminders_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "elysch/webtrees-mitalteli-reminders",
+                            "category": "messages",
+                            "title": "Reminders",
+                            "description": "A webtrees custom module that emails family members a personalised digest of upcoming events among their relatives (birthdays and, optionally, wedding anniversaries), and adds a relationship-aware panel to every individual's page."
+                        },
+                        "date_added": "2026-12-26"
+                    }
+                },
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "type": "webtrees-module",
+                "authors": [
+                    {
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-reminders",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-reminders/issues"
+                },
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-reminders.git",
+                        "type": "git"
+                    }
+                ],
+                "require": {
+                    "php": ">=7.4"
+                },
+                "config": {
+                    "prepend-autoloader": false
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
+            }
+        ],
         "elysch/webtrees-mitalteli-report-researchtasks": [
             {
                 "version": "3.4.8",
