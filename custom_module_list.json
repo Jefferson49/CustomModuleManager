@@ -1258,8 +1258,8 @@
         ],
         "gregorwolf1973/webtrees-lebensbuehne": [
             {
-                "version": "1.16.0",
-                "time": "2026-12-26",
+                "version": "1.18.0",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4506,8 +4506,8 @@
         ],
         "pottsnet/potts-relationship-context": [
             {
-                "version": "0.1.0",
-                "time": "2026-07-05",
+                "version": "0.1.1",
+                "time": "2026-12-27",
                 "name": "pottsnet/potts-relationship-context",
                 "description": "Shows relationship context between the current individual, the logged-in user and close-relative events.",
                 "extra": {
@@ -4533,8 +4533,8 @@
         ],
         "pottsnet/potts-seo-helper": [
             {
-                "version": "0.6.20",
-                "time": "2026-07-06",
+                "version": "1.0.1",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4593,8 +4593,8 @@
         ],
         "pottsnet/potts_on_this_day_email": [
             {
-                "version": "1.0.1",
-                "time": "2026-07-06",
+                "version": "1.2.0",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4775,8 +4775,8 @@
         ],
         "szporwolik/webtrees-tree-explorer": [
             {
-                "version": "0.7.3",
-                "time": "2026-06-08",
+                "version": "0.7.4",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4908,8 +4908,8 @@
         ],
         "thobgg/family4webtrees": [
             {
-                "version": "0.11.0",
-                "time": "2026-12-15",
+                "version": "0.12.1",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5028,8 +5028,8 @@
         ],
         "thobgg/webtrees-sammlungen": [
             {
-                "version": "1.10.2",
-                "time": "2026-12-18",
+                "version": "1.11.0",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5122,8 +5122,8 @@
         ],
         "tronsmit/fam-nav-parents-last": [
             {
-                "version": "not available",
-                "time": "2026-09-07",
+                "version": "1.0.0",
+                "time": "2026-12-26",
                 "name": "tronsmit/fam-nav-parents-last",
                 "description": "Family navigator - show parent families last",
                 "extra": {
