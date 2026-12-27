@@ -5132,8 +5132,7 @@
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "tronsmit/fam-nav-parents-last",
-                            "no_release": true,
-                            "default_branch": "main",
+                            "tag_prefix": "v",
                             "category": "frontend_sidebar",
                             "title": "Family navigator - show parent families last",
                             "description": "Family navigator - show parent families last"
