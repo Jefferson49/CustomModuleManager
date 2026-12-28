@@ -4294,6 +4294,72 @@
                 ]
             }
         ],
+        "pottsnet/potts-books-hub": [
+            {
+                "version": "1.0.1",
+                "time": "2026-09-01",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "pottsnet/potts-books-hub",
+                "description": "Combine installed Potts book modules under one Books menu with a dropdown.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts-books-hub_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-books-hub",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Potts Books Hub",
+                            "description": "Combine installed Potts book modules under one Books menu with a dropdown."
+                        },
+                        "date_added": "2026-12-28"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ]
+            }
+        ],
+        "pottsnet/potts-descendant-story-book": [
+            {
+                "version": "0.4.0",
+                "time": "2026-08-25",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "pottsnet/potts-descendant-story-book",
+                "description": "Create a narrative book that follows an ancestor through their descendant family branches.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts-descendant-story-book_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-descendant-story-book",
+                            "tag_prefix": "v",
+                            "category": "reports",
+                            "title": "Potts Descendant Story Book",
+                            "description": "Create a narrative book that follows an ancestor through their descendant family branches."
+                        },
+                        "date_added": "2026-12-28"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ]
+            }
+        ],
         "pottsnet/potts-family-books": [
             {
                 "version": "1.0.6",
