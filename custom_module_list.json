@@ -637,8 +637,8 @@
         ],
         "bschwede/wt-cronjob": [
             {
-                "version": "1.0.5",
-                "time": "2026-10-29",
+                "version": "1.0.6",
+                "time": "2026-12-28",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
@@ -4871,8 +4871,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.47.1",
-                "time": "2026-12-26",
+                "version": "1.48.0",
+                "time": "2026-12-27",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
@@ -5524,7 +5524,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_classic_laf": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5552,7 +5552,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_clippings_cart": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5580,7 +5580,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_common": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5608,7 +5608,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_extended_relationships": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5636,7 +5636,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_gov4webtrees": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5664,7 +5664,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_location_data": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5692,7 +5692,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_personal_facts": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5720,7 +5720,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5748,7 +5748,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_relatives": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5776,7 +5776,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_research_suggestions": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5804,7 +5804,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_shared_places": [
             {
-                "version": "2.2.7.0.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
