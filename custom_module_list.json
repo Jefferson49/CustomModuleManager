@@ -4570,6 +4570,45 @@
                 "license": "GPL-3.0-or-later"
             }
         ],
+        "pottsnet/potts-recent-changes": [
+            {
+                "version": "0.1.2",
+                "time": "2026-12-29",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
+                "name": "pottsnet/potts-recent-changes",
+                "description": "Manager-only dashboard for reviewing recent webtrees record changes.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts_recent_changes_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-recent-changes",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "Potts Recent Changes",
+                            "description": "Manager-only dashboard for reviewing recent webtrees record changes."
+                        },
+                        "date_added": "2026-12-29"
+                    }
+                },
+                "type": "webtrees-module",
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ],
+                "homepage": "https://github.com/PottsNet/potts-recent-changes",
+                "support": {
+                    "issues": "https://github.com/PottsNet/potts-recent-changes/issues"
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "license": "GPL-3.0-or-later"
+            }
+        ],
         "pottsnet/potts-relationship-context": [
             {
                 "version": "0.1.1",
@@ -4625,6 +4664,45 @@
                         "name": "Jason Potts"
                     }
                 ]
+            }
+        ],
+        "pottsnet/potts-source-finder": [
+            {
+                "version": "0.1.0",
+                "time": "2026-12-29",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
+                "name": "pottsnet/potts-source-finder",
+                "description": "Event-aware external genealogy research links for webtrees.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts_source_finder_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-source-finder",
+                            "tag_prefix": "v",
+                            "category": "frontend_tab",
+                            "title": "Potts Source Finder",
+                            "description": "Event-aware external genealogy research links for webtrees."
+                        },
+                        "date_added": "2026-12-29"
+                    }
+                },
+                "type": "webtrees-module",
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ],
+                "homepage": "https://github.com/PottsNet/potts-source-finder",
+                "support": {
+                    "issues": "https://github.com/PottsNet/potts-source-finder/issues"
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "license": "GPL-3.0-or-later"
             }
         ],
         "pottsnet/potts_fact_ages": [
