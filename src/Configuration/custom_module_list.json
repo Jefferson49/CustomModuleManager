@@ -637,8 +637,8 @@
         ],
         "bschwede/wt-cronjob": [
             {
-                "version": "1.0.5",
-                "time": "2026-10-29",
+                "version": "1.0.6",
+                "time": "2026-12-28",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
@@ -729,8 +729,8 @@
         ],
         "ekdahl/webtrees-lantmateriet": [
             {
-                "version": "not available",
-                "time": "2026-09-07",
+                "version": "2.2.6.1",
+                "time": "2026-12-21",
                 "name": "ekdahl/webtrees-lantmateriet",
                 "description": "Create maps using <a href=\"https://www.lantmateriet.se\" dir=\"ltr\">www.lantmateriet.se</a>.",
                 "extra": {
@@ -739,15 +739,18 @@
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "ekdahl/webtrees-lantmateriet",
-                            "no_release": true,
-                            "default_branch": "main",
                             "category": "maps",
                             "title": "Lantm\u00e4teriet",
                             "description": "Create maps using <a href=\"https://www.lantmateriet.se\" dir=\"ltr\">www.lantmateriet.se</a>."
                         },
                         "date_added": ""
                     }
-                }
+                },
+                "authors": [
+                    {
+                        "name": "Fredrik Ekdahl"
+                    }
+                ]
             }
         ],
         "ekdahl/webtrees-primer-theme": [
@@ -782,10 +785,64 @@
         ],
         "elysch/webtrees-mitalteli-chart-family-book": [
             {
+                "version": "3.0.3",
+                "time": "2026-12-23",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.0.0"
+                },
+                "name": "elysch/mitalteli-chart-family-book",
+                "description": "A webtrees custom module to add a chart of an individual\u2019s ancestors and descendants, as a family book, enhanced with marriages, images, and more.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_mitalteli-chart-family-book_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "elysch/webtrees-mitalteli-chart-family-book",
+                            "category": "charts",
+                            "title": "Enhanced family book",
+                            "description": "A chart of an individual\u2019s ancestors and descendants, as a family book (enhanced with marriages, images, and more)."
+                        },
+                        "date_added": ""
+                    }
+                },
+                "require": {
+                    "php": ">=7.4"
+                },
+                "authors": [
+                    {
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-chart-family-book",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-chart-family-book/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-chart-family-book.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
+            },
+            {
                 "version": "2.0.6",
                 "time": "2026-11-16",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.0.0 || >=2.3.0"
                 },
                 "name": "elysch/webtrees-mitalteli-chart-family-book",
                 "description": "A chart of an individual\u2019s ancestors and descendants, as a family book (enhanced with marriages, images, and more).",
@@ -811,10 +868,63 @@
         ],
         "elysch/webtrees-mitalteli-misc-features": [
             {
+                "version": "1.2.1",
+                "time": "2026-12-10",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.1.0"
+                },
+                "name": "elysch/webtrees-mitalteli-misc-features",
+                "description": "A webtrees custom module that adds several enhancements, packaged as a drop-in module so no core files need to be patched. 1. UID/UUID references in markdown \u2192 hyperlinks (Severe Slowdowns on Large Trees [UID / _UID Searches] webtrees lacks database indexes on UID and _UID fields). 2. Improved UID / UUID search. 3. Extended birth / death / burial place search. 4. COHABITATION marriage type",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_mitalteli-misc-features_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "elysch/webtrees-mitalteli-misc-features",
+                            "category": "gedcom",
+                            "title": "Mitalteli Misc Features",
+                            "description": "Adds UID/UUID markdown links, extended birth/death place search, </br>COHABITATION marriage type, and more.</br></br><div class=\"markdown-alert\" dir=\"auto\">\ud83d\uded1<g-emoji class=\"g-emoji\" alias=\"warning\">\u26a0\ufe0f</g-emoji> Critical Performance Warning (Scalability Limits)</div><div class=\"markdown-alert markdown-alert-caution\" dir=\"auto\"><p class=\"markdown-alert-title\" dir=\"auto\"><svg data-component=\"Octicon\" class=\"octicon octicon-stop mr-2\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Caution</p><p dir=\"auto\"><strong>Severe Slowdowns on Large Trees (UID / _UID Searches)</strong>\n<code>webtrees</code> lacks database indexes on <code>UID</code> and <code>_UID</code> fields. Because of how the current database architecture is structured, there is no way to add manual indexes to mitigate the underlying performance bottleneck.</p>\n</div>"
+                        },
+                        "date_added": "2026-05-31"
+                    }
+                },
+                "require": {
+                    "php": ">=7.4"
+                },
+                "authors": [
+                    {
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-misc-features",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-misc-features/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-misc-features.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                }
+            },
+            {
                 "version": "1.2.0",
                 "time": "2026-11-15",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.1.0 || >=2.3.0"
                 },
                 "name": "elysch/webtrees-mitalteli-misc-features",
                 "description": "Adds UID/UUID markdown links, extended birth/death place search, </br>COHABITATION marriage type, and more.</br></br><div class=\"markdown-alert\" dir=\"auto\">\ud83d\uded1<g-emoji class=\"g-emoji\" alias=\"warning\">\u26a0\ufe0f</g-emoji> Critical Performance Warning (Scalability Limits)</div><div class=\"markdown-alert markdown-alert-caution\" dir=\"auto\"><p class=\"markdown-alert-title\" dir=\"auto\"><svg data-component=\"Octicon\" class=\"octicon octicon-stop mr-2\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Caution</p><p dir=\"auto\"><strong>Severe Slowdowns on Large Trees (UID / _UID Searches)</strong>\n<code>webtrees</code> lacks database indexes on <code>UID</code> and <code>_UID</code> fields. Because of how the current database architecture is structured, there is no way to add manual indexes to mitigate the underlying performance bottleneck.</p>\n</div>",
@@ -838,15 +948,71 @@
                 ]
             }
         ],
+        "elysch/webtrees-mitalteli-reminders": [
+            {
+                "version": "1.2.1",
+                "time": "2026-12-26",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.0.0"
+                },
+                "name": "elysch/webtrees-mitalteli-reminders",
+                "description": "A webtrees custom module that emails family members a personalised digest of upcoming events among their relatives (birthdays and, optionally, wedding anniversaries), and adds a relationship-aware panel to every individual's page.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_mitalteli-reminders_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "elysch/webtrees-mitalteli-reminders",
+                            "category": "messages",
+                            "title": "Reminders",
+                            "description": "A webtrees custom module that emails family members a personalised digest of upcoming events among their relatives (birthdays and, optionally, wedding anniversaries), and adds a relationship-aware panel to every individual's page."
+                        },
+                        "date_added": "2026-12-26"
+                    }
+                },
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "type": "webtrees-module",
+                "authors": [
+                    {
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-reminders",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-reminders/issues"
+                },
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-reminders.git",
+                        "type": "git"
+                    }
+                ],
+                "require": {
+                    "php": ">=7.4"
+                },
+                "config": {
+                    "prepend-autoloader": false
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
+            }
+        ],
         "elysch/webtrees-mitalteli-report-researchtasks": [
             {
-                "version": "3.4.6",
-                "time": "2026-11-19",
+                "version": "3.4.8",
+                "time": "2026-12-13",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.0.0"
                 },
-                "name": "elysch/webtrees-mitalteli-report-researchtasks",
-                "description": "A research tasks Report with filters and other options.",
+                "name": "elysch/mitalteli-report-researchtasks",
+                "description": "A webtrees custom module to add a report of Research Tasks.",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_mitalteli-report-researchtasks_",
@@ -860,22 +1026,102 @@
                         "date_added": ""
                     }
                 },
+                "require": {
+                    "php": ">=7.4"
+                },
                 "authors": [
                     {
-                        "name": "elysch"
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
                     }
-                ]
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
+            },
+            {
+                "version": "3.4.7",
+                "time": "2026-12-10",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.0.0 || >=2.3.0"
+                },
+                "name": "elysch/mitalteli-report-researchtasks",
+                "description": "A webtrees custom module to add a report of Research Tasks.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_mitalteli-report-researchtasks_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "elysch/webtrees-mitalteli-report-researchtasks",
+                            "category": "reports",
+                            "title": "Research tasks report",
+                            "description": "A research tasks Report with filters and other options."
+                        },
+                        "date_added": ""
+                    }
+                },
+                "require": {
+                    "php": ">=7.4"
+                },
+                "authors": [
+                    {
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                }
             }
         ],
         "elysch/webtrees-mitalteli-show-xref": [
             {
-                "version": "4.3.1",
-                "time": "2026-11-15",
+                "version": "4.3.3",
+                "time": "2026-12-13",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.0.0 || >=2.3.0"
                 },
                 "name": "elysch/webtrees-mitalteli-show-xref",
-                "description": "A sidebar to show XREF and UID values.",
+                "description": "A webtrees custom module to add a sidebar to each individual's view that shows the XREF and UID (identification strings) for him/her, all of his/her families, and all family members.",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_mitalteli-show-xref_",
@@ -889,11 +1135,38 @@
                         "date_added": ""
                     }
                 },
+                "require": {
+                    "php": ">=7.4"
+                },
                 "authors": [
                     {
-                        "name": "elysch"
+                        "name": "Ely Schoenfeld",
+                        "homepage": "https://github.com/elysch",
+                        "role": "Developer"
                     }
-                ]
+                ],
+                "homepage": "https://github.com/elysch/webtrees-mitalteli-show-xref",
+                "support": {
+                    "issues": "https://github.com/elysch/webtrees-mitalteli-show-xref/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/elysch/webtrees-mitalteli-show-xref.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
             }
         ],
         "garraflavatra/webtrees-media-folder-import": [
@@ -985,8 +1258,8 @@
         ],
         "gregorwolf1973/webtrees-lebensbuehne": [
             {
-                "version": "1.15.1",
-                "time": "2026-12-04",
+                "version": "1.18.0",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -1296,6 +1569,55 @@
                 }
             }
         ],
+        "hartenthaler/hh_contextual_family_tree": [
+            {
+                "version": "2.2.6.5",
+                "time": "2026-12-24",
+                "name": "hartenthaler/hh_contextual_family_tree",
+                "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_hh_contextual_family_tree_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "hartenthaler/hh_contextual_family_tree",
+                            "tag_prefix": "v",
+                            "category": "charts",
+                            "title": "Contextual Family Tree",
+                            "description": "Contextual Family Tree chart for webtrees, based on the CFT design by Jos\u00e9 Lu\u00eds Borges."
+                        },
+                        "date_added": "2026-12-14"
+                    }
+                },
+                "require": {
+                    "php": ">=8.2",
+                    "fisharebest/webtrees": "~2.2.0 || ~2.3.0"
+                },
+                "authors": [
+                    {
+                        "name": "Hermann Hartenthaler",
+                        "homepage": "https://github.com/hartenthaler"
+                    }
+                ],
+                "homepage": "https://github.com/hartenthaler/hh_contextual_family_tree",
+                "support": {
+                    "issues": "https://github.com/hartenthaler/hh_contextual_family_tree/issues"
+                },
+                "type": "webtrees-module",
+                "keywords": [
+                    "webtrees",
+                    "genealogy",
+                    "chart",
+                    "contextual-family-tree"
+                ],
+                "license": "GPL-3.0-or-later",
+                "autoload": {
+                    "psr-4": {
+                        "Hartenthaler\\Webtrees\\Module\\ContextualFamilyTree\\": "src/"
+                    }
+                }
+            }
+        ],
         "hartenthaler/hh_exid": [
             {
                 "version": "2.2.6.4",
@@ -1341,8 +1663,8 @@
         ],
         "hartenthaler/hh_extended_family": [
             {
-                "version": "2.2.6.17",
-                "time": "2026-12-03",
+                "version": "2.2.6.21",
+                "time": "2026-12-21",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -1623,13 +1945,13 @@
         ],
         "huhwt/huhwt-fta": [
             {
-                "version": "2.2.5.0",
-                "time": "2026-03-26",
+                "version": "2.2.6.0",
+                "time": "2026-12-22",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.2.3 || >=2.3"
                 },
                 "name": "huhwt/huhwt-fta",
-                "description": "A treeview-diagram, showing the ancestors and descendants of an individual.",
+                "description": "Webtrees 'Family tree assistant' \u2013 Admin panel: Enhanced views of duplicated individuals and unconnected individuals",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_huhwt-fta_",
@@ -1637,18 +1959,43 @@
                         "params": {
                             "repository": "huhwt/huhwt-fta",
                             "tag_prefix": "v",
-                            "category": "frontend",
+                            "category": "admin",
                             "title": "\u210d Family trees Assistant",
                             "description": "A treeview-diagram, showing the ancestors and descendants of an individual."
                         },
                         "date_added": "2026-03-28"
                     }
                 },
+                "require": {
+                    "php": ">=8.3"
+                },
                 "authors": [
                     {
-                        "name": "EW.Heinrich"
+                        "name": "EW.Heinrich",
+                        "homepage": "https://github.com/huhwt",
+                        "role": "Developer"
                     }
-                ]
+                ],
+                "homepage": "https://github.com/huhwt/huhwt-fta",
+                "support": {
+                    "issues": "https://github.com/huhwt/huhwt-fta/issues"
+                },
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/huhwt/webtrees-common.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false
+                }
             }
         ],
         "huhwt/huhwt-mtv": [
@@ -1908,8 +2255,8 @@
         ],
         "jefferson49/custommodulemanager": [
             {
-                "version": "3.0.0",
-                "time": "2026-07-21",
+                "version": "3.2.0",
+                "time": "2026-12-21",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2.3"
                 },
@@ -1932,7 +2279,7 @@
                 "require": {
                     "php": ">=8.3",
                     "composer/semver": "=3.4.4",
-                    "jefferson49/webtrees-common": ">=1.4.82"
+                    "jefferson49/webtrees-common": ">=1.4.86"
                 },
                 "authors": [
                     {
@@ -2163,6 +2510,84 @@
             }
         ],
         "jefferson49/webtrees-api": [
+            {
+                "version": "1.4.0",
+                "time": "2026-12-19",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2"
+                },
+                "name": "jefferson49/webtrees-api",
+                "description": "A webtrees custom module to provide a Web based API, also supporting MCP.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-api_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "Jefferson49/webtrees-API",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "webtrees API",
+                            "description": "A custom module to provide an API for webtrees."
+                        },
+                        "date_added": "2026-02-15"
+                    }
+                },
+                "require": {
+                    "php": ">=8.4",
+                    "fig/http-message-util": "1.1.5",
+                    "jefferson49/webtrees-common": ">=1.4.87",
+                    "mcp/sdk": "=v0.9.0",
+                    "zircote/swagger-php": "=5.8.3",
+                    "liberu-genealogy/php-gedcom": "=4.2.0",
+                    "league/oauth2-server": "*"
+                },
+                "replace": {
+                    "psr/event-dispatcher": "*",
+                    "psr/http-server-handler": "*",
+                    "psr/http-server-middleware": "*",
+                    "psr/log": "*",
+                    "symfony/polyfill-ctype": "*",
+                    "symfony/polyfill-php85": "*",
+                    "symfony/service-contracts": "*",
+                    "symfony/string": "*"
+                },
+                "authors": [
+                    {
+                        "name": "Markus Hemprich",
+                        "homepage": "https://github.com/jefferson49",
+                        "role": "Developer"
+                    }
+                ],
+                "homepage": "https://github.com/jefferson49/webtrees-api",
+                "support": {
+                    "issues": "https://github.com/jefferson49/webtrees-api/issues"
+                },
+                "keywords": [
+                    "webtrees",
+                    "custom module"
+                ],
+                "license": [
+                    "GPL-3.0-or-later"
+                ],
+                "repositories": [
+                    {
+                        "url": "https://github.com/Jefferson49/webtrees-common.git",
+                        "type": "git"
+                    }
+                ],
+                "custom_repositories": [
+                    {
+                        "url": "https://github.com/Jefferson49/php-gedcom.git",
+                        "type": "git"
+                    }
+                ],
+                "config": {
+                    "prepend-autoloader": false,
+                    "allow-plugins": {
+                        "php-http/discovery": true
+                    }
+                }
+            },
             {
                 "version": "1.3.0",
                 "time": "2026-11-01",
@@ -3755,8 +4180,8 @@
         ],
         "pewu/topola-webtrees": [
             {
-                "version": "2.2.0",
-                "time": "2025-01-27",
+                "version": "2.4.0",
+                "time": "2026-12-14",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -3861,6 +4286,72 @@
                         },
                         "date_added": "2026-08-09"
                     }
+                },
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ]
+            }
+        ],
+        "pottsnet/potts-books-hub": [
+            {
+                "version": "1.0.1",
+                "time": "2026-09-01",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "pottsnet/potts-books-hub",
+                "description": "Combine installed Potts book modules under one Books menu with a dropdown.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts-books-hub_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-books-hub",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Potts Books Hub",
+                            "description": "Combine installed Potts book modules under one Books menu with a dropdown."
+                        },
+                        "date_added": "2026-12-28"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ]
+            }
+        ],
+        "pottsnet/potts-descendant-story-book": [
+            {
+                "version": "0.4.0",
+                "time": "2026-08-25",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "pottsnet/potts-descendant-story-book",
+                "description": "Create a narrative book that follows an ancestor through their descendant family branches.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts-descendant-story-book_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-descendant-story-book",
+                            "tag_prefix": "v",
+                            "category": "reports",
+                            "title": "Potts Descendant Story Book",
+                            "description": "Create a narrative book that follows an ancestor through their descendant family branches."
+                        },
+                        "date_added": "2026-12-28"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
                 },
                 "authors": [
                     {
@@ -4045,10 +4536,10 @@
         ],
         "pottsnet/potts-narrative-ancestor-book": [
             {
-                "version": "0.8.3",
-                "time": "2026-07-06",
+                "version": "0.8.4",
+                "time": "2026-12-29",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
                 },
                 "name": "pottsnet/potts-narrative-ancestor-book",
                 "description": "A webtrees custom module that creates a personalised narrative ancestor book.",
@@ -4079,10 +4570,49 @@
                 "license": "GPL-3.0-or-later"
             }
         ],
+        "pottsnet/potts-recent-changes": [
+            {
+                "version": "0.1.2",
+                "time": "2026-12-29",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
+                "name": "pottsnet/potts-recent-changes",
+                "description": "Manager-only dashboard for reviewing recent webtrees record changes.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts_recent_changes_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-recent-changes",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "Potts Recent Changes",
+                            "description": "Manager-only dashboard for reviewing recent webtrees record changes."
+                        },
+                        "date_added": "2026-12-29"
+                    }
+                },
+                "type": "webtrees-module",
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ],
+                "homepage": "https://github.com/PottsNet/potts-recent-changes",
+                "support": {
+                    "issues": "https://github.com/PottsNet/potts-recent-changes/issues"
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "license": "GPL-3.0-or-later"
+            }
+        ],
         "pottsnet/potts-relationship-context": [
             {
-                "version": "0.1.0",
-                "time": "2026-07-05",
+                "version": "0.1.1",
+                "time": "2026-12-27",
                 "name": "pottsnet/potts-relationship-context",
                 "description": "Shows relationship context between the current individual, the logged-in user and close-relative events.",
                 "extra": {
@@ -4108,8 +4638,8 @@
         ],
         "pottsnet/potts-seo-helper": [
             {
-                "version": "0.6.20",
-                "time": "2026-07-06",
+                "version": "1.0.1",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4134,6 +4664,45 @@
                         "name": "Jason Potts"
                     }
                 ]
+            }
+        ],
+        "pottsnet/potts-source-finder": [
+            {
+                "version": "0.1.0",
+                "time": "2026-12-29",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
+                "name": "pottsnet/potts-source-finder",
+                "description": "Event-aware external genealogy research links for webtrees.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts_source_finder_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-source-finder",
+                            "tag_prefix": "v",
+                            "category": "frontend_tab",
+                            "title": "Potts Source Finder",
+                            "description": "Event-aware external genealogy research links for webtrees."
+                        },
+                        "date_added": "2026-12-29"
+                    }
+                },
+                "type": "webtrees-module",
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ],
+                "homepage": "https://github.com/PottsNet/potts-source-finder",
+                "support": {
+                    "issues": "https://github.com/PottsNet/potts-source-finder/issues"
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "license": "GPL-3.0-or-later"
             }
         ],
         "pottsnet/potts_fact_ages": [
@@ -4168,8 +4737,8 @@
         ],
         "pottsnet/potts_on_this_day_email": [
             {
-                "version": "1.0.1",
-                "time": "2026-07-06",
+                "version": "1.2.0",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4192,6 +4761,97 @@
                 "authors": [
                     {
                         "name": "Jason Potts"
+                    }
+                ]
+            }
+        ],
+        "schoaf/webtrees-contribution-request": [
+            {
+                "version": "0.5.0",
+                "time": "2026-12-26",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "schoaf/webtrees-contribution-request",
+                "description": "Asks someone without an account to fill in details about one person in the family tree.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-contribution-request_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "schoaf/webtrees-contribution-request",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Ask for information",
+                            "description": "Asks someone without an account to fill in details about one person in the family tree."
+                        },
+                        "date_added": "2026-12-18"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Andreas Scharf"
+                    }
+                ]
+            }
+        ],
+        "schoaf/webtrees-family-health": [
+            {
+                "version": "0.3",
+                "time": "2026-11-22",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "schoaf/webtrees-family-health",
+                "description": "Record illnesses in the family and sum them up for the doctor \u2013 visible only to your own blood relatives.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-family-health_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "schoaf/webtrees-family-health",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Family health",
+                            "description": "Record illnesses in the family and sum them up for the doctor \u2013 visible only to your own blood relatives."
+                        },
+                        "date_added": "2026-12-18"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Andreas Scharf"
+                    }
+                ]
+            }
+        ],
+        "serjnazarov/webtrees-telegram-tree": [
+            {
+                "version": "0.7.2",
+                "time": "2026-12-18",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "serjnazarov/webtrees-telegram-tree",
+                "description": "Turns a Telegram bot into a family-tree assistant: PNG charts of ancestors, descendants or an hourglass tree, birthdays and a scheduled digest, relationship charts, \"me in the tree\" card and tree statistics.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_telegram-tree_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "serjnazarov/webtrees-telegram-tree",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "Telegram Tree",
+                            "description": "Turns a Telegram bot into a family-tree assistant: PNG charts, birthdays and a digest, relationship charts and statistics."
+                        },
+                        "date_added": "2026-12-19"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Sergey Nazarov",
+                        "homepage": "https://github.com/serjnazarov"
                     }
                 ]
             }
@@ -4259,8 +4919,8 @@
         ],
         "szporwolik/webtrees-tree-explorer": [
             {
-                "version": "0.7.3",
-                "time": "2026-06-08",
+                "version": "0.7.4",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4289,8 +4949,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.30.0",
-                "time": "2026-11-24",
+                "version": "1.49.0",
+                "time": "2026-12-28",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
@@ -4299,6 +4959,34 @@
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "thobgg/api4webtrees",
+                            "tag_prefix": "v",
+                            "category": "admin",
+                            "title": "api4webtrees",
+                            "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user."
+                        },
+                        "date_added": "2026-10-25"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Thomas Bugge"
+                    }
+                ]
+            },
+            {
+                "version": "1.26.0",
+                "time": "2026-11-01",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "thobgg/api4webtrees",
+                "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_api4webtrees_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "github_repo": "thobgg/api4webtrees",
                             "tag_prefix": "v",
                             "category": "admin",
                             "title": "api4webtrees",
@@ -4360,6 +5048,36 @@
                 "scripts": {
                     "test": "@php vendor/bin/phpunit"
                 }
+            }
+        ],
+        "thobgg/family4webtrees": [
+            {
+                "version": "0.12.1",
+                "time": "2026-12-27",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "thobgg/family4webtrees",
+                "description": "A modern interface for webtrees, currently read-only.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_family4webtrees_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "thobgg/family4webtrees",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Family4Webtrees",
+                            "description": "A modern interface for webtrees, currently read-only."
+                        },
+                        "date_added": "2026-12-14"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Thomas Bugge"
+                    }
+                ]
             }
         ],
         "thobgg/ofb4webtrees": [
@@ -4454,8 +5172,8 @@
         ],
         "thobgg/webtrees-sammlungen": [
             {
-                "version": "1.10.0",
-                "time": "2026-10-11",
+                "version": "1.11.0",
+                "time": "2026-12-27",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4548,8 +5266,8 @@
         ],
         "tronsmit/fam-nav-parents-last": [
             {
-                "version": "not available",
-                "time": "2026-09-07",
+                "version": "1.0.0",
+                "time": "2026-12-26",
                 "name": "tronsmit/fam-nav-parents-last",
                 "description": "Family navigator - show parent families last",
                 "extra": {
@@ -4558,8 +5276,7 @@
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "tronsmit/fam-nav-parents-last",
-                            "no_release": true,
-                            "default_branch": "main",
+                            "tag_prefix": "v",
                             "category": "frontend_sidebar",
                             "title": "Family navigator - show parent families last",
                             "description": "Family navigator - show parent families last"
@@ -4885,7 +5602,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_classic_laf": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4913,7 +5630,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_clippings_cart": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4941,7 +5658,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_common": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4969,7 +5686,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_extended_relationships": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4997,7 +5714,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_gov4webtrees": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5025,7 +5742,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_location_data": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5053,7 +5770,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_personal_facts": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5081,7 +5798,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5109,7 +5826,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_relatives": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5137,7 +5854,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_research_suggestions": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -5165,7 +5882,7 @@
         ],
         "vesta-webtrees-2-custom-modules/vesta_shared_places": [
             {
-                "version": "2.2.6.2.0",
+                "version": "2.2.8.0.0",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
