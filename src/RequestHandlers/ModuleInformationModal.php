@@ -35,6 +35,7 @@ use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Validator;
+use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleStatus;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Factories\CustomModuleUpdateFactory;
@@ -77,6 +78,13 @@ class ModuleInformationModal implements RequestHandlerInterface
         $module_update_service = CustomModuleUpdateFactory::make($module_name);
 
         $this->layout = 'layouts/ajax';
+
+        if ($module_update_service === null) {
+            return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::modals/error', [
+                    'title'      => MoreI18N::xlate('Error'),
+                    'error_text' => I18N::translate('Could not retrieve module information, because the module update service is not available.'),
+            ]);
+        }
 
         return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::modals/module_information', [
                 'title'                      => I18N::translate('Module Information'),

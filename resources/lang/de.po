@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CustomModuleManager\n"
-"POT-Creation-Date: 2026-12-20 15:21+0100\n"
-"PO-Revision-Date: 2026-12-20 15:21+0100\n"
+"POT-Creation-Date: 2026-12-29 10:22+0100\n"
+"PO-Revision-Date: 2026-12-29 10:24+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -15,44 +15,44 @@ msgstr ""
 "X-Poedit-KeywordsList: translate\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: src/CustomModuleManager.php:340
+#: src/CustomModuleManager.php:349
 msgid "Custom module updates are available."
 msgstr "Aktualisierungen für Erweiterungsmodule sind verfügbar."
 
-#: src/CustomModuleManager.php:341
+#: src/CustomModuleManager.php:350
 msgid "Manage custom modules"
 msgstr "Erweiterungsmodule aktualisieren"
 
-#: src/CustomModuleManager.php:342
+#: src/CustomModuleManager.php:351
 msgid "Hide for 24 hours"
 msgstr "Für 24 Stunden ausblenden"
 
-#: src/CustomModuleManager.php:343
+#: src/CustomModuleManager.php:352
 msgid "Disable update notifications"
 msgstr "Benachrichtigungen über Aktualisierungen deaktivieren"
 
-#: src/CustomModuleManager.php:365
+#: src/CustomModuleManager.php:374
 msgid "Custom Module Manager"
 msgstr "Management von Erweiterungsmodulen"
 
-#: src/CustomModuleManager.php:378
+#: src/CustomModuleManager.php:387
 msgid "A custom module to manage webtrees custom modules."
 msgstr "Ein Erweiterungsmodul zum Verwalten von webtrees-Erweiterungsmodulen."
 
-#: src/CustomModuleManager.php:547
+#: src/CustomModuleManager.php:556
 #, php-format
 msgid "The preferences for the module \"%s\" were updated."
 msgstr "Die Einstellungen für das Modul \"%s\" wurden aktualisiert."
 
-#: src/CustomModuleManager.php:609
+#: src/CustomModuleManager.php:628
 msgid "Rollback Custom Module Update"
 msgstr "Aktualisierung des Erweiterungsmoduls rückgängig machen"
 
-#: src/CustomModuleManager.php:610
+#: src/CustomModuleManager.php:629
 msgid "Rollback"
 msgstr "Rückgängig machen"
 
-#: src/CustomModuleManager.php:639
+#: src/CustomModuleManager.php:658
 #: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:206
 #, php-format
 msgid ""
@@ -126,7 +126,15 @@ msgstr "Spalten und Tabellen-Layout konfigurieren"
 msgid "Custom Module Updates"
 msgstr "Aktualisierung von Erweiterungsmodulen"
 
-#: src/RequestHandlers/ModuleInformationModal.php:82
+#: src/RequestHandlers/ModuleInformationModal.php:85
+msgid ""
+"Could not retrieve module information, because the module update service is "
+"not available."
+msgstr ""
+"Die Modulinformationen konnten nicht abgerufen werden, weil der "
+"Aktualisierungsdienst für das Erweiterungsmodul nicht verfügbar ist."
+
+#: src/RequestHandlers/ModuleInformationModal.php:90
 msgid "Module Information"
 msgstr "Modul-Informationen"
 
@@ -225,7 +233,7 @@ msgstr "Fehler beim Herunterladen der ZIP-Datei des Moduls."
 msgid "Error during unzipping the module zip file."
 msgstr "Fehler beim Entpacken der ZIP-Datei des Moduls."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:537
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:540
 #, php-format
 msgid ""
 "The module %s was rolled back to the current version, because the update "
@@ -234,7 +242,7 @@ msgstr ""
 "Das Modul %s wurde auf die bisherige Version zurückgesetzt, weil die "
 "Aktualisierung Fehler verursachte."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:540
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:543
 #, php-format
 msgid ""
 "The installation of module %s was rolled back, because the module created "
@@ -243,13 +251,13 @@ msgstr ""
 "Die Installation von Modul %s wurde rückgängig gemacht, weil das Modul "
 "Fehler verursachte."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:550
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:553
 #, php-format
 msgid "A roll back of the module %s to the current version failed."
 msgstr ""
 "Ein Rollback des Moduls %s auf die bisherige Version ist fehlgeschlagen."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:552
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:555
 #, php-format
 msgid ""
 "Please try to manually roll back by copying the files from \"/data/tmp/"
@@ -259,12 +267,12 @@ msgstr ""
 "Dateien von \"/data/tmp/backup/modules_4/%s\" nach \"/modules_v4/%s\" "
 "kopieren."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:555
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:558
 #, php-format
 msgid "A roll back of the installation of module %s failed."
 msgstr "Ein Rollback der Installation von Modul %s ist fehlgeschlagen."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:557
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:560
 #, php-format
 msgid ""
 "Please try to manually roll back by deleting the folder \"/modules_v4/%s\""
@@ -272,20 +280,28 @@ msgstr ""
 "Bitte versuchen Sie, die Dateien manuell zurückzusetzen, indem Sie den "
 "Ordner \"/modules_4/%s\" löschen"
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:605
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:608
 #, php-format
 msgid "The module was successfully deleted in %s seconds."
 msgstr "Das Modul wurde in %s Sekunden erfolgreich gelöscht."
 
-#: src/RequestHandlers/ModuleUpgradeWizardStep.php:610
+#: src/RequestHandlers/ModuleUpgradeWizardStep.php:613
 msgid "Error during deleting the module."
 msgstr "Fehler beim Löschen des Moduls."
 
-#: src/RequestHandlers/ReleaseNotesModal.php:71
+#: src/RequestHandlers/ReleaseNotesModal.php:72
+msgid ""
+"Could not retrieve release notes, because the module update service is not "
+"available."
+msgstr ""
+"Die Versionshinweise konnten nicht abgerufen werden, weil der "
+"Aktualisierungsdienst für das Erweiterungsmodul nicht verfügbar ist."
+
+#: src/RequestHandlers/ReleaseNotesModal.php:79
 msgid "No release notes available"
 msgstr "Keine Versionshinweise verfügbar"
 
-#: src/RequestHandlers/ReleaseNotesModal.php:80
+#: src/RequestHandlers/ReleaseNotesModal.php:86
 msgid "Release notes"
 msgstr "Versionshinweise"
 
@@ -321,13 +337,13 @@ msgid "Folder"
 msgstr "Ordner"
 
 #: resources/views/modals/column_configuration.phtml:65
-#: resources/views/module_update.phtml:237
+#: resources/views/module_update.phtml:238
 msgid "Date Added"
 msgstr "Hinzugefügt am"
 
 #: resources/views/modals/column_configuration.phtml:73
 #: resources/views/modals/module_information.phtml:100
-#: resources/views/module_update.phtml:249
+#: resources/views/module_update.phtml:250
 msgid "Update Service"
 msgstr "Aktualisierungs-Dienst"
 
@@ -336,7 +352,7 @@ msgid "Downloads"
 msgstr "Downloads"
 
 #: resources/views/modals/column_configuration.phtml:89
-#: resources/views/module_update.phtml:256
+#: resources/views/module_update.phtml:257
 msgid "Select Version"
 msgstr "Auswahl Version"
 
@@ -384,7 +400,7 @@ msgid "Module folder"
 msgstr "Modul-Ordner"
 
 #: resources/views/modals/module_information.phtml:110
-#: resources/views/module_update.phtml:239
+#: resources/views/module_update.phtml:240
 msgid "Current Version"
 msgstr "Aktuelle Version"
 
@@ -403,7 +419,7 @@ msgid "Module Usage"
 msgstr "Modul-Verwendung"
 
 #: resources/views/modals/release_notes.phtml:31
-#: resources/views/module_update.phtml:243
+#: resources/views/module_update.phtml:244
 msgid "Latest Version"
 msgstr "Neueste Version"
 
@@ -441,7 +457,7 @@ msgstr "Bitte bestätigen Sie."
 msgid "confirm"
 msgstr "Bestätigen"
 
-#: resources/views/module_update.phtml:164
+#: resources/views/module_update.phtml:165
 #, php-format
 msgid ""
 "A new version of \"%s\" is available. It is recommended to upgrade to the "
@@ -451,7 +467,7 @@ msgstr ""
 "neueste Version zu aktualisieren bevor andere Erweiterungsmodule installiert/"
 "aktualisiert werden."
 
-#: resources/views/module_update.phtml:167
+#: resources/views/module_update.phtml:168
 msgid ""
 "Typically, custom modules versions are updated every 24 hours. You can check "
 "if later versions or download counts are available."
@@ -460,7 +476,7 @@ msgstr ""
 "aktualisiert. Sie können prüfen, ob neuere Versionen oder Download-Zahlen "
 "verfügbar sind."
 
-#: resources/views/module_update.phtml:195
+#: resources/views/module_update.phtml:196
 msgid ""
 "Press the save button to enable/disable modules according to the checkbox in "
 "the \"enabled\" column."
@@ -468,94 +484,94 @@ msgstr ""
 "Drücken Sie den \"Speichern\" Button, um Module entsprechend dem "
 "Kontrollkästchen in der Spalte \"Aktiviert\" zu aktivieren/deaktivieren."
 
-#: resources/views/module_update.phtml:218
+#: resources/views/module_update.phtml:219
 msgid "Module Updates"
 msgstr "Aktualisierungen für Module"
 
-#: resources/views/module_update.phtml:228
+#: resources/views/module_update.phtml:229
 msgid "Folder (within modules_v4)"
 msgstr "Ordner (in modules_v4)"
 
-#: resources/views/module_update.phtml:241
+#: resources/views/module_update.phtml:242
 msgid "Selected Version"
 msgstr "Ausgewählte Version"
 
-#: resources/views/module_update.phtml:246
+#: resources/views/module_update.phtml:247
 msgid "Compatibility with webtrees"
 msgstr "Kompatibilität mit webtrees"
 
-#: resources/views/module_update.phtml:252
+#: resources/views/module_update.phtml:253
 msgid "Down-loads"
 msgstr "Down-loads"
 
-#: resources/views/module_update.phtml:258
+#: resources/views/module_update.phtml:259
 msgid "Install"
 msgstr "Installieren"
 
-#: resources/views/module_update.phtml:304
-#: resources/views/module_update.phtml:416
-#: resources/views/module_update.phtml:453
+#: resources/views/module_update.phtml:305
+#: resources/views/module_update.phtml:417
+#: resources/views/module_update.phtml:454
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
-#: resources/views/module_update.phtml:405
-#: resources/views/module_update.phtml:521
+#: resources/views/module_update.phtml:406
+#: resources/views/module_update.phtml:522
 msgid "N/A"
 msgstr "N/A"
 
-#: resources/views/module_update.phtml:489
-#: resources/views/module_update.phtml:623
+#: resources/views/module_update.phtml:490
+#: resources/views/module_update.phtml:624
 msgid "No compatible version available"
 msgstr "Keine kompatible Version verfügbar"
 
-#: resources/views/module_update.phtml:492
+#: resources/views/module_update.phtml:493
 msgid "Current version"
 msgstr "Aktuelle Version"
 
-#: resources/views/module_update.phtml:502
+#: resources/views/module_update.phtml:503
 #, php-format
 msgid "Version %s"
 msgstr "Version %s"
 
-#: resources/views/module_update.phtml:591
+#: resources/views/module_update.phtml:592
 msgid "Update all Vesta modules"
 msgstr "Alle Vesta-Module aktualisieren"
 
-#: resources/views/module_update.phtml:593
+#: resources/views/module_update.phtml:594
 msgid "Update to latest version"
 msgstr "Aktualisieren auf neueste Version"
 
-#: resources/views/module_update.phtml:595
+#: resources/views/module_update.phtml:596
 #, php-format
 msgid "Update to version %s"
 msgstr "Aktualisieren auf Version %s"
 
-#: resources/views/module_update.phtml:604
+#: resources/views/module_update.phtml:605
 msgid "Install all Vesta modules"
 msgstr "Alle Vesta-Module installieren"
 
-#: resources/views/module_update.phtml:610
+#: resources/views/module_update.phtml:611
 msgid "Install latest version"
 msgstr "Neueste Version installieren"
 
-#: resources/views/module_update.phtml:612
+#: resources/views/module_update.phtml:613
 #, php-format
 msgid "Install version %s"
 msgstr "Version %s installieren"
 
-#: resources/views/module_update.phtml:621
+#: resources/views/module_update.phtml:622
 msgid "No update service available"
 msgstr "Kein Aktualisierungsdienst verfügbar"
 
-#: resources/views/module_update.phtml:628
+#: resources/views/module_update.phtml:629
 msgid "Manual updating/merging required"
 msgstr "Manuelles Aktualisieren/Zusammenführen erforderlich"
 
-#: resources/views/module_update.phtml:656
+#: resources/views/module_update.phtml:657
 msgid "Delete all Vesta modules"
 msgstr "Alle Vesta-Module löschen"
 
-#: resources/views/module_update.phtml:659
+#: resources/views/module_update.phtml:660
 msgid "Delete module"
 msgstr "Modul löschen"
 
@@ -742,13 +758,6 @@ msgstr ""
 
 #~ msgid "Cannot retrieve download URL."
 #~ msgstr "Die Download-URL kann nicht abgerufen werden."
-
-#~ msgid ""
-#~ "Could not retrieve release notes due to a communication error with "
-#~ "Codeberg."
-#~ msgstr ""
-#~ "Die Versionshinweise konnten aufgrund eines Kommunikationsfehlers mit "
-#~ "Codeberg nicht abgerufen werden."
 
 #, php-format
 #~ msgid "Install module version %s"

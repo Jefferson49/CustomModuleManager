@@ -35,9 +35,9 @@ use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Validator;
+use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Factories\CustomModuleUpdateFactory;
-use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\GithubModuleUpdate;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -62,8 +62,16 @@ class ReleaseNotesModal implements RequestHandlerInterface
         $version        = Validator::queryParams($request)->string('version', '');
         $ignore_version = Validator::queryParams($request)->string('ignore_version', '');
 
-        /** @var GithubModuleUpdate $module_update_service */
         $module_update_service = CustomModuleUpdateFactory::make($module_name);
+
+        $this->layout = 'layouts/ajax';
+
+        if ($module_update_service === null) {
+            return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::modals/error', [
+                'title'      => MoreI18N::xlate('Error'),
+                'error_text' => I18N::translate('Could not retrieve release notes, because the module update service is not available.'),
+            ]);
+        }
 
         $release_note = $module_update_service->getLatestReleaseNotes();
 
@@ -73,8 +81,6 @@ class ReleaseNotesModal implements RequestHandlerInterface
         else {
             $html = Registry::markdownFactory()->markdown($release_note);
         }
-
-        $this->layout = 'layouts/ajax';
 
         return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::modals/release_notes', [
                 'title'          => I18N::translate('Release notes'),

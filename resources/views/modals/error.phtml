@@ -1,0 +1,23 @@
+<?php
+
+namespace Jefferson49\Webtrees\Module\CustomModuleManager;
+
+use Jefferson49\Webtrees\Internationalization\MoreI18N;
+use function view;
+
+/**
+ * @var string $title
+ * @var string $error_text
+ */
+
+?>
+
+<?= view('modals/header', ['title' => $title]) ?>
+
+<div class="modal-body alert alert-danger" role="alert">
+    <?= $error_text ?>
+</div>
+
+<?= view('modals/footer-close') ?>
+
+<?= view('modals/ajax') ?>
