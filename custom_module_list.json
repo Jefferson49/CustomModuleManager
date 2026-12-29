@@ -4536,10 +4536,10 @@
         ],
         "pottsnet/potts-narrative-ancestor-book": [
             {
-                "version": "0.8.3",
-                "time": "2026-07-06",
+                "version": "0.8.4",
+                "time": "2026-12-29",
                 "conflict": {
-                    "fisharebest/webtrees": ">=2.3.0"
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
                 },
                 "name": "pottsnet/potts-narrative-ancestor-book",
                 "description": "A webtrees custom module that creates a personalised narrative ancestor book.",
@@ -4871,8 +4871,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.48.0",
-                "time": "2026-12-27",
+                "version": "1.49.0",
+                "time": "2026-12-28",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
