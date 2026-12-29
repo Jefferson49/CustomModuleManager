@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CustomModuleManager for webtrees 2\n"
-"POT-Creation-Date: 2026-12-21 08:26+0100\n"
+"POT-Creation-Date: 2026-12-29 13:27+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #: src/CustomModuleManager.php:349
 msgid "Custom module updates are available."
-msgstr ""
+msgstr "Er zijn updates beschikbaar voor uitbreidingsmodules."
 
 #: src/CustomModuleManager.php:350
 msgid "Manage custom modules"
@@ -24,11 +24,11 @@ msgstr "Beheer uitbreidingsmodules"
 
 #: src/CustomModuleManager.php:351
 msgid "Hide for 24 hours"
-msgstr ""
+msgstr "24 uur verbergen"
 
 #: src/CustomModuleManager.php:352
 msgid "Disable update notifications"
-msgstr ""
+msgstr "Updatemeldingen uitschakelen"
 
 #: src/CustomModuleManager.php:374
 msgid "Custom Module Manager"
@@ -125,7 +125,13 @@ msgstr "Kolommen en tabelindeling configureren"
 msgid "Custom Module Updates"
 msgstr "Bijwerken van uitbreidingsmodules"
 
-#: src/RequestHandlers/ModuleInformationModal.php:82
+#: src/RequestHandlers/ModuleInformationModal.php:85
+msgid ""
+"Could not retrieve module information, because the module update service is "
+"not available."
+msgstr ""
+
+#: src/RequestHandlers/ModuleInformationModal.php:90
 msgid "Module Information"
 msgstr "Module-informatie"
 
@@ -277,11 +283,17 @@ msgstr "De module is binnen %s seconden verwijderd."
 msgid "Error during deleting the module."
 msgstr "Fout bij het verwijderen van de module."
 
-#: src/RequestHandlers/ReleaseNotesModal.php:71
+#: src/RequestHandlers/ReleaseNotesModal.php:72
+msgid ""
+"Could not retrieve release notes, because the module update service is not "
+"available."
+msgstr ""
+
+#: src/RequestHandlers/ReleaseNotesModal.php:79
 msgid "No release notes available"
 msgstr "Geen release-opmerkingen beschikbaar"
 
-#: src/RequestHandlers/ReleaseNotesModal.php:80
+#: src/RequestHandlers/ReleaseNotesModal.php:86
 msgid "Release notes"
 msgstr "Release-opmerkingen"
 
@@ -295,7 +307,7 @@ msgid ""
 "Error while trying to update the custom module \"%s\" to the new module "
 "version %s: "
 msgstr ""
-"Fout bij het bijwerken van de aangepaste module \"%s\" naar de nieuwe "
+"Fout bij het bijwerken van de uitbreidingsmodule \"%s\" naar de nieuwe "
 "moduleversie %s: "
 
 #: vendor/jefferson49/webtrees-common/Module/ModuleCustomTrait.php:257
@@ -316,13 +328,13 @@ msgid "Folder"
 msgstr "Map"
 
 #: resources/views/modals/column_configuration.phtml:65
-#: resources/views/module_update.phtml:237
+#: resources/views/module_update.phtml:238
 msgid "Date Added"
 msgstr "Datum toegevoegd"
 
 #: resources/views/modals/column_configuration.phtml:73
 #: resources/views/modals/module_information.phtml:100
-#: resources/views/module_update.phtml:249
+#: resources/views/module_update.phtml:250
 msgid "Update Service"
 msgstr "Update service"
 
@@ -331,7 +343,7 @@ msgid "Downloads"
 msgstr "Downloads"
 
 #: resources/views/modals/column_configuration.phtml:89
-#: resources/views/module_update.phtml:256
+#: resources/views/module_update.phtml:257
 msgid "Select Version"
 msgstr "Versie selecteren"
 
@@ -362,7 +374,7 @@ msgstr "Tabel"
 
 #: resources/views/modals/column_configuration.phtml:118
 msgid "Table with fixed header row"
-msgstr "Tabel met vaste kopregel"
+msgstr ""
 
 #: resources/views/modals/column_configuration.phtml:119
 #: resources/views/settings.phtml:134
@@ -371,14 +383,14 @@ msgstr "Responsieve tabel (voor kleine schermen)"
 
 #: resources/views/modals/module_information.phtml:70
 msgid "Documentation"
-msgstr ""
+msgstr "Documentatie"
 
 #: resources/views/modals/module_information.phtml:105
 msgid "Module folder"
 msgstr "Modulemap"
 
 #: resources/views/modals/module_information.phtml:110
-#: resources/views/module_update.phtml:239
+#: resources/views/module_update.phtml:240
 msgid "Current Version"
 msgstr "Huidige versie"
 
@@ -397,7 +409,7 @@ msgid "Module Usage"
 msgstr "Modulegebruik"
 
 #: resources/views/modals/release_notes.phtml:31
-#: resources/views/module_update.phtml:243
+#: resources/views/module_update.phtml:244
 msgid "Latest Version"
 msgstr "Laatste versie"
 
@@ -435,7 +447,7 @@ msgstr "Bevestig alstublieft."
 msgid "confirm"
 msgstr "bevestigen"
 
-#: resources/views/module_update.phtml:164
+#: resources/views/module_update.phtml:165
 #, php-format
 msgid ""
 "A new version of \"%s\" is available. It is recommended to upgrade to the "
@@ -445,15 +457,16 @@ msgstr ""
 "upgraden naar de nieuwste versie voordat andere uitbreidingsmodules worden "
 "geïnstalleerd/geüpgraded."
 
-#: resources/views/module_update.phtml:167
+#: resources/views/module_update.phtml:168
 msgid ""
 "Typically, custom modules versions are updated every 24 hours. You can check "
 "if later versions or download counts are available."
 msgstr ""
-"Meestal worden aangepaste modules elke 24 uur bijgewerkt. U kunt controleren "
-"of er nieuwere versies beschikbaar zijn of hoeveel keer ze zijn gedownload."
+"Meestal worden uitbreidingsmodules elke 24 uur bijgewerkt. U kunt "
+"controleren of er nieuwere versies beschikbaar zijn of hoeveel keer ze zijn "
+"gedownload."
 
-#: resources/views/module_update.phtml:195
+#: resources/views/module_update.phtml:196
 msgid ""
 "Press the save button to enable/disable modules according to the checkbox in "
 "the \"enabled\" column."
@@ -461,94 +474,94 @@ msgstr ""
 "Klik op de knop ‘Opslaan’ om modules in of uit te schakelen, afhankelijk van "
 "het selectievakje in de kolom ‘Ingeschakeld’."
 
-#: resources/views/module_update.phtml:218
+#: resources/views/module_update.phtml:219
 msgid "Module Updates"
 msgstr "Module-updates"
 
-#: resources/views/module_update.phtml:228
+#: resources/views/module_update.phtml:229
 msgid "Folder (within modules_v4)"
 msgstr "Map (in modules_v4)"
 
-#: resources/views/module_update.phtml:241
+#: resources/views/module_update.phtml:242
 msgid "Selected Version"
 msgstr "Geselecteerde versie"
 
-#: resources/views/module_update.phtml:246
+#: resources/views/module_update.phtml:247
 msgid "Compatibility with webtrees"
 msgstr "Compatibiliteit met webtrees"
 
-#: resources/views/module_update.phtml:252
+#: resources/views/module_update.phtml:253
 msgid "Down-loads"
 msgstr "Down-loads"
 
-#: resources/views/module_update.phtml:258
+#: resources/views/module_update.phtml:259
 msgid "Install"
 msgstr "Installeren"
 
-#: resources/views/module_update.phtml:304
-#: resources/views/module_update.phtml:416
-#: resources/views/module_update.phtml:453
+#: resources/views/module_update.phtml:305
+#: resources/views/module_update.phtml:417
+#: resources/views/module_update.phtml:454
 msgid "Not available"
 msgstr "Niet beschikbaar"
 
-#: resources/views/module_update.phtml:405
-#: resources/views/module_update.phtml:521
+#: resources/views/module_update.phtml:406
+#: resources/views/module_update.phtml:522
 msgid "N/A"
 msgstr "N/A"
 
-#: resources/views/module_update.phtml:489
-#: resources/views/module_update.phtml:623
+#: resources/views/module_update.phtml:490
+#: resources/views/module_update.phtml:624
 msgid "No compatible version available"
 msgstr "Geen compatibele versie beschikbaar"
 
-#: resources/views/module_update.phtml:492
+#: resources/views/module_update.phtml:493
 msgid "Current version"
 msgstr "Huidige versie"
 
-#: resources/views/module_update.phtml:502
+#: resources/views/module_update.phtml:503
 #, php-format
 msgid "Version %s"
 msgstr "Versie %s"
 
-#: resources/views/module_update.phtml:591
+#: resources/views/module_update.phtml:592
 msgid "Update all Vesta modules"
 msgstr "Alle Vesta-modules bijwerken"
 
-#: resources/views/module_update.phtml:593
+#: resources/views/module_update.phtml:594
 msgid "Update to latest version"
 msgstr "Bijwerken naar nieuwste versie"
 
-#: resources/views/module_update.phtml:595
+#: resources/views/module_update.phtml:596
 #, php-format
 msgid "Update to version %s"
 msgstr "Bijwerken naar versie %s"
 
-#: resources/views/module_update.phtml:604
+#: resources/views/module_update.phtml:605
 msgid "Install all Vesta modules"
 msgstr "Alle Vesta-modules installeren"
 
-#: resources/views/module_update.phtml:610
+#: resources/views/module_update.phtml:611
 msgid "Install latest version"
 msgstr "Nieuwste versie installeren"
 
-#: resources/views/module_update.phtml:612
+#: resources/views/module_update.phtml:613
 #, php-format
 msgid "Install version %s"
 msgstr "Versie %s installeren"
 
-#: resources/views/module_update.phtml:621
+#: resources/views/module_update.phtml:622
 msgid "No update service available"
 msgstr "Geen updateservice beschikbaar"
 
-#: resources/views/module_update.phtml:628
+#: resources/views/module_update.phtml:629
 msgid "Manual updating/merging required"
 msgstr "Handmatig bijwerken/samenvoegen vereist"
 
-#: resources/views/module_update.phtml:656
+#: resources/views/module_update.phtml:657
 msgid "Delete all Vesta modules"
 msgstr "Alle Vesta-modules verwijderen"
 
-#: resources/views/module_update.phtml:659
+#: resources/views/module_update.phtml:660
 msgid "Delete module"
 msgstr "Module verwijderen"
 
@@ -571,17 +584,19 @@ msgstr ""
 
 #: resources/views/settings.phtml:72
 msgid "Update notifications"
-msgstr ""
+msgstr "Updatemeldingen"
 
 #: resources/views/settings.phtml:77
 msgid "Show custom module update notifications"
-msgstr ""
+msgstr "Updatemeldingen voor uitbreidingsmodules weergeven"
 
 #: resources/views/settings.phtml:82
 msgid ""
 "If this option is selected, administrators will be notified with a flash "
 "message when updates are available for installed custom modules."
 msgstr ""
+"Als deze optie is geselecteerd, krijgen beheerders een melding wanneer er "
+"updates beschikbaar zijn voor geïnstalleerde uitbreidingsmodules."
 
 #: resources/views/settings.phtml:89
 msgid "Selection of the custom modules to show"
@@ -608,7 +623,7 @@ msgstr ""
 
 #: resources/views/settings.phtml:122
 msgid "Layout of the custom modules table"
-msgstr "Indeling van de tabel met aangepaste modules"
+msgstr "Indeling van de tabel met uitbreidingsmodules"
 
 #: resources/views/settings.phtml:133
 msgid "Table with fixed header"
@@ -625,7 +640,7 @@ msgid ""
 "calls for a certain IP address is limited. In order to significantly "
 "increase the allowed frequency of API calls, API tokens are required."
 msgstr ""
-"De aangepaste module maakt intensief gebruik van de GitHub- en Codeberg-API "
+"De uitbreidingsmodule maakt intensief gebruik van de GitHub- en Codeberg-API "
 "om moduleversies en download-URL's op te halen. De frequentie van API-"
 "aanroepen voor een bepaald IP-adres is echter beperkt. Om de toegestane "
 "frequentie van API-aanroepen aanzienlijk te verhogen, zijn API-tokens "
@@ -646,6 +661,9 @@ msgid ""
 "fields and follow the instructions on the respective platform. Also refer to "
 "the related \"%s\" chapter."
 msgstr ""
+"Gebruik de knoppen rechts van de API-tokenvelden om API-tokens aan te maken "
+"en volg de instructies op het betreffende platform. Raadpleeg ook het "
+"bijbehorende hoofdstuk \"%s\"."
 
 #: resources/views/settings.phtml:149
 msgid "Codeberg API token"
@@ -669,7 +687,7 @@ msgstr "Instellingen voor websitelogboeken"
 
 #: resources/views/settings.phtml:182
 msgid "Log custom module installation"
-msgstr "Installatie van aangepaste modules loggen"
+msgstr "Installatie van uitbreidingsmodules loggen"
 
 #: resources/views/settings.phtml:187
 msgid ""
@@ -677,7 +695,7 @@ msgid ""
 "be logged in the webtrees website logs."
 msgstr ""
 "Wanneer u deze optie selecteert, wordt informatie over de installatie van "
-"aangepaste modules vastgelegd in de websitelogboeken van webtrees."
+"uitbreidingsmodules vastgelegd in de websitelogboeken van webtrees."
 
 #: resources/views/settings.phtml:194
 msgid "Debug Settings"
