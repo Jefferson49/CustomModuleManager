@@ -1373,11 +1373,11 @@ class CustomModuleManager extends AbstractModule implements
         else {
             $current_version = self::CUSTOM_VERSION;
 
-            //Get the latest release from GitHub
-            $github_api_token = $this->getPreference(CustomModuleManager::PREF_GITHUB_API_TOKEN, '');
+            //Delete the cache for the latest version of this module (in order to force fetching the latest version from GitHub)
+            Registry::cache()->file()->forget($this->name() . '-latest-version');
 
             try {
-                $latest_version = GithubService::getLatestReleaseTag(self::GITHUB_REPO, $github_api_token);
+                $latest_version = $this->customModuleLatestVersion();
 
                 //Remember in static variable
                 self::$is_lower_than_latest_version = version_compare($current_version, $latest_version) < 0;
