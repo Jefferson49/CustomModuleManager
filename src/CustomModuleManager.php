@@ -155,7 +155,6 @@ class CustomModuleManager extends AbstractModule implements
     public const PREF_TABLE_LAYOUT              = 'table_layout';
     public const PREF_VESTA_CONFIRMED           = 'vesta_confirmed';
     public const PREF_COMP_WEBTREES_VERSION     = 'webtrees_version';
-    public const PREF_RESET_UPDATE_CACHE        = 'reset_update_cache';
 
     //Table layout
     public const TABLE_LAYOUT_TABLE       = 'table_layout_table';
@@ -569,15 +568,6 @@ class CustomModuleManager extends AbstractModule implements
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        //If flagged, update the cache for the module updates
-        if (boolval($this->getPreference(CustomModuleManager::PREF_RESET_UPDATE_CACHE, '0'))) {
-
-            $this->checkModuleUpdates(true, false);
-
-            //After the cache was updated, reset the flag
-            $this->setPreference(CustomModuleManager::PREF_RESET_UPDATE_CACHE, '0');
-        }
-
         //If admin, check for module updates and show a flash message for update notices if applicable
         if (Auth::check() && Auth::isAdmin()) {
 

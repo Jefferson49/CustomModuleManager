@@ -82,6 +82,9 @@ class CustomModuleUpdatePage implements RequestHandlerInterface
         $module_service        = New ModuleService();
         $custom_module_manager = Registry::container()->get(CustomModuleManager::class);
 
+        // Refresh the information about module updates
+        $custom_module_manager->checkModuleUpdates(true, false);
+
         try {
             $module_names = ModuleUpdateServiceConfiguration::getModuleNames();
         }
