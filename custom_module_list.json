@@ -868,10 +868,10 @@
         ],
         "elysch/webtrees-mitalteli-misc-features": [
             {
-                "version": "1.2.1",
-                "time": "2026-12-10",
+                "version": "1.3.0",
+                "time": "2026-12-29",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.1.0"
+                    "fisharebest/webtrees": "<2.0.0"
                 },
                 "name": "elysch/webtrees-mitalteli-misc-features",
                 "description": "A webtrees custom module that adds several enhancements, packaged as a drop-in module so no core files need to be patched. 1. UID/UUID references in markdown \u2192 hyperlinks (Severe Slowdowns on Large Trees [UID / _UID Searches] webtrees lacks database indexes on UID and _UID fields). 2. Improved UID / UUID search. 3. Extended birth / death / burial place search. 4. COHABITATION marriage type",
@@ -918,7 +918,8 @@
                 ],
                 "config": {
                     "prepend-autoloader": false
-                }
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
             },
             {
                 "version": "1.2.0",
@@ -2255,8 +2256,8 @@
         ],
         "jefferson49/custommodulemanager": [
             {
-                "version": "3.2.0",
-                "time": "2026-12-21",
+                "version": "3.2.1",
+                "time": "2026-12-29",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2.3"
                 },
@@ -2279,7 +2280,7 @@
                 "require": {
                     "php": ">=8.3",
                     "composer/semver": "=3.4.4",
-                    "jefferson49/webtrees-common": ">=1.4.86"
+                    "jefferson49/webtrees-common": ">=1.4.89"
                 },
                 "authors": [
                     {
@@ -4737,8 +4738,8 @@
         ],
         "pottsnet/potts_on_this_day_email": [
             {
-                "version": "1.2.0",
-                "time": "2026-12-27",
+                "version": "1.2.1",
+                "time": "2026-12-29",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
