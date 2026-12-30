@@ -377,6 +377,35 @@
                 ]
             }
         ],
+        "ardorix/webtrees-mbl-charts": [
+            {
+                "version": "0.23.0",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "ardorix/webtrees-mbl-charts",
+                "description": "An interactive family tree with pan, zoom and quick profiles.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-mbl-charts_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "Ardorix/webtrees-mbl-charts",
+                            "tag_prefix": "v",
+                            "category": "charts",
+                            "title": "MBL Charts",
+                            "description": "An interactive family tree with pan, zoom and quick profiles."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                },
+                "require": {
+                    "php": ">=8.3"
+                },
+                "type": "webtrees-module"
+            }
+        ],
         "baskar-yahoo/webtrees-svajana": [
             {
                 "version": "not available",
