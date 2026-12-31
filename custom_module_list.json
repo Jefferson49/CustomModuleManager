@@ -2625,7 +2625,7 @@
                 "version": "1.4.0",
                 "time": "2026-12-19",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.2"
+                    "fisharebest/webtrees": "<2.2  || >=2.3.0"
                 },
                 "name": "jefferson49/webtrees-api",
                 "description": "A webtrees custom module to provide a Web based API, also supporting MCP.",
@@ -4532,6 +4532,9 @@
             {
                 "version": "1.0.1",
                 "time": "2026-09-17",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
                 "name": "pottsnet/potts-hero-slideshow",
                 "description": "A standalone, theme-aware homepage hero banner with a family photo slideshow.",
                 "extra": {
