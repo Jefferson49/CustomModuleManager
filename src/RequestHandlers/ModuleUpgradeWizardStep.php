@@ -320,7 +320,6 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
      */
     private function wizardStepBackup(array $module_names): ResponseInterface
     {
-        /** @var AbstractModuleUpdate $module_update_service  To avoid IDE warnings */
         $module_update_service = $this->module_update_service;
         $start_time = (float) Registry::timeStampFactory()->now()->format('U.u');
         $abort      = false;
@@ -331,6 +330,7 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                     $installation_folder = AbstractModuleUpdate::getInstallationFolderFromModuleName($module_name);
                 }
                 else {
+                    /** @var AbstractModuleUpdate $module_update_service  To avoid IDE warnings */
                     $installation_folder = $module_update_service::getInstallationFolderFromModuleName($module_name);
                 }
                 $source_filesystem      = Registry::filesystem()->root(Webtrees::MODULES_PATH . $installation_folder);
@@ -446,7 +446,7 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
                 }
                 // Otherwise get top level folder from unzipped file
                 else {
-                    $update_folder = self::getInstallationFolder($update_filesystem);
+                    $update_folder = self::getInstallationFolderFromUnzippedFile($update_filesystem, $installation_folder);
                 }
 
                 // If configured, clean all files in the installation folder before installation
@@ -736,29 +736,34 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
     }
 
     /**
-     * Get the installation folder
+     * Get the installation folder from an unzipped module archive
      *
-     * @param FilesystemOperator $file_system
+     * @param FilesystemOperator $file_system                   The filesystem of the unzipped module archive
+     * @param string             $expected_installation_folder  The expected installation folder name
      *
-     * @return string
+     * @return string  The installation folder name, or empty string if no folder can be matched or a module.php file is found
      */
-    public static function getInstallationFolder(FilesystemOperator $file_system): string
+    public static function getInstallationFolderFromUnzippedFile(FilesystemOperator $file_system, string $expected_installation_folder): string
     {
-        $directory_name = '';
-
         try {
             $listing = $file_system->listContents('');
 
             /** @var StorageAttributes $item */
             foreach ($listing as $item) {
-
-                //If we find the module file, return with empty directory
-                if ($item->isFile() && str_contains($item->path(), 'module.php')) {
-                    $directory_name = '';
-                    break;
+                //If we find a directory that matches the expected installation folder, take it
+                if ($item->isDir() && $item->path() === $expected_installation_folder) {
+                    return $item->path();
                 }
-                //If we find a directory, take it
-                elseif ($item->isDir()) {
+            }
+            foreach ($listing as $item) {
+                //If we find the module file, return with an empty folder name
+                if ($item->isFile() && str_contains($item->path(), 'module.php')) {
+                    return '';
+                }
+            }
+            foreach ($listing as $item) {
+                //If we find any directory
+                if ($item->isDir()) {
                     $directory_name = $item->path();
                 }
             }
@@ -766,6 +771,6 @@ class ModuleUpgradeWizardStep implements RequestHandlerInterface
             // do nothing
         }
 
-        return $directory_name;
+        return '';
     }
 }
