@@ -4969,6 +4969,54 @@
                 ]
             }
         ],
+        "ralphanthes/webtrees_addon_asc_map": [
+            {
+                "version": "1.2.0",
+                "time": "2026-12-29",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "ralphanthes/webtrees_addon_asc_map",
+                "description": "Shows the places of the ancestors on a map, with arrows from child to parent and the generation on each arrow.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_ancestor_arrow_map_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "ralphanthes/webtrees_addon_asc_desc_map",
+                            "category": "charts",
+                            "title": "Ancestor map with arrows",
+                            "description": "Shows the places of the ancestors on a map, with arrows from child to parent and the generation on each arrow."
+                        },
+                        "date_added": "2027-01-02"
+                    }
+                }
+            }
+        ],
+        "ralphanthes/webtrees_addon_desc_map": [
+            {
+                "version": "1.2.0",
+                "time": "2026-12-29",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "ralphanthes/webtrees_addon_desc_map",
+                "description": "Shows the places of the descendants on a map, with arrows from parent to child and the generation on each arrow.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_descendant_arrow_map_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "ralphanthes/webtrees_addon_asc_desc_map",
+                            "category": "charts",
+                            "title": "Descendant map with arrows",
+                            "description": "Shows the places of the descendants on a map, with arrows from parent to child and the generation on each arrow."
+                        },
+                        "date_added": "2027-01-02"
+                    }
+                }
+            }
+        ],
         "schoaf/webtrees-contribution-request": [
             {
                 "version": "1.0.0",
