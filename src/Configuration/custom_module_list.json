@@ -346,6 +346,81 @@
                 }
             }
         ],
+        "anusselt/webtrees-home-hero": [
+            {
+                "version": "1.0.1",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "anusselt/webtrees-home-hero",
+                "description": "Timeline, key figures, paternal line and origin map for the tree home page",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_home-hero_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "anusselt/webtrees-home-hero",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Home page hero",
+                            "description": "Timeline, key figures, paternal line and origin map for the tree home page."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                }
+            }
+        ],
+        "anusselt/webtrees-news-articles": [
+            {
+                "version": "1.0.0",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "anusselt/news-articles",
+                "description": "Family news with an optional picture from the tree’s media.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_news-articles_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "anusselt/webtrees-news-articles",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "News articles",
+                            "description": "Family news with an optional picture from the tree’s media."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                }
+            }
+        ],
+        "anusselt/webtrees-researcher-profile": [
+            {
+                "version": "1.0.0",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "anusselt/webtrees-researcher-profile",
+                "description": "Introduce the researcher, the families and places being studied, and how to get in touch.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_researcher-profile_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "anusselt/webtrees-researcher-profile",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Researcher profile",
+                            "description": "Introduce the researcher, the families and places being studied, and how to get in touch."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                }
+            }
+        ],
         "ardhtu/finnish-historical-facts": [
             {
                 "version": "1.0.0.5",
@@ -373,6 +448,36 @@
                 "authors": [
                     {
                         "name": "Hannu Tunkkari"
+                    }
+                ]
+            }
+        ],
+        "ardorix/webtrees-mbl-charts": [
+            {
+                "version": "0.23.1",
+                "time": "2026-12-31",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3.0"
+                },
+                "name": "ardorix/webtrees-mbl-charts",
+                "description": "An interactive family tree with pan, zoom and quick profiles.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_webtrees-mbl-charts_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "Ardorix/webtrees-mbl-charts",
+                            "tag_prefix": "v",
+                            "category": "charts",
+                            "title": "MBL Charts",
+                            "description": "An interactive family tree with pan, zoom and quick profiles."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Ardorix"
                     }
                 ]
             }
@@ -868,10 +973,10 @@
         ],
         "elysch/webtrees-mitalteli-misc-features": [
             {
-                "version": "1.2.1",
-                "time": "2026-12-10",
+                "version": "1.3.0",
+                "time": "2026-12-29",
                 "conflict": {
-                    "fisharebest/webtrees": "<2.1.0"
+                    "fisharebest/webtrees": "<2.0.0"
                 },
                 "name": "elysch/webtrees-mitalteli-misc-features",
                 "description": "A webtrees custom module that adds several enhancements, packaged as a drop-in module so no core files need to be patched. 1. UID/UUID references in markdown \u2192 hyperlinks (Severe Slowdowns on Large Trees [UID / _UID Searches] webtrees lacks database indexes on UID and _UID fields). 2. Improved UID / UUID search. 3. Extended birth / death / burial place search. 4. COHABITATION marriage type",
@@ -918,7 +1023,8 @@
                 ],
                 "config": {
                     "prepend-autoloader": false
-                }
+                },
+                "disclaimer": "This project does NOT use PHP Composer. This file is used only for convenience, to hold metadata about the project."
             },
             {
                 "version": "1.2.0",
@@ -1792,8 +1898,8 @@
         ],
         "hartenthaler/hh_legal_notice": [
             {
-                "version": "2.2.6.12",
-                "time": "2026-11-30",
+                "version": "2.2.6.13",
+                "time": "2026-12-31",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -2255,8 +2361,8 @@
         ],
         "jefferson49/custommodulemanager": [
             {
-                "version": "3.2.0",
-                "time": "2026-12-21",
+                "version": "3.2.1",
+                "time": "2026-12-29",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2.3"
                 },
@@ -2279,7 +2385,7 @@
                 "require": {
                     "php": ">=8.3",
                     "composer/semver": "=3.4.4",
-                    "jefferson49/webtrees-common": ">=1.4.86"
+                    "jefferson49/webtrees-common": ">=1.4.89"
                 },
                 "authors": [
                     {
@@ -4737,8 +4843,8 @@
         ],
         "pottsnet/potts_on_this_day_email": [
             {
-                "version": "1.2.0",
-                "time": "2026-12-27",
+                "version": "1.2.1",
+                "time": "2026-12-29",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
@@ -4767,8 +4873,8 @@
         ],
         "schoaf/webtrees-contribution-request": [
             {
-                "version": "0.5.0",
-                "time": "2026-12-26",
+                "version": "0.5.1",
+                "time": "2026-12-30",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
                 },
@@ -4782,7 +4888,7 @@
                             "repository": "schoaf/webtrees-contribution-request",
                             "tag_prefix": "v",
                             "category": "frontend",
-                            "title": "Ask for information",
+                            "title": "Contribution Request",
                             "description": "Asks someone without an account to fill in details about one person in the family tree."
                         },
                         "date_added": "2026-12-18"
@@ -4797,7 +4903,7 @@
         ],
         "schoaf/webtrees-family-health": [
             {
-                "version": "0.3",
+                "version": "0.1.0",
                 "time": "2026-11-22",
                 "conflict": {
                     "fisharebest/webtrees": "<2.2 || >=2.3.0"
@@ -4806,7 +4912,7 @@
                 "description": "Record illnesses in the family and sum them up for the doctor \u2013 visible only to your own blood relatives.",
                 "extra": {
                     "custom-module-manager": {
-                        "module_name": "_webtrees-family-health_",
+                        "module_name": "_family-health_",
                         "update_service": "GithubModuleUpdate",
                         "params": {
                             "repository": "schoaf/webtrees-family-health",
@@ -4949,8 +5055,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.49.0",
-                "time": "2026-12-28",
+                "version": "1.50.0",
+                "time": "2026-12-30",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
