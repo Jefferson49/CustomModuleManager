@@ -225,6 +225,24 @@ class Building(unittest.TestCase):
         self.assertIn("Gr\\u00fc\\u00dfe", text)
         self.assertFalse(text.endswith("\n"))
 
+    def test_older_versions_keep_their_entry_and_same_rules_are_dropped(self):
+        self.entry["versions"] = [{"version": "1.0.0", "time": "2026-01-01", "conflict": ">=2.3.0"},
+                                  {"version": "0.9.0", "time": "2025-06-01", "conflict": ">=2.3.0"},
+                                  {"version": "0.8.0", "time": "2025-01-01", "conflict": ">=2.2.0"}]
+        self.write_entry(self.entry)
+        self.out.mkdir()
+        listed = {"packages": {"someone/webtrees-example": [
+            {"version": "1.0.0", "time": "2026-01-01", "conflict": {"fisharebest/webtrees": ">=2.3.0"}, "name": "someone/example",
+             "description": "Old", "autoload": {"psr-4": {}}}]}}
+        (self.out / "custom_module_list.json").write_text(json.dumps(listed))
+        module, cmm = self.run_with(FakeHost({}, self.facts()))
+        self.assertEqual([v["version"] for v in module["versions"]], ["1.1.0", "0.8.0"], "1.0.0 and 0.9.0 share the rule of 1.1.0")
+
+        composer = {"conflict": {"fisharebest/webtrees": "<2.1"}}
+        module, cmm = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
+                                             {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
+        self.assertEqual([v["version"] for v in module["versions"]], ["1.1.0", "1.0.0", "0.8.0"], "the rule changed after 1.0.0")
+
     def test_an_old_entry_is_kept_as_it_is(self):
         self.entry["versions"] = [{"version": "1.0.0", "time": "2026-01-01", "conflict": "<2.2"}]
         self.write_entry(self.entry)
@@ -236,6 +254,14 @@ class Building(unittest.TestCase):
         _, cmm = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
                                         {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
         self.assertEqual(cmm["packages"]["someone/webtrees-example"][1], old)
+
+    def test_a_release_below_the_listed_version_is_not_added(self):
+        self.entry["versions"] = [{"version": "1.5.0", "time": "2026-01-01", "conflict": ">=2.3.0"}]
+        self.write_entry(self.entry)
+        module, cmm = self.run_with(FakeHost({}, self.facts()))
+        self.assertEqual([v["version"] for v in module["versions"]], ["1.5.0"])
+        self.assertEqual(module["latest"]["version"], "1.5.0")
+        self.assertTrue(any("lower than the listed 1.5.0" in w for w in module["warnings"]))
 
     def test_conflicts_with_other_modules_stay(self):
         self.entry["versions"] = [{"version": "1.1.0", "time": "2026-12-01", "conflict": ">=2.3.0",

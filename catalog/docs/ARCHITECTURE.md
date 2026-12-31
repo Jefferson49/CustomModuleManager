@@ -137,8 +137,12 @@ Written as Custom Module Manager's own generator writes it, so diffs stay small:
 - The newest version carries the module's `composer.json` as it is, plus `version`, `time`
   (`published_at` of the release), `conflict`, `name`/`description`/`authors` if missing, and `extra`.
 - Older versions keep their entry from the last list unchanged.
+- A version is dropped when its webtrees rule equals the rule of the next newer version
+  (as `removeEarlierVersionsWithSameConflictRule`) – the list keeps the compatibility of
+  former releases without listing every release.
 - A version without a rule takes the rule of the version before it.
-- Alpha, beta, rc and dev releases are never added.
+- Alpha, beta, rc and dev releases are never added. A release lower than a version the list
+  already has (a fix for an older line, a tag behind the module's own version) is not added either.
 
 All on the `config` branch. Custom Module Manager keeps reading `custom_module_list.json`
 from there – nothing changes in the module.

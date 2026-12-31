@@ -29,7 +29,6 @@ FIELDS = ("title", "description", "categories", "screenshots", "status", "author
 STATUSES = ("active", "deprecated", "inactive")
 MAX_SCREENSHOT_BYTES = 2_000_000
 IMAGE_TYPES = {b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpg", b"GIF87a": "gif", b"GIF89a": "gif"}
-MAX_VERSIONS = 10
 # Key order of Custom Module Manager's list (sortComposerJsonData) - keeps diffs small.
 CMM_KEY_ORDER = ("version", "time", "conflict", "name", "description", "extra", "require", "require-dev",
                  "minimum-stability", "prefer-stable", "replace", "authors", "homepage", "readme", "support", "type",
@@ -122,6 +121,30 @@ def version_from_tag(tag: str, prefix: str | None) -> str:
 def sort_like_cmm(item: dict) -> dict:
     order = {key: index for index, key in enumerate(CMM_KEY_ORDER)}
     return dict(sorted(item.items(), key=lambda kv: (0, order[kv[0]], "") if kv[0] in order else (1, 0, kv[0])))
+
+
+def versions_max(known) -> str:
+    return max(known, key=_version_key)
+
+
+def keep_rule_changes(versions: list[dict]) -> list[dict]:
+    """Newest first; drop a version whose webtrees rule equals the next newer one's.
+
+    As Custom Module Manager's removeEarlierVersionsWithSameConflictRule: the list keeps the
+    compatibility of former releases without listing every release.
+    """
+    kept: list[dict] = []
+    for version in versions:
+        if kept and (version.get("conflict") or "") == (kept[-1].get("conflict") or ""):
+            if _is_alpha_beta(kept[-1]["version"]) and not _is_alpha_beta(version["version"]):
+                kept.append(version)
+            continue
+        kept.append(version)
+    return kept
+
+
+def _is_alpha_beta(version: str) -> bool:
+    return re.search(r"(alpha|beta)", version) is not None
 
 
 def _is_unstable(text: str) -> bool:
@@ -479,6 +502,11 @@ class Builder:
                 item["conflict"] = version["conflict"]
                 if version["conflict"]:
                     listed_conflicts[version["version"]] = version["conflict"]
+        highest = max((_version_key(v) for v in known), default=None)
+        if latest and latest["version"] not in known and highest is not None and _version_key(latest["version"]) < highest:
+            # E.g. a fix for an older line, or a tag behind the module's own version: the list knows better.
+            warnings.append(f"the newest release {latest['version']} is lower than the listed {versions_max(known)} - not added")
+            latest = None
         if latest:
             item = known.setdefault(latest["version"], {"version": latest["version"], "date": None, "conflict": None})
             item["date"] = latest["date"] or item["date"]
@@ -494,7 +522,7 @@ class Builder:
         for index in range(len(ordered) - 2, -1, -1):
             if ordered[index].get("conflict") is None and ordered[index + 1].get("conflict"):
                 ordered[index]["conflict"] = ordered[index + 1]["conflict"]
-        return ordered[:MAX_VERSIONS]
+        return keep_rule_changes(ordered)
 
     def _suggestion(self, entry: dict, record: dict, conflict: str | None) -> dict:
         suggestion = {
