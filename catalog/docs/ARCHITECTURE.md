@@ -129,5 +129,16 @@ Robustness:
 | `custom_module_list.json` | Custom Module Manager, in the format it reads today (`packages` → versions with `conflict` and `extra.custom-module-manager`); stars, downloads, categories, screenshots and status in `extra.catalog` |
 | `catalog/report.md` | the list maintainer: warnings and modules without `composer.json` |
 
+### Custom Module Manager's list
+
+Written as Custom Module Manager's own generator writes it, so diffs stay small:
+
+- 4 spaces, `\u` escapes, keys in the order of `sortComposerJsonData` (`version`, `time`, `conflict`, … first).
+- The newest version carries the module's `composer.json` as it is, plus `version`, `time`
+  (`published_at` of the release), `conflict`, `name`/`description`/`authors` if missing, and `extra`.
+- Older versions keep their entry from the last list unchanged.
+- A version without a rule takes the rule of the version before it.
+- Alpha, beta, rc and dev releases are never added.
+
 All on the `config` branch. Custom Module Manager keeps reading `custom_module_list.json`
 from there – nothing changes in the module.

@@ -30,6 +30,11 @@ STATUSES = ("active", "deprecated", "inactive")
 MAX_SCREENSHOT_BYTES = 2_000_000
 IMAGE_TYPES = {b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpg", b"GIF87a": "gif", b"GIF89a": "gif"}
 MAX_VERSIONS = 10
+# Key order of Custom Module Manager's list (sortComposerJsonData) - keeps diffs small.
+CMM_KEY_ORDER = ("version", "time", "conflict", "name", "description", "extra", "require", "require-dev",
+                 "minimum-stability", "prefer-stable", "replace", "authors", "homepage", "readme", "support", "type",
+                 "keywords", "license", "repositories", "custom_repositories", "config", "autoload", "autoload-dev",
+                 "archive", "scripts", "scripts-descriptions")
 QUIET_DAYS, DORMANT_DAYS = 365, 3 * 365
 
 
@@ -112,6 +117,11 @@ def version_from_tag(tag: str, prefix: str | None) -> str:
     if prefix and tag.startswith(prefix):
         return tag[len(prefix):]
     return tag[1:] if re.match(r"^[vV]\d", tag) else tag
+
+
+def sort_like_cmm(item: dict) -> dict:
+    order = {key: index for index, key in enumerate(CMM_KEY_ORDER)}
+    return dict(sorted(item.items(), key=lambda kv: (0, order[kv[0]], "") if kv[0] in order else (1, 0, kv[0])))
 
 
 def _is_unstable(text: str) -> bool:
@@ -264,6 +274,12 @@ class Builder:
                 self.previous = {m["package"]: m for m in json.loads(previous.read_text())["modules"]}
             except (ValueError, KeyError):
                 self.previous = {}
+        self.previous_cmm = {}
+        if self.cmm_file.exists():
+            try:
+                self.previous_cmm = json.loads(self.cmm_file.read_text())["packages"]
+            except (ValueError, KeyError, TypeError):
+                self.previous_cmm = {}
         self.new_screenshots: dict[str, bytes] = {}
 
     # one module ---------------------------------------------------------
@@ -320,7 +336,8 @@ class Builder:
 
         versions = self._versions(entry, latest, composer, previous, warnings)
         latest_conflict = versions[0]["conflict"] if versions else None
-        if latest is None and versions:
+        is_composer_version = composer is not None and latest is not None and bool(versions) and versions[0]["version"] == latest["version"]
+        if versions and (latest is None or not is_composer_version):
             latest = {"version": versions[0]["version"], "tag": None, "date": versions[0].get("date")}
         series = compatible_series(latest_conflict, self.config["webtrees_series"])
 
@@ -349,7 +366,8 @@ class Builder:
             "warnings": warnings,
         }
         suggestion = None if composer is not None else self._suggestion(entry, record, latest_conflict)
-        return Result(record, self._cmm_versions(entry, record), warnings, failed, suggestion)
+        # The composer.json describes the newest release; only that version's entry takes it over.
+        return Result(record, self._cmm_versions(entry, record, composer if is_composer_version else None), warnings, failed, suggestion)
 
     def _registry_fields(self, entry: dict) -> dict:
         host, owner, name = parse_repository(entry["repository"])
@@ -494,7 +512,12 @@ class Builder:
 
     # Custom Module Manager's format ----------------------------------------
 
-    def _cmm_versions(self, entry: dict, record: dict) -> list[dict]:
+    def _cmm_versions(self, entry: dict, record: dict, composer: dict | None = None) -> list[dict]:
+        """Custom Module Manager's entries, newest first.
+
+        The latest version carries the module's composer.json as it is (as Custom Module Manager's own
+        generator does), older versions keep their entry from the last list unchanged.
+        """
         install = dict(entry.get("install") or {})
         update_service = install.pop("update_service", None) or {"github": "GithubModuleUpdate", "codeberg": "CodebergModuleUpdate"}.get(record["host"], "GithubModuleUpdate")
         params = {
@@ -504,26 +527,35 @@ class Builder:
             "title": record["title"],
             "description": record["description"],
         }
+        manager = {"module_name": entry["module_name"], "update_service": update_service,
+                   "params": params, "date_added": entry.get("added") or ""}
+        listed = {v.get("version"): v for v in self.previous_cmm.get(entry["package"]) or [] if isinstance(v, dict)}
         versions = []
         for index, version in enumerate(record["versions"]):
-            item = {"version": version["version"]}
-            if version.get("date"):
+            if index == 0 and composer is not None:
+                item = json.loads(json.dumps(composer))
+            else:
+                item = json.loads(json.dumps(listed.get(version["version"], {})))
+            item["version"] = version["version"]
+            if version.get("date") and not item.get("time"):
                 item["time"] = version["date"]
-            conflict = {"fisharebest/webtrees": version["conflict"]} if version.get("conflict") else {}
+            conflict = item.get("conflict") if isinstance(item.get("conflict"), dict) else {}
+            conflict.pop("fisharebest/webtrees", None)
+            conflict = ({"fisharebest/webtrees": version["conflict"]} if version.get("conflict") else {}) | conflict
             conflict.update(version.get("other_conflicts") or {})
             if conflict:
                 item["conflict"] = conflict
-            item["name"] = entry["package"]
+            else:
+                item.pop("conflict", None)
+            item.setdefault("name", entry["package"])
             if index == 0:
-                item["description"] = record["description"]
+                # The catalog's merged values (author or list maintainer, whoever is newer).
+                if record["description"]:
+                    item["description"] = record["description"]
                 if record["authors"]:
-                    item["authors"] = record["authors"]
-                if record["license"]:
-                    item["license"] = record["license"]
-                item["homepage"] = record["homepage"]
+                    item.setdefault("authors", record["authors"])
                 item["extra"] = {
-                    "custom-module-manager": {"module_name": entry["module_name"], "update_service": update_service,
-                                              "params": params, "date_added": entry.get("added") or ""},
+                    "custom-module-manager": manager,
                     "catalog": {
                         "categories": record["categories"],
                         "screenshots": [self.public_url + s for s in record["screenshots"]],
@@ -532,11 +564,12 @@ class Builder:
                         "webtrees": record["webtrees"],
                     },
                 }
-            versions.append(item)
+            elif "description" not in item and record["description"]:
+                item["description"] = record["description"]
+            versions.append(sort_like_cmm(item))
         if not versions:
-            versions.append({"version": "not available", "name": entry["package"], "description": record["description"],
-                             "extra": {"custom-module-manager": {"module_name": entry["module_name"], "update_service": update_service,
-                                                                 "params": params, "date_added": entry.get("added") or ""}}})
+            versions.append(sort_like_cmm({"version": "not available", "name": entry["package"], "description": record["description"],
+                                           "extra": {"custom-module-manager": manager}}))
         return versions
 
     def _cmm_from_previous(self, entry: dict, record: dict) -> list[dict]:
@@ -611,7 +644,7 @@ class Builder:
                 (suggestions / ("composer-" + registry_file(r.entry["package"]))).write_text(_dump(r.suggestion))
 
         _write_if_changed(out / "modules.json", _dump(catalog))
-        _write_if_changed(self.cmm_file, _dump(cmm))
+        _write_if_changed(self.cmm_file, _dump_like_php(cmm))
         _write_if_changed(out / "report.md", self.report(results))
 
     def report(self, results: list[Result]) -> str:
@@ -636,6 +669,11 @@ def _version_key(version: str):
 
 def _dump(data) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+
+
+def _dump_like_php(data) -> str:
+    # As json_encode(..., JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES): 4 spaces, \\u escapes, no final newline.
+    return json.dumps(data, indent=4, ensure_ascii=True)
 
 
 def _write_if_changed(path: Path, text: str) -> None:

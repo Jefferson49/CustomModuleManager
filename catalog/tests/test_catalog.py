@@ -169,7 +169,8 @@ class Building(unittest.TestCase):
         self.assertEqual(package[0]["extra"]["custom-module-manager"]["module_name"], "_webtrees-example_")
         self.assertEqual(package[0]["extra"]["custom-module-manager"]["params"]["tag_prefix"], "v")
         self.assertTrue(package[0]["extra"]["catalog"]["screenshots"][0].startswith("https://example.org/dist/screenshots/"))
-        self.assertEqual(package[1], {"version": "1.0.0", "time": "2026-01-01", "conflict": {"fisharebest/webtrees": ">=2.3.0"}, "name": "someone/webtrees-example"})
+        self.assertEqual(package[1], {"version": "1.0.0", "time": "2026-01-01", "conflict": {"fisharebest/webtrees": ">=2.3.0"},
+                                      "name": "someone/webtrees-example", "description": "An example module."})
         self.assertFalse((self.out / "suggestions").exists())
 
     def test_module_without_composer_json_keeps_the_list_data_and_gets_a_suggestion(self):
@@ -209,6 +210,32 @@ class Building(unittest.TestCase):
     def test_tags_that_are_no_version_are_skipped(self):
         module, _ = self.run_with(FakeHost({}, self.facts(releases=[Release("latest", "2026-12-30T00:00:00Z", False), Release("v1.1.0", "2026-12-01T00:00:00Z", False)])))
         self.assertEqual(module["latest"]["version"], "1.1.0")
+
+    def test_the_composer_json_goes_into_the_list_in_cmm_order(self):
+        composer = {"autoload": {"psr-4": {"Someone\\": ""}}, "name": "someone/example", "require-dev": {"fisharebest/webtrees": "^2.2"},
+                    "description": "Grüße", "conflict": {"fisharebest/webtrees": ">=2.3.0"}}
+        self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
+                               {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
+        text = (self.out / "custom_module_list.json").read_text()
+        latest = json.loads(text)["packages"]["someone/webtrees-example"][0]
+        self.assertEqual(list(latest)[:6], ["version", "time", "conflict", "name", "description", "extra"])
+        self.assertEqual(latest["name"], "someone/example")
+        self.assertEqual(latest["autoload"], {"psr-4": {"Someone\\": ""}})
+        self.assertIn('\n    "packages": {', text, "4 spaces, as Custom Module Manager writes it")
+        self.assertIn("Gr\\u00fc\\u00dfe", text)
+        self.assertFalse(text.endswith("\n"))
+
+    def test_an_old_entry_is_kept_as_it_is(self):
+        self.entry["versions"] = [{"version": "1.0.0", "time": "2026-01-01", "conflict": "<2.2"}]
+        self.write_entry(self.entry)
+        self.out.mkdir()
+        old = {"version": "1.0.0", "time": "2026-01-01", "conflict": {"fisharebest/webtrees": "<2.2"}, "name": "someone/example",
+               "description": "Old", "autoload": {"psr-4": {}}}
+        (self.out / "custom_module_list.json").write_text(json.dumps({"packages": {"someone/webtrees-example": [old]}}))
+        composer = {"conflict": {"fisharebest/webtrees": ">=2.3.0"}}
+        _, cmm = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
+                                        {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
+        self.assertEqual(cmm["packages"]["someone/webtrees-example"][1], old)
 
     def test_conflicts_with_other_modules_stay(self):
         self.entry["versions"] = [{"version": "1.1.0", "time": "2026-12-01", "conflict": ">=2.3.0",
