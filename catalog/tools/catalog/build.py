@@ -382,6 +382,7 @@ class Builder:
             "webtrees": series,
             "stars": facts.stars if facts else None,
             "downloads": facts.downloads if facts else None,
+            "tags": facts.tags if facts else [],
             "pushed": _day(facts.pushed) if facts else None,
             "created": _day(facts.created) if facts else None,
             "has_composer": composer is not None,
@@ -588,8 +589,8 @@ class Builder:
                         "categories": record["categories"],
                         "screenshots": [self.public_url + s for s in record["screenshots"]],
                         "status": record["status"], "activity": record["activity"], "archived": record["archived"],
-                        "stars": record["stars"], "downloads": record["downloads"], "pushed": record["pushed"],
-                        "webtrees": record["webtrees"],
+                        "stars": record["stars"], "downloads": record["downloads"], "tags": record.get("tags") or [],
+                        "pushed": record["pushed"], "webtrees": record["webtrees"],
                     },
                 }
             elif "description" not in item and record["description"]:

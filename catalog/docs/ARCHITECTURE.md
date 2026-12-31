@@ -126,7 +126,7 @@ Robustness:
 | File | For |
 |---|---|
 | `catalog/modules.json` | the modules page and anyone else: one entry per module with title, description, authors, categories, screenshots, status, activity, latest release, version history with rules, compatible webtrees series, stars, downloads |
-| `custom_module_list.json` | Custom Module Manager, in the format it reads today (`packages` → versions with `conflict` and `extra.custom-module-manager`); stars, downloads, categories, screenshots and status in `extra.catalog` |
+| `custom_module_list.json` | Custom Module Manager, in the format it reads today (`packages` → versions with `conflict` and `extra.custom-module-manager`); stars, downloads, release tags, categories, screenshots and status in `extra.catalog` |
 | `catalog/report.md` | the list maintainer: warnings and modules without `composer.json` |
 
 ### Custom Module Manager's list
@@ -143,6 +143,7 @@ Written as Custom Module Manager's own generator writes it, so diffs stay small:
 - A version without a rule takes the rule of the version before it.
 - Alpha, beta, rc and dev releases are never added. A release lower than a version the list
   already has (a fix for an older line, a tag behind the module's own version) is not added either.
+- `downloads`: the most downloads of the last 3 releases; `tags`: the last 10 release tags.
 
 All on the `config` branch. Custom Module Manager keeps reading `custom_module_list.json`
 from there – nothing changes in the module.

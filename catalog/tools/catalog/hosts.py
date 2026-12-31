@@ -11,8 +11,22 @@ from .http import Http
 @dataclass
 class Release:
     tag: str
-    date: str          # ISO 8601
+    date: str          # ISO 8601, published_at
     is_prerelease: bool
+    downloads: int = 0
+
+
+def _releases(items: list) -> list[Release]:
+    """Published releases, newest first."""
+    published = [r for r in items if isinstance(r, dict) and not r.get("draft") and r.get("tag_name")]
+    releases = [Release(r["tag_name"], r.get("published_at") or r.get("created_at") or "", bool(r.get("prerelease")),
+                        sum(a.get("download_count", 0) for a in r.get("assets") or [])) for r in published]
+    return sorted(releases, key=lambda r: r.date, reverse=True)
+
+
+def _downloads(releases: list[Release]) -> int | None:
+    # As Custom Module Manager estimates it: the most downloads of the last 3 releases.
+    return max(r.downloads for r in releases[:3]) if releases else None
 
 
 @dataclass
@@ -26,6 +40,11 @@ class RepoFacts:
     license: str | None = None
     releases: list[Release] = field(default_factory=list)
     downloads: int | None = None
+
+    @property
+    def tags(self) -> list[str]:
+        """The last 10 release tags - the versions Custom Module Manager offers to install."""
+        return [r.tag for r in self.releases[:10]]
 
 
 def parse_repository(url: str) -> tuple[str, str, str]:
@@ -56,9 +75,7 @@ class GitHub(Host):
         repo = self.http.json(f"{self.api}/repos/{self.owner}/{self.name}")
         if repo is None:
             return None
-        releases = self.http.json(f"{self.api}/repos/{self.owner}/{self.name}/releases?per_page=100") or []
-        published = [r for r in releases if not r.get("draft") and r.get("tag_name")]
-        downloads = sum(a.get("download_count", 0) for r in published for a in r.get("assets", []))
+        releases = _releases(self.http.json(f"{self.api}/repos/{self.owner}/{self.name}/releases?per_page=100") or [])
         return RepoFacts(
             stars=repo.get("stargazers_count"),
             archived=bool(repo.get("archived")),
@@ -67,8 +84,8 @@ class GitHub(Host):
             default_branch=repo.get("default_branch"),
             description=repo.get("description"),
             license=(repo.get("license") or {}).get("spdx_id") if repo.get("license") else None,
-            releases=[Release(r["tag_name"], r.get("published_at") or r.get("created_at") or "", bool(r.get("prerelease"))) for r in published],
-            downloads=downloads if published else None,
+            releases=releases,
+            downloads=_downloads(releases),
         )
 
     def raw(self, ref: str, path: str, max_bytes: int = 5_000_000) -> bytes | None:
@@ -90,9 +107,7 @@ class Codeberg(Host):
         repo = self.http.json(f"{self.api}/repos/{self.owner}/{self.name}")
         if repo is None:
             return None
-        releases = self.http.json(f"{self.api}/repos/{self.owner}/{self.name}/releases?limit=50") or []
-        published = [r for r in releases if not r.get("draft") and r.get("tag_name")]
-        downloads = sum(a.get("download_count", 0) for r in published for a in r.get("assets", []))
+        releases = _releases(self.http.json(f"{self.api}/repos/{self.owner}/{self.name}/releases?limit=50") or [])
         return RepoFacts(
             stars=repo.get("stars_count"),
             archived=bool(repo.get("archived")),
@@ -100,8 +115,8 @@ class Codeberg(Host):
             created=repo.get("created_at"),
             default_branch=repo.get("default_branch"),
             description=repo.get("description"),
-            releases=[Release(r["tag_name"], r.get("published_at") or r.get("created_at") or "", bool(r.get("prerelease"))) for r in published],
-            downloads=downloads if published else None,
+            releases=releases,
+            downloads=_downloads(releases),
         )
 
     def raw(self, ref: str, path: str, max_bytes: int = 5_000_000) -> bytes | None:
