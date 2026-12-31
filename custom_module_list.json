@@ -346,6 +346,81 @@
                 }
             }
         ],
+        "anusselt/webtrees-home-hero": [
+            {
+                "version": "1.0.1",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "anusselt/webtrees-home-hero",
+                "description": "Timeline, key figures, paternal line and origin map for the tree home page",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_home-hero_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "anusselt/webtrees-home-hero",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Home page hero",
+                            "description": "Timeline, key figures, paternal line and origin map for the tree home page."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                }
+            }
+        ],
+        "anusselt/webtrees-news-articles": [
+            {
+                "version": "1.0.0",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "anusselt/news-articles",
+                "description": "Family news with an optional picture from the tree’s media.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_news-articles_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "anusselt/webtrees-news-articles",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "News articles",
+                            "description": "Family news with an optional picture from the tree’s media."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                }
+            }
+        ],
+        "anusselt/webtrees-researcher-profile": [
+            {
+                "version": "1.0.0",
+                "time": "2026-12-30",
+                "conflict": {
+                    "fisharebest/webtrees": ">=2.3.0"
+                },
+                "name": "anusselt/webtrees-researcher-profile",
+                "description": "Introduce the researcher, the families and places being studied, and how to get in touch.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_researcher-profile_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "anusselt/webtrees-researcher-profile",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Researcher profile",
+                            "description": "Introduce the researcher, the families and places being studied, and how to get in touch."
+                        },
+                        "date_added": "2026-12-30"
+                    }
+                }
+            }
+        ],
         "ardhtu/finnish-historical-facts": [
             {
                 "version": "1.0.0.5",
