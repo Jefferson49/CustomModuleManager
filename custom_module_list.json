@@ -348,13 +348,13 @@
         ],
         "anusselt/webtrees-home-hero": [
             {
-                "version": "1.0.1",
-                "time": "2026-12-30",
+                "version": "1.0.2",
+                "time": "2026-12-31",
                 "conflict": {
                     "fisharebest/webtrees": ">=2.3.0"
                 },
                 "name": "anusselt/webtrees-home-hero",
-                "description": "Timeline, key figures, paternal line and origin map for the tree home page",
+                "description": "Timeline, key figures, paternal line and origin map for the tree home page.",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_home-hero_",
@@ -368,7 +368,12 @@
                         },
                         "date_added": "2026-12-30"
                     }
-                }
+                },
+                "authors": [
+                    {
+                        "name": "ANusselt"
+                    }
+                ]
             }
         ],
         "anusselt/webtrees-news-articles": [
@@ -379,7 +384,7 @@
                     "fisharebest/webtrees": ">=2.3.0"
                 },
                 "name": "anusselt/news-articles",
-                "description": "Family news with an optional picture from the tree’s media.",
+                "description": "Family news with an optional picture from the tree\u2019s media.",
                 "extra": {
                     "custom-module-manager": {
                         "module_name": "_news-articles_",
@@ -389,7 +394,7 @@
                             "tag_prefix": "v",
                             "category": "frontend",
                             "title": "News articles",
-                            "description": "Family news with an optional picture from the tree’s media."
+                            "description": "Family news with an optional picture from the tree\u2019s media."
                         },
                         "date_added": "2026-12-30"
                     }
@@ -5055,8 +5060,8 @@
         ],
         "thobgg/api4webtrees": [
             {
-                "version": "1.50.0",
-                "time": "2026-12-30",
+                "version": "1.50.1",
+                "time": "2026-12-31",
                 "name": "thobgg/api4webtrees",
                 "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user.",
                 "extra": {
