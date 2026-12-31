@@ -1,0 +1,36 @@
+{
+  "package": "jon48/webtrees-theme-rural",
+  "module_name": "_myartjaub_ruraltheme_",
+  "repository": "https://github.com/jon48/webtrees-theme-rural",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "jon48/webtrees-theme-rural",
+    "is_theme": true
+  },
+  "list_data": {
+    "title": "Rural",
+    "description": "Theme — Rural",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "Jonathan Jaubart",
+        "email": "dev@jaubart.com",
+        "homepage": "https://www.jaubart.com",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6-v.2",
+      "time": "2026-06-14",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

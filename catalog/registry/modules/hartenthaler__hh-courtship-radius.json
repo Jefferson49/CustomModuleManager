@@ -1,0 +1,32 @@
+{
+  "package": "hartenthaler/hh-courtship-radius",
+  "module_name": "_hh_courtship_radius_",
+  "repository": "https://github.com/hartenthaler/hh-courtship-radius",
+  "maintainer": null,
+  "added": "2026-09-20",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh-courtship-radius",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Courtship radius",
+    "description": "Analyse the geographic courtship radius of selected families over time.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

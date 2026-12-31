@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_research_suggestions",
+  "module_name": "_vesta_research_suggestions_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_research_suggestions",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_research_suggestions"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Research Suggestions",
+    "description": "A module providing suggestions for additional research, based on available sources.",
+    "categories": [
+      "sources"
+    ],
+    "cmm_category": "sources",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

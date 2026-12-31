@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map",
+  "module_name": "_vesta_places_and_pedigree_map_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_places_and_pedigree_map"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Places and Pedigree map",
+    "description": "The Place hierarchy. Also show the location of events and the birthplace of ancestors on a map. Replacement for the original 'Place hierarchy', 'Places' and  'Pedigree map' modules.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "places",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

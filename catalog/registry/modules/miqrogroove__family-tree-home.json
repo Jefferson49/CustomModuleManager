@@ -1,0 +1,33 @@
+{
+  "package": "miqrogroove/family-tree-home",
+  "module_name": "_family-tree-home_",
+  "repository": "https://github.com/miqrogroove/family-tree-home",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "miqrogroove/family-tree-home",
+    "get_latest_version_from_github": true
+  },
+  "list_data": {
+    "title": "Family Tree Home Page",
+    "description": "This module changes the front page for signed-in users. After a sign in from the front page, users will go back to the Family Tree instead of redirecting to My Page.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Robert Chapin"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.06",
+      "time": "2026-06-11",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

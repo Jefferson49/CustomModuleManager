@@ -1,0 +1,33 @@
+{
+  "package": "thobgg/ofb4webtrees",
+  "module_name": "_ofb4webtrees_",
+  "repository": "https://github.com/thobgg/ofb4webtrees",
+  "maintainer": null,
+  "added": "2026-10-25",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/ofb4webtrees",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "description": "connector for OFB-Werkstatt (Ortsfamilienbuch) – tags, export as evidence, handover packages as pending changes.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "gedcom",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "time": "2026-10-25",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

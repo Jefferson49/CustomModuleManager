@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_extended_family",
+  "module_name": "_hh_extended_family_",
+  "repository": "https://github.com/hartenthaler/hh_extended_family",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_extended_family",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Extended family",
+    "description": "A tab showing the extended family of an individual.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.21",
+      "time": "2026-12-21",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

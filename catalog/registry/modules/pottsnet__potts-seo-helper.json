@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-seo-helper",
+  "module_name": "_potts-seo-helper_",
+  "repository": "https://github.com/PottsNet/potts-seo-helper",
+  "maintainer": null,
+  "added": "2026-07-05",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-seo-helper",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts SEO Helper",
+    "description": "Adds genealogy-focused SEO metadata, homepage support, public landing pages, robots text and sitemap endpoints.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.1",
+      "time": "2026-12-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_legal_notice",
+  "module_name": "_hh_legal_notice_",
+  "repository": "https://github.com/hartenthaler/hh_legal_notice",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_legal_notice",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Legal Notice and Privacy Policy",
+    "description": "Legal notice as a footer element for this site.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "footer",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.13",
+      "time": "2026-12-31",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

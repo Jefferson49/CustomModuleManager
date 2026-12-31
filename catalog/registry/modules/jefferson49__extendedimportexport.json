@@ -1,0 +1,35 @@
+{
+  "package": "jefferson49/extendedimportexport",
+  "module_name": "_extended_import_export_",
+  "repository": "https://github.com/Jefferson49/ExtendedImportExport",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Jefferson49/ExtendedImportExport",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Extended Import/Export",
+    "description": "A custom module for advanced GEDCOM import, export, and filter operations. The module also supports remote downloads/uploads/filters via URL requests.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "gedcom",
+    "authors": [
+      {
+        "name": "Markus Hemprich",
+        "homepage": "https://github.com/jefferson49",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "4.3.2",
+      "time": "2026-10-25",
+      "conflict": "<2.1 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

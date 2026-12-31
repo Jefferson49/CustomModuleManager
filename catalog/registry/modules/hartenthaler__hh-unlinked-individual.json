@@ -1,0 +1,37 @@
+{
+  "package": "hartenthaler/hh-unlinked-individual",
+  "module_name": "_hh-unlinked-individual_",
+  "repository": "https://github.com/hartenthaler/hh-unlinked-individual",
+  "maintainer": null,
+  "added": "2026-06-15",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh-unlinked-individual",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Unlinked individual",
+    "description": "Create an unlinked individual",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      },
+      {
+        "name": "Mats O Jansson",
+        "role": "Original author"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.1",
+      "time": "2026-07-08",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

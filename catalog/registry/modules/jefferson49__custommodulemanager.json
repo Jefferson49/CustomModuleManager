@@ -1,0 +1,40 @@
+{
+  "package": "jefferson49/custommodulemanager",
+  "module_name": "_custom_module_manager_",
+  "repository": "https://github.com/Jefferson49/CustomModuleManager",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Jefferson49/CustomModuleManager",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Custom Module Manager",
+    "description": "A custom module to manage webtrees custom modules.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Markus Hemprich",
+        "homepage": "https://github.com/jefferson49",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "3.2.1",
+      "time": "2026-12-29",
+      "conflict": "<2.2.3"
+    },
+    {
+      "version": "2.0.5",
+      "time": "2026-07-11",
+      "conflict": "<2.2.3 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

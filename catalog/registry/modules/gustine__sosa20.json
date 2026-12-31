@@ -1,0 +1,32 @@
+{
+  "package": "gustine/sosa20",
+  "module_name": "_sosa20_",
+  "repository": "https://github.com/gustine/sosa20",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "gustine/sosa20"
+  },
+  "list_data": {
+    "title": "Sosa-Stradonitz (Ahnentafel)",
+    "description": "A sidebar showing Sosa-Stradonitz number of individuals.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_sidebar",
+    "authors": [
+      {
+        "name": "gustine@ovh.fr"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2025.12.17",
+      "time": "2025-12-17",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

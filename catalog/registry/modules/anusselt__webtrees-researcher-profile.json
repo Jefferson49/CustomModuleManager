@@ -1,0 +1,28 @@
+{
+  "package": "anusselt/webtrees-researcher-profile",
+  "module_name": "_researcher-profile_",
+  "repository": "https://github.com/anusselt/webtrees-researcher-profile",
+  "maintainer": null,
+  "added": "2026-12-30",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "anusselt/webtrees-researcher-profile",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Researcher profile",
+    "description": "Introduce the researcher, the families and places being studied, and how to get in touch.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend"
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-12-30",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

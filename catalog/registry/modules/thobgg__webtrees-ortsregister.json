@@ -1,0 +1,33 @@
+{
+  "package": "thobgg/webtrees-ortsregister",
+  "module_name": "_ortsregister_",
+  "repository": "https://github.com/thobgg/webtrees-ortsregister",
+  "maintainer": null,
+  "added": "2026-07-15",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/webtrees-ortsregister",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Ortsregister",
+    "description": "Ortsregister mit visueller Landing-Page, Medien-Verknüpfung und (geplant) GOV-Integration.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "places",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.12.0",
+      "time": "2026-08-28",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

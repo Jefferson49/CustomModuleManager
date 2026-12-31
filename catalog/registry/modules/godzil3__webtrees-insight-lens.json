@@ -1,0 +1,33 @@
+{
+  "package": "godzil3/webtrees-insight-lens",
+  "module_name": "_insight-lens_",
+  "repository": "https://github.com/godzil3/webtrees-insight-lens",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "godzil3/webtrees-insight-lens",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Insight Lens",
+    "description": "Visualize genealogy change statistics with interactive charts",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Insight Lens"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-01-28",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

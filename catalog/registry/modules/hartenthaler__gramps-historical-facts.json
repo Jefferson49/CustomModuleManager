@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/gramps-historical-facts",
+  "module_name": "_gramps-historical-facts_",
+  "repository": "https://github.com/hartenthaler/gramps-historical-facts",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/gramps-historical-facts",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Gramps Historical Facts",
+    "description": "Historical facts (in several languages) - provided by Gramps",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "fact",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.1.0",
+      "time": "2024-12-28",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "uksusoff/webtrees-photos",
+  "module_name": "_webtrees-photos_",
+  "repository": "https://github.com/UksusoFF/webtrees-photos",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "UksusoFF/webtrees-photos",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Recent photos",
+    "description": "A list of photos that have been uploaded recently.",
+    "categories": [
+      "media"
+    ],
+    "cmm_category": "media",
+    "authors": [
+      {
+        "name": "UksusoFF"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.0.2",
+      "time": "2024-12-03",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

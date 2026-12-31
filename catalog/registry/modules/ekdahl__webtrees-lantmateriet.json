@@ -1,0 +1,32 @@
+{
+  "package": "ekdahl/webtrees-lantmateriet",
+  "module_name": "_webtrees-lantmateriet_",
+  "repository": "https://github.com/ekdahl/webtrees-lantmateriet",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "ekdahl/webtrees-lantmateriet"
+  },
+  "list_data": {
+    "title": "Lantmäteriet",
+    "description": "Create maps using <a href=\"https://www.lantmateriet.se\" dir=\"ltr\">www.lantmateriet.se</a>.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "maps",
+    "authors": [
+      {
+        "name": "Fredrik Ekdahl"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.1",
+      "time": "2026-12-21",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

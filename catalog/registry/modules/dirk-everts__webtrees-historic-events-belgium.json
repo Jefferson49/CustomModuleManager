@@ -1,0 +1,33 @@
+{
+  "package": "dirk-everts/webtrees-historic-events-belgium",
+  "module_name": "_historic-events-belgium_",
+  "repository": "https://github.com/Dirk-Everts/webtrees-historic-events-belgium",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Dirk-Everts/webtrees-historic-events-belgium",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Historic events in present-day Belgium",
+    "description": "Historic events that took place on the territory of present-day Belgium since 1600, shown automatically on individual pages.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "fact",
+    "authors": [
+      {
+        "name": "Dirk Everts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.5.0",
+      "time": "2025-12-22",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

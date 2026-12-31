@@ -1,0 +1,36 @@
+{
+  "package": "magicsunday/webtrees-descendants-chart",
+  "module_name": "_webtrees-descendants-chart_",
+  "repository": "https://github.com/magicsunday/webtrees-descendants-chart",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "magicsunday/webtrees-descendants-chart",
+    "install_clean": true
+  },
+  "list_data": {
+    "title": "Descendants chart",
+    "description": "An overview of an individual’s descendants.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Rico Sonntag",
+        "email": "mail@ricosonntag.de",
+        "homepage": "https://ricosonntag.de",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.8.2",
+      "time": "2026-12-01",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

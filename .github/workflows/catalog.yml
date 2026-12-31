@@ -1,0 +1,78 @@
+name: Catalog
+
+# Builds custom_module_list.json on the config branch from catalog/registry and the module repositories.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"     # every 3 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["catalog/registry/**", "catalog/tools/**"]
+  pull_request:
+    paths: ["catalog/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: catalog
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Registry
+        run: python -m tools.catalog validate
+
+  build:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: config
+          path: config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Answers of earlier runs (ETag) - unchanged repositories then cost no API requests.
+      - uses: actions/cache@v4
+        with:
+          path: catalog/.cache
+          key: http-${{ github.run_id }}
+          restore-keys: http-
+
+      - name: Build
+        working-directory: catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CATALOG_PUBLIC_URL: https://raw.githubusercontent.com/${{ github.repository }}/config/catalog/
+        run: python -m tools.catalog build --out ../config/catalog --cmm-file ../config/custom_module_list.json
+
+      - name: Publish
+        working-directory: config
+        run: |
+          git add -A catalog custom_module_list.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Update the module list"
+          git push

@@ -1,0 +1,32 @@
+{
+  "package": "hartenthaler/hh-change-log",
+  "module_name": "_hh-change-log_",
+  "repository": "https://github.com/hartenthaler/hh-change-log",
+  "maintainer": null,
+  "added": "2026-06-15",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh-change-log"
+  },
+  "list_data": {
+    "title": "Changes",
+    "description": "A tab showing recent GEDCOM data changes for an individual.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.5",
+      "time": "2026-07-31",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

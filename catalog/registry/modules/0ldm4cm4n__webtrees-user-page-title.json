@@ -1,0 +1,32 @@
+{
+  "package": "0ldm4cm4n/webtrees-user-page-title",
+  "module_name": "_user-page-title_",
+  "repository": "https://github.com/0ldM4cM4n/webtrees-user-page-title",
+  "maintainer": null,
+  "added": "2026-06-15",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "0ldM4cM4n/webtrees-user-page-title"
+  },
+  "list_data": {
+    "title": "User page title",
+    "description": "Personalizes the user page title to display the actual username instead of the generic \"My page\".",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Bill Kochman"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-05-31",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

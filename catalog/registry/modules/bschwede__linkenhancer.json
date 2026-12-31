@@ -1,0 +1,36 @@
+{
+  "package": "bschwede/linkenhancer",
+  "module_name": "_linkenhancer_",
+  "repository": "https://codeberg.org/bschwede/linkenhancer",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "CodebergModuleUpdate",
+    "repository": "bschwede/linkenhancer",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Link-Enhancer",
+    "description": "Cross-references to Gedcom datasets, Markdown editor, context-sensitive link to the GenWiki webtrees manual",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Bernd Schwendinger"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.8.0",
+      "time": "2026-11-28",
+      "conflict": "<2.2 || >=2.3.0",
+      "other_conflicts": {
+        "elysch/webtrees-mitalteli-misc-features": "*"
+      }
+    }
+  ],
+  "last_updated": null
+}

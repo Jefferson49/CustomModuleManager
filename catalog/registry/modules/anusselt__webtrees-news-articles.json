@@ -1,0 +1,28 @@
+{
+  "package": "anusselt/webtrees-news-articles",
+  "module_name": "_news-articles_",
+  "repository": "https://github.com/anusselt/webtrees-news-articles",
+  "maintainer": null,
+  "added": "2026-12-30",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "anusselt/webtrees-news-articles",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "News articles",
+    "description": "Family news with an optional picture from the tree’s media.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend"
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-12-30",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

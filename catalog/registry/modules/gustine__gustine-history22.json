@@ -1,0 +1,34 @@
+{
+  "package": "gustine/gustine-history22",
+  "module_name": "_gustine-history22_",
+  "repository": "https://github.com/gustine/gustine-history22",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "gustine/gustine-history22",
+    "no_release": true,
+    "default_branch": "master"
+  },
+  "list_data": {
+    "title": "Faits historiques de France et d’ailleurs 🇪🇺",
+    "description": "Variante de FrenchHistory.php pour webtrees 2.2",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "fact",
+    "authors": [
+      {
+        "name": "gustine@ovh.fr"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2025.12.29",
+      "time": "2026-09-07",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

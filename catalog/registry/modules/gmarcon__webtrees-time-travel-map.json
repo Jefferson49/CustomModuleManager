@@ -1,0 +1,33 @@
+{
+  "package": "gmarcon/webtrees-time-travel-map",
+  "module_name": "_time-travel-map_",
+  "repository": "https://github.com/gmarcon/webtrees-time-travel-map",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "gmarcon/webtrees-time-travel-map",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Time Travel Map",
+    "description": "Time Travel Map is a module to visualize the geographic history of a family over time.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Giulio Marcon"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1.0",
+      "time": "2026-04-16",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

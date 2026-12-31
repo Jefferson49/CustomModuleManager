@@ -1,0 +1,34 @@
+{
+  "package": "pottsnet/potts-narrative-ancestor-book",
+  "module_name": "_potts-narrative-ancestor-book_",
+  "repository": "https://github.com/PottsNet/potts-narrative-ancestor-book",
+  "maintainer": null,
+  "added": "2026-07-05",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-narrative-ancestor-book",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Narrative Ancestor Book",
+    "description": "Create a personalised narrative ancestor book from GEDCOM facts, family events, notes and photographs.",
+    "categories": [
+      "lists"
+    ],
+    "cmm_category": "reports",
+    "authors": [
+      {
+        "name": "Jason Potts",
+        "homepage": "https://tree.potts.net.au/"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.8.4",
+      "time": "2026-12-29",
+      "conflict": "<2.2 || >=2.3"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,35 @@
+{
+  "package": "ahmadyaseen-pokkat/easytree",
+  "module_name": "_easy-tree_",
+  "repository": "https://github.com/ahmadyaseen-pokkat/EasyTree",
+  "maintainer": null,
+  "added": "2026-03-27",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "ahmadyaseen-pokkat/EasyTree",
+    "no_release": true,
+    "default_branch": "main",
+    "is_theme": true
+  },
+  "list_data": {
+    "title": "EasyTree",
+    "description": "Theme — EasyTree",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "JustCarmen (Original) & Yaseen Pokkat (EasyTree)"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.0",
+      "time": "2026-04-08",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

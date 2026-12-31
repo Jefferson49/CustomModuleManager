@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-family-books",
+  "module_name": "_potts-family-books_",
+  "repository": "https://github.com/PottsNet/potts-family-books",
+  "maintainer": null,
+  "added": "2026-07-03",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-family-books",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Family Book",
+    "description": "Display family history books as HTML pages inside webtrees.",
+    "categories": [
+      "lists"
+    ],
+    "cmm_category": "reports",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.6",
+      "time": "2026-07-09",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

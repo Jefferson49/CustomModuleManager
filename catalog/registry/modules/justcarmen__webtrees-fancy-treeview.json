@@ -1,0 +1,32 @@
+{
+  "package": "justcarmen/webtrees-fancy-treeview",
+  "module_name": "_jc-fancy-treeview_",
+  "repository": "https://github.com/JustCarmen/webtrees-fancy-treeview",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-fancy-treeview"
+  },
+  "list_data": {
+    "title": "Fancy Treeview",
+    "description": "A narrative overview of the descendants or ancestors of one family (branch).",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.0",
+      "time": "2026-06-03",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

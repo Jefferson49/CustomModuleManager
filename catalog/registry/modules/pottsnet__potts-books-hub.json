@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-books-hub",
+  "module_name": "_potts-books-hub_",
+  "repository": "https://github.com/PottsNet/potts-books-hub",
+  "maintainer": null,
+  "added": "2026-12-28",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-books-hub",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Books Hub",
+    "description": "Combine installed Potts book modules under one Books menu with a dropdown.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.1",
+      "time": "2026-09-01",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "julienmayeur/webtrees-story-of-the-day",
+  "module_name": "_story-of-the-day_",
+  "repository": "https://github.com/julienmayeur/webtrees-story-of-the-day",
+  "maintainer": null,
+  "added": "2026-11-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "julienmayeur/webtrees-story-of-the-day",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Story of the day",
+    "description": "Discover a person through their stories and notes.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Julien Mayeur"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.2.2",
+      "time": "2026-12-05",
+      "conflict": "<2.2.6 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

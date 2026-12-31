@@ -1,0 +1,36 @@
+{
+  "package": "bertkoor/wt-datafix-add-married-names",
+  "module_name": "_datafix-add-married-names_",
+  "repository": "https://github.com/bertkoor/wt-datafix-add-married-names",
+  "maintainer": null,
+  "added": "2026-03-27",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "bertkoor/wt-datafix-add-married-names",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "title": "Add married names",
+    "description": "You can make it easier to search for married women by recording their married name. However not all women take their husband’s surname, so beware of introducing incorrect information into your database.<p>This data-fix is full of assumptions - most of which are wrong.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "gedcom",
+    "authors": [
+      {
+        "name": "Bert Koorengevel",
+        "homepage": "https://github.com/BertKoor",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1.0",
+      "time": "2026-10-01",
+      "conflict": "<2.1"
+    }
+  ],
+  "last_updated": null
+}

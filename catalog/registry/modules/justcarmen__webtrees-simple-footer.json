@@ -1,0 +1,32 @@
+{
+  "package": "justcarmen/webtrees-simple-footer",
+  "module_name": "_jc-simple-footer_",
+  "repository": "https://github.com/JustCarmen/webtrees-simple-footer",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-simple-footer"
+  },
+  "list_data": {
+    "title": "Simple footer module",
+    "description": "Add an extra footer and page.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "footer",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.2",
+      "time": "2024-12-08",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,34 @@
+{
+  "package": "vytux-com/vytux_cousins",
+  "module_name": "_vytux_cousins_",
+  "repository": "https://github.com/vytux-com/vytux_cousins",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "vytux-com/vytux_cousins",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Cousins",
+    "description": "A tab showing cousins of an individual.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Vytautas Krivickas",
+        "homepage": "https://vytux.com"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.4",
+      "time": "2026-11-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

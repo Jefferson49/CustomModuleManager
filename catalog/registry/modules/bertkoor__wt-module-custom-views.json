@@ -1,0 +1,36 @@
+{
+  "package": "bertkoor/wt-module-custom-views",
+  "module_name": "_custom-views_",
+  "repository": "https://github.com/bertkoor/wt-module-custom-views",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "bertkoor/wt-module-custom-views",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "title": "Custom views (and translations)",
+    "description": "Keep your customizations of .phtml files in a different directory, so upgrades do not overwrite them. It also supports customization of translations via .csv files.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Bert Koorengevel",
+        "homepage": "https://github.com/BertKoor",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1.0",
+      "time": "2026-10-01",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

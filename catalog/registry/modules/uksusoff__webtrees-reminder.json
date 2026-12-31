@@ -1,0 +1,33 @@
+{
+  "package": "uksusoff/webtrees-reminder",
+  "module_name": "_webtrees-reminder_",
+  "repository": "https://github.com/UksusoFF/webtrees-reminder",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "UksusoFF/webtrees-reminder",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Reminder",
+    "description": "Daily e-mail & Slack digest with list of the anniversaries.",
+    "categories": [
+      "notify"
+    ],
+    "cmm_category": "messages",
+    "authors": [
+      {
+        "name": "UksusoFF"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.1.2",
+      "time": "2024-12-03",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

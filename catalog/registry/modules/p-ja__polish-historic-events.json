@@ -1,0 +1,33 @@
+{
+  "package": "p-ja/polish-historic-events",
+  "module_name": "_polish-historic-events_",
+  "repository": "https://github.com/p-ja/polish-historic-events",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "p-ja/polish-historic-events",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Historia Polski 🇵🇱",
+    "description": "Historia Polski",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "fact",
+    "authors": [
+      {
+        "name": "p-ja"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "time": "2025-11-06",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

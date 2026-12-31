@@ -1,0 +1,33 @@
+{
+  "package": "schoaf/webtrees-family-health",
+  "module_name": "_family-health_",
+  "repository": "https://github.com/schoaf/webtrees-family-health",
+  "maintainer": null,
+  "added": "2026-12-18",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "schoaf/webtrees-family-health",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Family health",
+    "description": "Record illnesses in the family and sum them up for the doctor – visible only to your own blood relatives.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Andreas Scharf"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "time": "2026-11-22",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "photon-flip/webtrees-html-block-advanced",
+  "module_name": "_webtrees-HTML-block-advanced_",
+  "repository": "https://github.com/photon-flip/webtrees-HTML-block-advanced",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "photon-flip/webtrees-HTML-block-advanced",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "HTML Advanced",
+    "description": "An advanced HTML Block",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "MurrayJ"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.2",
+      "time": "2026-06-10",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

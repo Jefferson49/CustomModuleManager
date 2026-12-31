@@ -1,0 +1,33 @@
+{
+  "package": "uksusoff/webtrees-faces",
+  "module_name": "_webtrees-faces_",
+  "repository": "https://github.com/UksusoFF/webtrees-faces",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "UksusoFF/webtrees-faces",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Faces",
+    "description": "This module provide easy way to mark people on group photo.",
+    "categories": [
+      "media"
+    ],
+    "cmm_category": "media",
+    "authors": [
+      {
+        "name": "UksusoFF"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.7.3",
+      "time": "2024-12-03",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

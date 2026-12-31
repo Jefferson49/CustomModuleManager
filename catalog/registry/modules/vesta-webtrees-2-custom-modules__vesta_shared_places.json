@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_shared_places",
+  "module_name": "_vesta_shared_places_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_shared_places",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_shared_places"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Shared Places",
+    "description": "A module providing support for shared places.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "places",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

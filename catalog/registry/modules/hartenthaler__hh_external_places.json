@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_external_places",
+  "module_name": "_hh_external_places_",
+  "repository": "https://github.com/hartenthaler/hh_external_places",
+  "maintainer": null,
+  "added": "2026-08-23",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_external_places",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "External Places",
+    "description": "Links shared places to Wikidata, FactGrid and GOV and displays read-only external place information, optionally including GeoNames context.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "places",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.16",
+      "time": "2026-09-25",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

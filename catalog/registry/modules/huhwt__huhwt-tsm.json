@@ -1,0 +1,33 @@
+{
+  "package": "huhwt/huhwt-tsm",
+  "module_name": "_huhwt-tsm_",
+  "repository": "https://github.com/huhwt/huhwt-tsm",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "huhwt/huhwt-tsm",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "ℍ Tagging service manager",
+    "description": "View and manage Tags for better structuring your Family Tree",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "tags",
+    "authors": [
+      {
+        "name": "EW.H"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.1.1",
+      "time": "2025-10-31",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

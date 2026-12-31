@@ -1,0 +1,32 @@
+{
+  "package": "pewu/topola-webtrees",
+  "module_name": "_topola_",
+  "repository": "https://github.com/PeWu/topola-webtrees",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PeWu/topola-webtrees"
+  },
+  "list_data": {
+    "title": "Interactive tree (Topola)",
+    "description": "Opens the Topola Genealogy Viewer interactive familty tree.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "PeWu"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.0",
+      "time": "2026-12-14",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

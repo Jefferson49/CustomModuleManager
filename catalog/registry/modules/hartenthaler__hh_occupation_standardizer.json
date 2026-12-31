@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_occupation_standardizer",
+  "module_name": "_hh_occupation_standardizer_",
+  "repository": "https://github.com/hartenthaler/hh_occupation_standardizer",
+  "maintainer": null,
+  "added": "2026-08-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_occupation_standardizer",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Occupation Standardizer",
+    "description": "Helps standardize historical occupation entries in genealogical sources.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.7",
+      "time": "2026-07-06",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

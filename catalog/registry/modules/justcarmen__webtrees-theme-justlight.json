@@ -1,0 +1,33 @@
+{
+  "package": "justcarmen/webtrees-theme-justlight",
+  "module_name": "_jc-theme-justlight_",
+  "repository": "https://github.com/JustCarmen/webtrees-theme-justlight",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-theme-justlight",
+    "is_theme": true
+  },
+  "list_data": {
+    "title": "JustLight",
+    "description": "Theme — JustLight",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.0",
+      "time": "2025-08-03",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

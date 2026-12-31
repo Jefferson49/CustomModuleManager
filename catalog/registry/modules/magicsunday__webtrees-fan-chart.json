@@ -1,0 +1,36 @@
+{
+  "package": "magicsunday/webtrees-fan-chart",
+  "module_name": "_webtrees-fan-chart_",
+  "repository": "https://github.com/magicsunday/webtrees-fan-chart",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "magicsunday/webtrees-fan-chart",
+    "install_clean": true
+  },
+  "list_data": {
+    "title": "Fan chart",
+    "description": "A fan chart of an individual’s ancestors.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Rico Sonntag",
+        "email": "mail@ricosonntag.de",
+        "homepage": "https://ricosonntag.de",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "3.9.2",
+      "time": "2026-12-01",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

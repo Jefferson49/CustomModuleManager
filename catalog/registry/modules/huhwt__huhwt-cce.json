@@ -1,0 +1,34 @@
+{
+  "package": "huhwt/huhwt-cce",
+  "module_name": "_huhwt-cce_",
+  "repository": "https://github.com/huhwt/huhwt-cce",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "huhwt/huhwt-cce",
+    "tag_prefix": "v",
+    "install_clean": true
+  },
+  "list_data": {
+    "title": "ℍ Clippings cart enhanced",
+    "description": "Add records from your family tree to the clippings cart and execute an action on them.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "clippings_cart",
+    "authors": [
+      {
+        "name": "EW.H / Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.5.1",
+      "time": "2026-03-28",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

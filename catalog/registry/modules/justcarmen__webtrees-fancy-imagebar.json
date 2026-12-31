@@ -1,0 +1,32 @@
+{
+  "package": "justcarmen/webtrees-fancy-imagebar",
+  "module_name": "_jc-fancy-imagebar_",
+  "repository": "https://github.com/JustCarmen/webtrees-fancy-imagebar",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-fancy-imagebar"
+  },
+  "list_data": {
+    "title": "Fancy Imagebar",
+    "description": "An imagebar with small images between header and content.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.2",
+      "time": "2026-11-15",
+      "conflict": "<2.1 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

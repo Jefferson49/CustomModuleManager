@@ -1,0 +1,31 @@
+{
+  "package": "joppla/webtrees-faviconupdater-xxl",
+  "module_name": "_favicon-updater-xxl_",
+  "repository": "https://codeberg.org/Joppla/Webtrees-FaviconUpdater-XXL",
+  "maintainer": null,
+  "added": "2026-06-29",
+  "install": {
+    "update_service": "CodebergModuleUpdate",
+    "repository": "Joppla/Webtrees-FaviconUpdater-XXL"
+  },
+  "list_data": {
+    "title": "FaviconUpdaterXXL",
+    "description": "Replaces automatically the default favicons with your own custom favicons after every webtrees update.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Joppla"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

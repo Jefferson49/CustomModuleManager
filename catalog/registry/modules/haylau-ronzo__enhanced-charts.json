@@ -1,0 +1,33 @@
+{
+  "package": "haylau-ronzo/enhanced-charts",
+  "module_name": "_enhanced-charts_",
+  "repository": "https://github.com/haylau-ronzo/enhanced-charts",
+  "maintainer": null,
+  "added": "2026-07-10",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "haylau-ronzo/enhanced-charts",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Enhanced Charts",
+    "description": "A configurable tree home-page charts block with built-in chart wrappers plus a module-side Enhanced Hourglass mode based on the built-in webtrees layout.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Ron Taylor"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.3.2",
+      "time": "2026-11-22",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

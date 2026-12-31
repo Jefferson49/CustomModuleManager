@@ -1,0 +1,32 @@
+{
+  "package": "justcarmen/webtrees-simple-menu",
+  "module_name": "_jc-simple-menu_",
+  "repository": "https://github.com/JustCarmen/webtrees-simple-menu",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-simple-menu"
+  },
+  "list_data": {
+    "title": "Simple menu module",
+    "description": "Add an extra mainmenu item and page.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "menu",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.4",
+      "time": "2024-02-17",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

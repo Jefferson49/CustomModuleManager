@@ -1,0 +1,35 @@
+{
+  "package": "jefferson49/webtrees-oauth2-client",
+  "module_name": "_oauth2_client_",
+  "repository": "https://github.com/Jefferson49/webtrees-oauth2-client",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Jefferson49/webtrees-oauth2-client",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "OAuth2 Client",
+    "description": "A custom module to implement a OAuth2 client for webtrees.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "signin",
+    "authors": [
+      {
+        "name": "Markus Hemprich",
+        "homepage": "https://github.com/jefferson49",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.2.2",
+      "time": "2026-10-25",
+      "conflict": "<2.1 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

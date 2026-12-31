@@ -1,0 +1,33 @@
+{
+  "package": "thobgg/webtrees-theme-farbwelten",
+  "module_name": "_theme-farbwelten_",
+  "repository": "https://github.com/thobgg/webtrees-theme-farbwelten",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/webtrees-theme-farbwelten",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Farbwelten",
+    "description": "One theme, four palettes: light, dark, sepia and bordeaux – switchable from the header menu.",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.2.0",
+      "time": "2026-08-02",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

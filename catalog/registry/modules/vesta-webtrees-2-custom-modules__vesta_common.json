@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_common",
+  "module_name": "_vesta_common_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_common",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_common"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Common",
+    "description": "A module providing common classes and translations for other 'Vesta' custom modules. Make sure to enable this module if any other Vesta module is enabled.",
+    "categories": [
+      "general"
+    ],
+    "cmm_category": "none",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

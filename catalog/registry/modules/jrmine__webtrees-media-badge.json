@@ -1,0 +1,33 @@
+{
+  "package": "jrmine/webtrees-media-badge",
+  "module_name": "_media-badge_",
+  "repository": "https://github.com/JRMine/webtrees-media-badge",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JRMine/webtrees-media-badge",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Media Badge",
+    "description": "Zeigt konfigurierbare Badges aus Medien-Notizen neben dem Medientitel an.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "JRMine"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.5.0",
+      "time": "2026-06-28",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

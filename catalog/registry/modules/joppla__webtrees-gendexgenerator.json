@@ -1,0 +1,31 @@
+{
+  "package": "joppla/webtrees-gendexgenerator",
+  "module_name": "_gendex-generator_",
+  "repository": "https://codeberg.org/Joppla/Webtrees-GendexGenerator",
+  "maintainer": null,
+  "added": "2026-04-22",
+  "install": {
+    "update_service": "CodebergModuleUpdate",
+    "repository": "Joppla/Webtrees-GendexGenerator"
+  },
+  "list_data": {
+    "title": "Gendex Generator",
+    "description": "Generates a gendex.txt file for your family tree.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "gedcom",
+    "authors": [
+      {
+        "name": "Joppla"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.1",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

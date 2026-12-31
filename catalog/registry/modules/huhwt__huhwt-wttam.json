@@ -1,0 +1,33 @@
+{
+  "package": "huhwt/huhwt-wttam",
+  "module_name": "_huhwt-wttam_",
+  "repository": "https://github.com/huhwt/huhwt-wttam",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "huhwt/huhwt-wttam",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "ℍ TAMchart",
+    "description": "Download Gedcom information to client-side for postprocessing in TAM.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "EW.Heinrich"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.1.1",
+      "time": "2025-12-17",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_gemeda",
+  "module_name": "_hh_gemeda_",
+  "repository": "https://github.com/hartenthaler/hh_gemeda",
+  "maintainer": null,
+  "added": "2026-10-25",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_gemeda",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "description": "GeMeDa links and claims for webtrees individuals",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.0",
+      "time": "2026-10-25",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

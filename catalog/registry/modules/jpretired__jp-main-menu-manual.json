@@ -1,0 +1,33 @@
+{
+  "package": "jpretired/jp-main-menu-manual",
+  "module_name": "_jp-main-menu-manual_",
+  "repository": "https://github.com/jpretired/jp-main-menu-manual",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "jpretired/jp-main-menu-manual",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Main menu manual",
+    "description": "Add an extra item to the main menu as a link to a webtrees manual.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "menu",
+    "authors": [
+      {
+        "name": "Josef Prause"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.1.4",
+      "time": "2026-08-31",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

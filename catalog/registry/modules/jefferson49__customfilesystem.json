@@ -1,0 +1,33 @@
+{
+  "package": "jefferson49/customfilesystem",
+  "module_name": "_custom_filesystem_",
+  "repository": "https://github.com/Jefferson49/CustomFilesystem",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Jefferson49/CustomFilesystem",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Custom Filesystem",
+    "description": "Create a custom filesystem",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Markus Hemprich"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0-beta",
+      "time": "2025-11-02",
+      "conflict": "<2.1 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

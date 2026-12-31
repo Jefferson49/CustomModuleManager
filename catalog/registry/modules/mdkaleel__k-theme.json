@@ -1,0 +1,35 @@
+{
+  "package": "mdkaleel/k-theme",
+  "module_name": "_k-theme_",
+  "repository": "https://github.com/mdkaleel/k-theme",
+  "maintainer": null,
+  "added": "2026-03-27",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "mdkaleel/k-theme",
+    "no_release": true,
+    "default_branch": "main",
+    "is_theme": true
+  },
+  "list_data": {
+    "title": "K-Theme",
+    "description": "A modern, premium theme with light and dark palettes.",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "Kaleel"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-09-07",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

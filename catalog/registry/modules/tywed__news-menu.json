@@ -1,0 +1,33 @@
+{
+  "package": "tywed/news-menu",
+  "module_name": "_news-menu_",
+  "repository": "https://github.com/Tywed/news-menu",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Tywed/news-menu",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "News",
+    "description": "Add an extra item to the main menu as a link to a webtrees news.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "menu",
+    "authors": [
+      {
+        "name": "Tywed"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.3.5",
+      "time": "2026-09-10",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "tywed/telegram",
+  "module_name": "_telegram_",
+  "repository": "https://github.com/Tywed/telegram",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Tywed/telegram",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Telegram",
+    "description": "Sends Telegram notifications about family events, such as birthdays and anniversaries.",
+    "categories": [
+      "notify"
+    ],
+    "cmm_category": "messages",
+    "authors": [
+      {
+        "name": "Tywed"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.2.3",
+      "time": "2026-09-11",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "huhwt/huhwt-wtlin",
+  "module_name": "_huhwt-wtlin_",
+  "repository": "https://github.com/huhwt/huhwt-wtlin",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "huhwt/huhwt-wtlin",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "ℍ LINchart",
+    "description": "Download Gedcom information to client-side for postprocessing in LINEAGE.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "EW.Heinrich"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.1.1",
+      "time": "2025-12-17",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "jefferson49/repositoryhierarchy",
+  "module_name": "_repository_hierarchy_",
+  "repository": "https://github.com/Jefferson49/RepositoryHierarchy",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Jefferson49/RepositoryHierarchy",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Repository Hierarchy",
+    "description": "A hierarchical structured list of the sources of an archive based on the call numbers of the sources",
+    "categories": [
+      "sources"
+    ],
+    "cmm_category": "sources",
+    "authors": [
+      {
+        "name": "Markus Hemprich"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.5.7",
+      "time": "2026-05-02",
+      "conflict": "<2.1 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

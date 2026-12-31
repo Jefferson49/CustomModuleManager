@@ -1,0 +1,33 @@
+{
+  "package": "huhwt/huhwt-mtv",
+  "module_name": "_huhwt-mtv_",
+  "repository": "https://github.com/huhwt/huhwt-mtv",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "huhwt/huhwt-mtv",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "ℍ MultTreeView",
+    "description": "A treeview-diagram, showing the ancestors and descendants of an individual.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "EW.Heinrich"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.4.1.0",
+      "time": "2026-03-03",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}
