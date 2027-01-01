@@ -182,22 +182,15 @@ class Building(unittest.TestCase):
         self.assertEqual(suggestion["extra"]["webtrees"]["categories"], ["charts"])
         self.assertIn("Without composer.json", (self.out / "report.md").read_text())
 
-    def test_a_tested_incompatibility_stays(self):
+    def test_the_listed_rule_of_a_version_stays(self):
         self.entry["versions"] = [{"version": "1.1.0", "time": "2026-12-01", "conflict": ">=2.3.0"}]
         self.write_entry(self.entry)
         composer = {"conflict": {"fisharebest/webtrees": "<2.1"}}
-        module, _ = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
-                                           {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
-        self.assertEqual(module["versions"][0]["conflict"], ">=2.3.0 || <2.1")
-        self.assertEqual(module["webtrees"], ["2.1", "2.2"])
-
-    def test_rules_that_together_exclude_everything_keep_the_list_one(self):
-        self.entry["versions"] = [{"version": "1.1.0", "time": "2026-12-01", "conflict": ">=2.3.0"}]
-        self.write_entry(self.entry)
-        composer = {"conflict": {"fisharebest/webtrees": "<2.3"}}
-        module, _ = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts()))
-        self.assertEqual(module["versions"][0]["conflict"], ">=2.3.0")
-        self.assertTrue(any("exclude every webtrees version" in w for w in module["warnings"]))
+        module, cmm = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
+                                             {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
+        self.assertEqual(module["versions"][0]["conflict"], ">=2.3.0", "tested, or already combined with the author's rule")
+        self.assertEqual(cmm["packages"]["someone/webtrees-example"][0]["conflict"], {"fisharebest/webtrees": ">=2.3.0"})
+        self.assertTrue(any("differs from the list's" in w for w in module["warnings"]))
 
     def test_an_empty_rule_is_not_copied_over(self):
         self.entry["versions"] = [{"version": "1.0.0", "time": "2026-01-01", "conflict": ">=2.3.0"},

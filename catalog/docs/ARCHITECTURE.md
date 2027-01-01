@@ -80,12 +80,11 @@ commit is a sign of life. Otherwise the list's data stays. Gaps are filled from 
 source, then from the defaults. The entries taken over from Custom Module Manager's list
 have no `last_updated`, so a module that has (or gets) a `composer.json` replaces them.
 
-**Compatibility is the exception.** A rule the list maintainer gave for a version – for
-example found in a test installation of webtrees 2.3-dev – is combined with the author's
-rule for the same version: a module is incompatible when either says so. An author can't
-undo a test result for the same version; the next release starts with the author's rule.
-If both rules together would exclude every webtrees version, the list's rule is kept and
-the report says so.
+**Compatibility is the exception.** A rule the list has for a version stays. It was found in
+a test installation (for example of webtrees 2.3-dev), or it already takes the author's rule
+of that release into account. If the author's `composer.json` at that release says something
+else, the report shows a warning. The author's rule applies to versions the list has no rule
+for – usually the next release.
 
 ## 4. Categories are fixed
 

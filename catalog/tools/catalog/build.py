@@ -470,19 +470,13 @@ class Builder:
             warnings.append("more than 5 screenshots - the first 5 are kept")
         return result
 
-    def _combine(self, author: str, listed: str | None, warnings: list[str]) -> str:
-        """Incompatible when either says so: an author can't undo a test result for the same version."""
+    def _combine(self, author: str, listed: str | None, version: str, warnings: list[str]) -> str:
+        """The list's rule for a version stays: it was tested, or already takes the author's rule into account."""
         if not listed:
             return author
-        parts = []
-        for part in re.split(r"\s*\|\|?\s*", f"{listed} || {author}"):
-            if part and part not in parts:
-                parts.append(part)
-        combined = " || ".join(parts)
-        if compatible_series(combined, self.config["webtrees_series"]) == []:
-            warnings.append(f"the author's rule {author!r} and the list's {listed!r} together exclude every webtrees version - the list's is kept")
-            return listed
-        return combined
+        if listed != author:
+            warnings.append(f"the author's rule {author!r} for {version} differs from the list's {listed!r} - the list's is kept")
+        return listed
 
     def _versions(self, entry: dict, latest: dict | None, composer: dict | None, previous: dict | None,
                   warnings: list[str]) -> list[dict]:
@@ -517,7 +511,7 @@ class Builder:
             if author_others:
                 item["other_conflicts"] = {**item.get("other_conflicts", {}), **author_others}
             if author_conflict:
-                item["conflict"] = self._combine(author_conflict, listed_conflicts.get(latest["version"]), warnings)
+                item["conflict"] = self._combine(author_conflict, listed_conflicts.get(latest["version"]), latest["version"], warnings)
         ordered = sorted(known.values(), key=lambda v: (v.get("date") or "", _version_key(v["version"])), reverse=True)
         # A version without a rule takes the rule of the version before it (as Custom Module Manager does).
         for index in range(len(ordered) - 2, -1, -1):
