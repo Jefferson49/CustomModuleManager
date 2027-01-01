@@ -38,14 +38,26 @@ as it was at the start, so nothing is lost.
 
 ## Run it locally
 
-Python 3.10 or later, no packages needed. In this folder:
+Python 3.10 or later, no packages needed. The build needs the current list from the `config`
+branch – without it, modules that have no `composer.json` at their release tag get only the
+minimum. Check the branch out next to this folder once (from the repository root):
+
+```sh
+git worktree add config config
+echo config/ >> .git/info/exclude   # keeps it out of git status
+```
+
+Then in this folder:
 
 ```sh
 python -m unittest discover -s tests -t .     # tests
 python -m tools.catalog validate              # check the registry
-GITHUB_TOKEN=… python -m tools.catalog build  # read all repositories, write dist/
+GITHUB_TOKEN=… python -m tools.catalog build --cmm-file ../config/custom_module_list.json
 python -m http.server                         # then open http://localhost:8000/site/?data=../dist/modules.json
 ```
+
+`--cmm-file` is read and then replaced. `../config/custom_module_list.json` is also the default
+when that folder exists; otherwise the build warns and writes the list into `dist/`.
 
 `python -m tools.catalog seed` adds registry files for modules that are new in the list on
 the `config` branch (existing files stay as they are).

@@ -298,6 +298,9 @@ class Builder:
             except (ValueError, KeyError):
                 self.previous = {}
         self.previous_cmm = {}
+        if not self.cmm_file.exists():
+            self.log(f"warning: {self.cmm_file} not found - modules without composer.json get only the minimum; "
+                     "pass --cmm-file with the current custom_module_list.json")
         if self.cmm_file.exists():
             try:
                 self.previous_cmm = json.loads(self.cmm_file.read_text())["packages"]

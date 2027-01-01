@@ -15,6 +15,7 @@ from .http import Http
 from .seed import seed
 
 ROOT = Path(__file__).resolve().parents[2]
+CONFIG_LIST = ROOT.parent / "config" / "custom_module_list.json"
 CMM_LIST = "https://raw.githubusercontent.com/Jefferson49/CustomModuleManager/config/custom_module_list.json"
 
 
@@ -24,7 +25,8 @@ def main(argv: list[str] | None = None) -> int:
 
     build = commands.add_parser("build", help="read every module's repository and write dist/")
     build.add_argument("--out", type=Path, default=ROOT / "dist")
-    build.add_argument("--cmm-file", type=Path, help="where Custom Module Manager's list goes (default: in --out)")
+    build.add_argument("--cmm-file", type=Path, help="Custom Module Manager's current list - read, then replaced "
+                       "(default: ../config/custom_module_list.json, the config branch; else in --out)")
     build.add_argument("--cache", type=Path, default=ROOT / ".cache" / "http.json")
     build.add_argument("--public-url", default=os.environ.get("CATALOG_PUBLIC_URL", "dist/"))
     build.add_argument("--max-failed-share", type=float, default=0.25)
@@ -52,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
         created = seed(data, ROOT, seeded_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         print(f"{len(created)} registry entries created")
         return 0
+
+    if args.command == "build" and args.cmm_file is None and CONFIG_LIST.parent.is_dir():
+        args.cmm_file = CONFIG_LIST
 
     http = Http(token=os.environ.get("GITHUB_TOKEN"), cache_file=args.cache)
     try:
