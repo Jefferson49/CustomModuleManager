@@ -1,0 +1,33 @@
+{
+  "package": "jbh4x82/webtrees_api",
+  "module_name": "_webtrees-json-api_",
+  "repository": "https://github.com/jbh4x82/webtrees_api",
+  "maintainer": null,
+  "added": "2026-06-15",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "jbh4x82/webtrees_api",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "title": "API",
+    "description": "Token-gated JSON API for managing users and individuals.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Johannes Bolzano"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

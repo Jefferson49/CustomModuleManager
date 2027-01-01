@@ -1,0 +1,33 @@
+{
+  "package": "thobgg/dna4webtrees",
+  "module_name": "_dna4webtrees_",
+  "repository": "https://github.com/thobgg/dna4webtrees",
+  "maintainer": null,
+  "added": "2026-11-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/dna4webtrees",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "dna4webtrees",
+    "description": "webtrees custom module: inheritance lines for Y-DNA, mtDNA and X-DNA",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.23.1",
+      "time": "2026-11-29",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,36 @@
+{
+  "package": "bertkoor/wt-module-bulk-delete",
+  "module_name": "_module-bulk-delete_",
+  "repository": "https://github.com/BertKoor/wt-module-bulk-delete",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "BertKoor/wt-module-bulk-delete",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "title": "Bulk delete objects",
+    "description": "This module can delete many objects. Got a backup? Use with caution at your own risk. ",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "gedcom",
+    "authors": [
+      {
+        "name": "Bert Koorengevel",
+        "homepage": "https://github.com/BertKoor",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.2",
+      "time": "2026-10-01",
+      "conflict": "<2.2"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,28 @@
+{
+  "package": "tronsmit/fam-nav-parents-last",
+  "module_name": "_fam-nav-parents-last_",
+  "repository": "https://github.com/tronsmit/fam-nav-parents-last",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "tronsmit/fam-nav-parents-last",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Family navigator - show parent families last",
+    "description": "Family navigator - show parent families last",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_sidebar"
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-12-26",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

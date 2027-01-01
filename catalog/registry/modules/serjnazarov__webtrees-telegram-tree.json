@@ -1,0 +1,34 @@
+{
+  "package": "serjnazarov/webtrees-telegram-tree",
+  "module_name": "_telegram-tree_",
+  "repository": "https://github.com/serjnazarov/webtrees-telegram-tree",
+  "maintainer": null,
+  "added": "2026-12-19",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "serjnazarov/webtrees-telegram-tree",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Telegram Tree",
+    "description": "Turns a Telegram bot into a family-tree assistant: PNG charts, birthdays and a digest, relationship charts and statistics.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Sergey Nazarov",
+        "homepage": "https://github.com/serjnazarov"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.7.2",
+      "time": "2026-12-18",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

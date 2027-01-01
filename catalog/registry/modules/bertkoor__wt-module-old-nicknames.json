@@ -1,0 +1,36 @@
+{
+  "package": "bertkoor/wt-module-old-nicknames",
+  "module_name": "_old-nicknames_",
+  "repository": "https://github.com/bertkoor/wt-module-old-nicknames",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "bertkoor/wt-module-old-nicknames",
+    "no_release": true,
+    "default_branch": "main"
+  },
+  "list_data": {
+    "title": "Old Nicknames",
+    "description": "Put quoted nickname into the full display name.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Bert Koorengevel",
+        "homepage": "https://github.com/BertKoor",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1.0",
+      "time": "2026-10-01",
+      "conflict": "<2.1"
+    }
+  ],
+  "last_updated": null
+}

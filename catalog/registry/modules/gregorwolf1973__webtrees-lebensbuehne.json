@@ -1,0 +1,33 @@
+{
+  "package": "gregorwolf1973/webtrees-lebensbuehne",
+  "module_name": "_lebensbuehne_",
+  "repository": "https://github.com/gregorwolf1973/webtrees-lebensbuehne",
+  "maintainer": null,
+  "added": "2026-10-25",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "gregorwolf1973/webtrees-lebensbuehne",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Lebensbühne",
+    "description": "Vorfahren und Nachkommen als begehbarer 3D-Zeittunnel – mit Zeitreise, Lebensgeschichten, Karten und Zeitgeschehen.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Gregor Wolf"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.18.0",
+      "time": "2026-12-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

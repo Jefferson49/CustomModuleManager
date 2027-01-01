@@ -1,0 +1,36 @@
+{
+  "package": "alexbocken/webtreesfulldiagram",
+  "module_name": "_full-diagram_",
+  "repository": "https://github.com/AlexBocken/WebtreesFullDiagram",
+  "maintainer": null,
+  "added": "2026-03-27",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "AlexBocken/WebtreesFullDiagram",
+    "tag_prefix": "v",
+    "no_release": true,
+    "default_branch": "master"
+  },
+  "list_data": {
+    "title": "Full Diagram",
+    "description": "An interactive diagram showing ancestors, descendants, and siblings.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Alex",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-09-07",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

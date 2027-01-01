@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_location_data",
+  "module_name": "_vesta_location_data_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_location_data",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_location_data"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Webtrees Location Data Provider",
+    "description": "A module providing (non-GEDCOM-based) webtrees location data to other modules.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "places",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

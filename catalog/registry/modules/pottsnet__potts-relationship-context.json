@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-relationship-context",
+  "module_name": "_potts-relationship-context_",
+  "repository": "https://github.com/PottsNet/potts-relationship-context",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-relationship-context",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Relationship Context",
+    "description": "Shows relationship context between the current individual, the logged-in user and close-relative events.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.1",
+      "time": "2026-12-27",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

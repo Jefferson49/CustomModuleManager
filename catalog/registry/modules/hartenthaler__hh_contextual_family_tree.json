@@ -1,0 +1,34 @@
+{
+  "package": "hartenthaler/hh_contextual_family_tree",
+  "module_name": "_hh_contextual_family_tree_",
+  "repository": "https://github.com/hartenthaler/hh_contextual_family_tree",
+  "maintainer": null,
+  "added": "2026-12-14",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_contextual_family_tree",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Contextual Family Tree",
+    "description": "Contextual Family Tree chart for webtrees, based on the CFT design by José Luís Borges.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler",
+        "homepage": "https://github.com/hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.5",
+      "time": "2026-12-24",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

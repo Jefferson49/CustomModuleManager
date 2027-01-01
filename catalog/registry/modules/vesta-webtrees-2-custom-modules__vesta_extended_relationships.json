@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_extended_relationships",
+  "module_name": "_vesta_extended_relationships_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_extended_relationships",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_extended_relationships"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Extended Relationships",
+    "description": "A module providing various algorithms used to determine relationships. Includes a chart displaying relationships between two individuals, as a replacement for the original 'Relationships' module. Also includes an extended 'Who is online' block.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

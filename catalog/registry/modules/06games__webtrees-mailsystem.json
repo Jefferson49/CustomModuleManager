@@ -1,0 +1,33 @@
+{
+  "package": "06games/webtrees-mailsystem",
+  "module_name": "_evang_mailsystem_",
+  "repository": "https://github.com/06Games/Webtrees-MailSystem",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "06Games/Webtrees-MailSystem"
+  },
+  "list_data": {
+    "title": "Mail System",
+    "description": "Sends out newsletters at regular intervals",
+    "categories": [
+      "notify"
+    ],
+    "cmm_category": "messages",
+    "authors": [
+      {
+        "name": "Evan Galli",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.3.12",
+      "time": "2026-11-21",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

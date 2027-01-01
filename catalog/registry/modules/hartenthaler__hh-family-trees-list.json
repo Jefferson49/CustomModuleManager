@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh-family-trees-list",
+  "module_name": "_hh_families_trees_list_",
+  "repository": "https://github.com/hartenthaler/hh-family-trees-list",
+  "maintainer": null,
+  "added": "2026-08-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh-family-trees-list",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Family tree list",
+    "description": "List of family trees on this website",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.2",
+      "time": "2026-07-11",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

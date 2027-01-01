@@ -1,0 +1,31 @@
+{
+  "package": "joppla/webtrees-faviconupdater",
+  "module_name": "_favicon-updater_",
+  "repository": "https://codeberg.org/Joppla/Webtrees-FaviconUpdater",
+  "maintainer": null,
+  "added": "2026-06-29",
+  "install": {
+    "update_service": "CodebergModuleUpdate",
+    "repository": "Joppla/Webtrees-FaviconUpdater"
+  },
+  "list_data": {
+    "title": "FaviconUpdater",
+    "description": "Module to replaces automatically the default favicons with your own custom favicons after every webtrees update.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Joppla"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts_fact_ages",
+  "module_name": "_potts_fact_ages_",
+  "repository": "https://github.com/PottsNet/potts_fact_ages",
+  "maintainer": null,
+  "added": "2026-06-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts_fact_ages",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Fact Ages",
+    "description": "Displays a person’s calculated age at dated facts and events.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.2",
+      "time": "2026-08-25",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

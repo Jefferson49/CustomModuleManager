@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-historical-facts",
+  "module_name": "_potts-historical-facts_",
+  "repository": "https://github.com/PottsNet/potts-historical-facts",
+  "maintainer": null,
+  "added": "2026-07-05",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-historical-facts",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Historical Facts",
+    "description": "Displays historical facts from CSV files using visitor-selected historical fact collections available from every page.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "fact",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1.4",
+      "time": "2026-09-17",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

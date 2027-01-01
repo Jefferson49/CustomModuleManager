@@ -1,0 +1,35 @@
+{
+  "package": "bschwede/wt-cronjob",
+  "module_name": "_cronjob_",
+  "repository": "https://github.com/bschwede/wt-cronjob",
+  "maintainer": null,
+  "added": "2026-09-21",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "bschwede/wt-cronjob",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Cron Job Scheduler",
+    "description": "Schedule and monitor maintenance jobs: cron expressions, run history and manual trigger.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Bernd Schwendinger",
+        "homepage": "https://github.com/bschwede",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.6",
+      "time": "2026-12-28",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,35 @@
+{
+  "package": "huhwt/huhwt-fta",
+  "module_name": "_huhwt-fta_",
+  "repository": "https://github.com/huhwt/huhwt-fta",
+  "maintainer": null,
+  "added": "2026-03-28",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "huhwt/huhwt-fta",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "ℍ Family trees Assistant",
+    "description": "A treeview-diagram, showing the ancestors and descendants of an individual.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "EW.Heinrich",
+        "homepage": "https://github.com/huhwt",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.0",
+      "time": "2026-12-22",
+      "conflict": "<2.2.3 || >=2.3"
+    }
+  ],
+  "last_updated": null
+}

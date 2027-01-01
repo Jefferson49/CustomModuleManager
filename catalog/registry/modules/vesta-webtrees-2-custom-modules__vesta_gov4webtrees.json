@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_gov4webtrees",
+  "module_name": "_vesta_gov4webtrees_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_gov4webtrees",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_gov4webtrees"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Gov4Webtrees",
+    "description": "A module integrating GOV (historic gazetteer) data.",
+    "categories": [
+      "places"
+    ],
+    "cmm_category": "places",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

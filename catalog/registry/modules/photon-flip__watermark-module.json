@@ -1,0 +1,33 @@
+{
+  "package": "photon-flip/watermark-module",
+  "module_name": "_watermark-module_",
+  "repository": "https://github.com/photon-flip/watermark-module",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "photon-flip/watermark-module",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Watermark Module",
+    "description": "Choose the watermark image and its position on media images.",
+    "categories": [
+      "media"
+    ],
+    "cmm_category": "media",
+    "authors": [
+      {
+        "name": "Murray J Peterson"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.0",
+      "time": "2026-08-15",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

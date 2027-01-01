@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-recent-changes",
+  "module_name": "_potts_recent_changes_",
+  "repository": "https://github.com/PottsNet/potts-recent-changes",
+  "maintainer": null,
+  "added": "2026-12-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-recent-changes",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Recent Changes",
+    "description": "Manager-only dashboard for reviewing recent webtrees record changes.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.2",
+      "time": "2026-12-29",
+      "conflict": "<2.2 || >=2.3"
+    }
+  ],
+  "last_updated": null
+}

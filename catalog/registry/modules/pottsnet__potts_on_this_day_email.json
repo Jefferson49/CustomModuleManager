@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts_on_this_day_email",
+  "module_name": "_potts_on_this_day_email_",
+  "repository": "https://github.com/PottsNet/potts_on_this_day_email",
+  "maintainer": null,
+  "added": "2026-06-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts_on_this_day_email",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts On This Day Email",
+    "description": "Send personalised On This Day emails to registered users who opt in, using webtrees email delivery and each subscriber’s privacy permissions.",
+    "categories": [
+      "notify"
+    ],
+    "cmm_category": "email",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.2.1",
+      "time": "2026-12-29",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

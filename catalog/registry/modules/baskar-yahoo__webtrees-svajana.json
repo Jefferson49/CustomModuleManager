@@ -1,0 +1,30 @@
+{
+  "package": "baskar-yahoo/webtrees-svajana",
+  "module_name": "_svajana-master_",
+  "repository": "https://github.com/baskar-yahoo/webtrees-svajana",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "baskar-yahoo/webtrees-svajana",
+    "tag_prefix": "v",
+    "no_release": true,
+    "default_branch": "master"
+  },
+  "list_data": {
+    "title": "Webtrees Svajana",
+    "description": "Seamless integration with WordPress Kadence Child Theme.",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme"
+  },
+  "versions": [
+    {
+      "version": "not available",
+      "time": "2026-09-07",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

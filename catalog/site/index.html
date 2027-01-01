@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>webtrees Module Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: a directory - search and filters on top, category rail on the left, a card grid of modules;
+   a three-column "at a glance" band before the grid; a detail dialog per module; the proposal below. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #5b6676;
+  --line: #e1e5eb;
+  --accent: #1f62c9;          /* webtrees blue, a little deeper */
+  --accent-soft: #e6eefb;
+  --good: #23824d;
+  --warn: #a86a00;
+  --dim: #8a93a1;
+  --thumb: #eef1f5;
+  --shadow: 0 1px 2px rgba(23,32,43,.06), 0 4px 14px rgba(23,32,43,.05);
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419; --surface: #171e26; --ink: #e6ebf1; --muted: #9aa6b5; --line: #273240;
+    --accent: #6ea1f2; --accent-soft: #1c2b42; --good: #57c287; --warn: #e0a640; --dim: #6c7786; --thumb: #1d2631;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419; --surface: #171e26; --ink: #e6ebf1; --muted: #9aa6b5; --line: #273240;
+  --accent: #6ea1f2; --accent-soft: #1c2b42; --good: #57c287; --warn: #e0a640; --dim: #6c7786; --thumb: #1d2631;
+  --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 650; text-wrap: balance; margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.draft { background: var(--accent-soft); color: var(--ink); font-size: 13px; }
+.draft .wrap { padding-block: 8px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.draft a { font-weight: 600; }
+
+header.top .wrap { padding-block: 28px 18px; display: grid; gap: 14px; }
+header.top h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.01em; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.stats b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.controls .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; }
+.search input { border: 0; background: transparent; padding: 9px 0; width: 100%; outline: none; }
+.search svg { flex: none; color: var(--dim); }
+.ctl { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.ctl select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding-block: 22px 40px; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); align-self: start; display: grid; gap: 2px; }
+.rail h2 { font-family: var(--font-body); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 600; margin: 0 0 6px 10px; }
+.cat { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+.cat:hover { background: var(--surface); }
+.cat[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.cat .n { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 26px; }
+.glance section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.glance h3 { font-size: 16px; margin-bottom: 8px; }
+.glance ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.glance li button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.glance li button:hover .gname { color: var(--accent); }
+.gname { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.gmeta { color: var(--muted); font-size: 12px; font-family: var(--font-data); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.listhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.listhead h2 { font-size: 22px; }
+.count { color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left; padding: 0; transition: box-shadow .15s, transform .15s; }
+.card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.thumb { aspect-ratio: 16 / 10; max-width: 100%; background: var(--thumb); position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+.ph span { font-family: var(--font-display); font-size: 34px; letter-spacing: .02em; opacity: .7; }
+.ph small { position: absolute; bottom: 8px; left: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; }
+.flag { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--surface); letter-spacing: .02em; }
+.body { padding: 12px 14px 14px; display: grid; gap: 6px; flex: 1; align-content: start; }
+.name { font-family: var(--font-display); font-size: 17px; line-height: 1.25; }
+.by { color: var(--muted); font-size: 12.5px; }
+.desc { color: var(--ink); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 2px 0 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.vers { display: flex; gap: 4px; flex-wrap: wrap; }
+.ver { font-family: var(--font-data); font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--muted); }
+.ver.cur { border-color: var(--accent); color: var(--accent); }
+.status { display: inline-flex; align-items: center; gap: 5px; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.status.active::before { background: var(--good); }
+.status.quiet::before { background: var(--warn); }
+.star { font-variant-numeric: tabular-nums; }
+.empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+
+/* category chips for narrow screens */
+.chips { display: none; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+.chips .cat { width: auto; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; gap: 6px; }
+
+dialog { border: 0; border-radius: 12px; padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(10,15,22,.55); }
+.dlg { display: grid; }
+.dlg .shot { background: var(--thumb); max-height: 380px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.dlg .shot img { width: 100%; display: block; }
+.dlg .in { padding: 20px 22px 22px; display: grid; gap: 14px; }
+.dlg h2 { font-size: 26px; }
+.dlg .close { position: sticky; top: 0; justify-self: end; margin: 8px 8px -44px 0; z-index: 2; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; line-height: 1; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-weight: 500; color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+
+.proposal { border-top: 1px solid var(--line); background: var(--surface); }
+.proposal .wrap { padding-block: 40px 56px; display: grid; gap: 28px; }
+.proposal h2 { font-size: 28px; }
+.prop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.prop-grid section { min-width: 0; }
+.prop-grid h3 { font-size: 18px; margin-bottom: 6px; }
+.prop-grid p, .prop-grid li { color: var(--ink); max-width: 65ch; }
+.prop-grid ul { padding-left: 18px; margin: 6px 0 0; display: grid; gap: 4px; }
+.findings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.finding { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
+.finding b { display: block; font-family: var(--font-display); font-size: 28px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.finding span { font-size: 13px; color: var(--muted); }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-data); font-size: 12.5px; line-height: 1.55; margin: 8px 0 0; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .chips { display: flex; }
+  .glance { grid-template-columns: minmax(0, 1fr); }
+  .prop-grid { grid-template-columns: minmax(0, 1fr); }
+  .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="draft"><div class="wrap">
+  <span>From the webtrees module catalog – <span id="generated">loading …</span></span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <h1>Modules and themes</h1>
+  <p class="lede">Extend webtrees with charts, themes, maps, reports and tools built by the community. Pick a category, check that a module supports your webtrees version, and see when it was last updated.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="controls"><div class="wrap">
+  <label class="search" for="q">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search modules, authors, features" autocomplete="off">
+  </label>
+  <label class="ctl" for="ver">Works with
+    <select id="ver">
+      <option value="">any version</option>
+    </select>
+  </label>
+  <label class="ctl" for="sort">Sort
+    <select id="sort">
+      <option value="updated">Recently updated</option>
+      <option value="popular">Most popular</option>
+      <option value="new">Newest in the list</option>
+      <option value="az">A–Z</option>
+    </select>
+  </label>
+  <label class="toggle" for="dormant"><input id="dormant" type="checkbox"> Show dormant</label>
+</div></div>
+
+<main class="wrap layout">
+  <nav class="rail" aria-label="Categories"><h2>Categories</h2><div id="rail"></div></nav>
+  <div>
+    <div class="chips" id="chips" aria-label="Categories"></div>
+    <div class="glance" id="glance"></div>
+    <div class="listhead"><h2 id="listTitle">All modules</h2><span class="count" id="count"></span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+// The catalog file; ?data=… points elsewhere (e.g. a local build).
+const SOURCE = new URLSearchParams(location.search).get('data') || 'https://raw.githubusercontent.com/Jefferson49/CustomModuleManager/config/catalog/modules.json';
+const BASE = new URL('.', new URL(SOURCE, location.href)).href;
+let DATA = [];
+const TODAY = new Date();
+let CATS = {};
+const $ = s => document.querySelector(s);
+const days = d => d ? Math.round((TODAY - new Date(d)) / 864e5) : null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function status(m) {
+  if (m.archived) return ['dormant', 'Archived'];
+  if (m.state === 'deprecated') return ['dormant', 'Deprecated'];
+  if (m.state === 'inactive') return ['dormant', 'Inactive'];
+  return { active: ['active', 'Active'], quiet: ['quiet', 'Quiet'] }[m.activity] || ['dormant', 'Dormant'];
+}
+// One catalog entry in the shape the page shows.
+function fromCatalog(m, id) {
+  return {
+    id, name: m.title, author: (m.authors || []).map(a => a.name).join(', '), v: m.webtrees || [],
+    web: m.homepage || m.repository, repo: m.repository, demo: null, desc: m.description,
+    added: m.added, stars: m.stars, pushed: m.pushed, created: m.created, archived: m.archived,
+    rel: m.latest ? m.latest.version : null, relDate: m.latest ? m.latest.date : null, rels: (m.versions || []).length,
+    lic: m.license, cat: m.categories, shot: m.screenshots && m.screenshots.length ? BASE + m.screenshots[0] : null,
+    shots: (m.screenshots || []).map(s => BASE + s), activity: m.activity, state: m.status, downloads: m.downloads
+  };
+}
+function ago(d) {
+  const n = days(d); if (n == null) return '–';
+  if (n < 1) return 'today'; if (n < 14) return n + ' d ago'; if (n < 60) return Math.round(n / 7) + ' wk ago';
+  if (n < 730) return Math.round(n / 30) + ' mo ago'; return Math.round(n / 365) + ' yr ago';
+}
+const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '–';
+const initials = n => n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+const isNew = m => days(m.added) <= 90;
+
+let state = { cat: '', q: '', ver: '2.2', sort: 'updated', dormant: false };
+try { const s = JSON.parse(localStorage.getItem('modfilters') || '{}'); Object.assign(state, s, { q: '' }); } catch (e) {}
+
+function visible(ignoreCat) {
+  const q = state.q.trim().toLowerCase();
+  return DATA.filter(m =>
+    (ignoreCat || !state.cat || m.cat.includes(state.cat)) &&
+    (!state.ver || m.v.includes(state.ver) || (!m.v.length && state.ver === '2.2')) &&
+    (state.dormant || status(m)[0] !== 'dormant') &&
+    (!q || (m.name + ' ' + m.author + ' ' + m.desc).toLowerCase().includes(q)));
+}
+function sorted(list) {
+  const by = {
+    updated: (a, b) => (b.pushed || '').localeCompare(a.pushed || ''),
+    popular: (a, b) => (b.stars ?? -1) - (a.stars ?? -1),
+    new: (a, b) => (b.added || '').localeCompare(a.added || ''),
+    az: (a, b) => a.name.localeCompare(b.name)
+  }[state.sort];
+  return [...list].sort(by);
+}
+function card(m) {
+  const [st, stLabel] = status(m);
+  const thumb = m.shot
+    ? `<img src="${m.shot}" alt="" loading="lazy">`
+    : `<div class="ph"><span>${esc(initials(m.name))}</span><small>${esc(CATS[m.cat[0]])}</small></div>`;
+  const flag = m.pending ? '<span class="flag">Submitted</span>' : isNew(m) ? '<span class="flag">New</span>' : '';
+  return `<button class="card" data-id="${m.id}" type="button">
+    <div class="thumb">${thumb}${flag}</div>
+    <div class="body">
+      <div class="name">${esc(m.name)}</div>
+      <div class="by">by ${esc(m.author || 'unknown')}</div>
+      <p class="desc">${esc(m.desc)}</p>
+      <div class="meta">
+        <span class="vers">${m.v.map(v => `<span class="ver${v === '2.2' ? ' cur' : ''}">${esc(v)}</span>`).join('') || '<span class="ver">?</span>'}</span>
+        <span class="status ${st}" title="Last change ${fmt(m.pushed)}">${stLabel}${m.pushed ? ' · ' + ago(m.pushed) : ''}</span>
+        ${m.stars != null ? `<span class="star" title="GitHub stars">★ ${m.stars}</span>` : ''}
+      </div>
+    </div></button>`;
+}
+const nodes = new Map();
+function cardNode(m) {
+  if (!nodes.has(m.id)) { const t = document.createElement('template'); t.innerHTML = card(m).trim(); nodes.set(m.id, t.content.firstChild); }
+  return nodes.get(m.id);
+}
+function catButtons(counts) {
+  const all = `<button class="cat" type="button" data-cat="" aria-pressed="${!state.cat}"><span>All</span><span class="n">${counts.all}</span></button>`;
+  return all + Object.entries(CATS).map(([k, label]) =>
+    `<button class="cat" type="button" data-cat="${k}" aria-pressed="${state.cat === k}"><span>${label}</span><span class="n">${counts[k] || 0}</span></button>`).join('');
+}
+function glance() {
+  if (state.q || state.cat) { $('#glance').hidden = true; return; }
+  $('#glance').hidden = false;
+  const pool = visible(true);
+  const row = (m, meta) => `<li><button type="button" data-id="${m.id}"><span class="gname">${esc(m.name)}</span><span class="gmeta">${meta}</span></button></li>`;
+  const added = [...pool].sort((a, b) => (b.added || '').localeCompare(a.added || '')).slice(0, 5);
+  const released = pool.filter(m => m.relDate).sort((a, b) => b.relDate.localeCompare(a.relDate)).slice(0, 5);
+  const popular = [...pool].sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1)).slice(0, 5);
+  $('#glance').innerHTML =
+    `<section><h3>New in the list</h3><ol>${added.map(m => row(m, fmt(m.added))).join('')}</ol></section>` +
+    `<section><h3>Recently released</h3><ol>${released.map(m => row(m, esc(m.rel) + ' · ' + ago(m.relDate))).join('')}</ol></section>` +
+    `<section><h3>Most popular</h3><ol>${popular.map(m => row(m, '★ ' + m.stars)).join('')}</ol></section>`;
+}
+function render() {
+  try { const { q, ...keep } = state; localStorage.setItem('modfilters', JSON.stringify(keep)); } catch (e) {}
+  const base = visible(true);
+  const counts = { all: base.length };
+  base.forEach(m => m.cat.forEach(c => counts[c] = (counts[c] || 0) + 1));
+  $('#rail').innerHTML = catButtons(counts);
+  $('#chips').innerHTML = catButtons(counts);
+  glance();
+  const list = sorted(visible(false));
+  $('#listTitle').textContent = state.cat ? CATS[state.cat] : state.q ? 'Search results' : 'All modules';
+  $('#count').textContent = `${list.length} of ${DATA.length}`;
+  if (list.length) $('#grid').replaceChildren(...list.map(cardNode));
+  else $('#grid').innerHTML = `<div class="empty">No module matches. Try another version or turn on “Show dormant”.</div>`;
+  $('#q').value = state.q; $('#ver').value = state.ver; $('#sort').value = state.sort; $('#dormant').checked = state.dormant;
+}
+function open(id) {
+  const m = DATA.find(x => x.id === +id); if (!m) return;
+  const [st, stLabel] = status(m);
+  $('#dlgBody').innerHTML = `
+    <button class="close" type="button" aria-label="Close" id="closeDlg">×</button>
+    ${m.shot ? `<div class="shot"><img src="${m.shot}" alt="Screenshot of ${esc(m.name)}"></div>` : ''}
+    <div class="in">
+      <div><h2 id="dlgTitle">${esc(m.name)}</h2><div class="by">by ${esc(m.author || 'unknown')} · ${m.cat.map(c => esc(CATS[c])).join(', ')}</div></div>
+      <p style="margin:0">${esc(m.desc)}</p>
+      <dl class="facts">
+        <dt>Works with</dt><dd>${m.v.length ? m.v.map(v => 'webtrees ' + esc(v)).join(', ') : 'not stated'}</dd>
+        <dt>Status</dt><dd><span class="status ${st}">${stLabel}</span>${m.pushed ? ' – last change ' + fmt(m.pushed) : ''}</dd>
+        <dt>Latest release</dt><dd>${m.rel ? esc(m.rel) + (m.relDate ? ' · ' + fmt(m.relDate) : '') : 'none'}</dd>
+        <dt>In this list since</dt><dd>${fmt(m.added)}</dd>
+        <dt>Stars</dt><dd>${m.stars ?? '–'}</dd>
+        <dt>Downloads</dt><dd>${m.downloads ?? '–'}</dd>
+        <dt>Licence</dt><dd>${esc(m.lic && m.lic !== 'NOASSERTION' ? m.lic : 'not stated')}</dd>
+      </dl>
+      <div class="btns">
+        ${m.web ? `<a class="btn primary" href="${esc(m.web)}" target="_blank" rel="noopener">Website and download</a>` : ''}
+        ${m.demo ? `<a class="btn" href="${esc(m.demo)}" target="_blank" rel="noopener">Demo</a>` : ''}
+      </div>
+      <p class="hint">Install: unpack into <code>modules_v4/</code>, or use the Custom Module Manager.</p>
+    </div>`;
+  $('#dlg').showModal();
+  $('#closeDlg').onclick = () => $('#dlg').close();
+}
+function stats() {
+  const active = DATA.filter(m => status(m)[0] === 'active').length;
+  const fresh = DATA.filter(m => days(m.added) <= 90).length;
+  $('#stats').innerHTML = `<span><b>${DATA.length}</b> modules and themes</span><span><b>${active}</b> active in the last 12 months</span><span><b>${fresh}</b> new in the last 90 days</span><span><b>${DATA.filter(m => m.v.includes('2.2')).length}</b> for webtrees 2.2</span><span><b>${DATA.filter(m => m.v.includes('2.3')).length}</b> for webtrees 2.3</span>`;
+}
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]');
+  if (c) { state.cat = c.dataset.cat; render(); return; }
+  const o = e.target.closest('[data-id]');
+  if (o) open(o.dataset.id);
+});
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
+$('#q').addEventListener('input', e => { state.q = e.target.value; render(); $('#q').focus(); });
+$('#ver').addEventListener('change', e => { state.ver = e.target.value; render(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('#dormant').addEventListener('change', e => { state.dormant = e.target.checked; render(); });
+async function load() {
+  try {
+    const response = await fetch(SOURCE, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(response.status);
+    const catalog = await response.json();
+    CATS = Object.fromEntries(catalog.categories.map(c => [c.key, c.label]));
+    $('#ver').insertAdjacentHTML('afterbegin', [...catalog.webtrees_series].reverse()
+      .map(v => `<option value="${esc(v)}">webtrees ${esc(v)}</option>`).join(''));
+    if (![...$('#ver').options].some(o => o.value === state.ver)) state.ver = '';
+    DATA = catalog.modules.map(fromCatalog);
+    const updated = response.headers.get('Last-Modified');
+    $('#generated').textContent = `${DATA.length} modules` + (updated ? `, updated ${fmt(updated)}` : '');
+  } catch (e) {
+    $('#generated').textContent = 'the catalog could not be loaded.';
+  }
+  stats();
+  render();
+}
+load();
+</script>
+</body>
+</html>

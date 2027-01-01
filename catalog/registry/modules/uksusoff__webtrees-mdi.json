@@ -1,0 +1,33 @@
+{
+  "package": "uksusoff/webtrees-mdi",
+  "module_name": "_webtrees-mdi_",
+  "repository": "https://github.com/UksusoFF/webtrees-mdi",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "UksusoFF/webtrees-mdi",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Material Design Icons",
+    "description": "This module replace icons with Material Design Icons.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "UksusoFF"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.2",
+      "time": "2024-12-03",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

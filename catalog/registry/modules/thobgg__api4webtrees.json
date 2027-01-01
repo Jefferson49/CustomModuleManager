@@ -1,0 +1,38 @@
+{
+  "package": "thobgg/api4webtrees",
+  "module_name": "_api4webtrees_",
+  "repository": "https://github.com/thobgg/api4webtrees",
+  "maintainer": null,
+  "added": "2026-10-25",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/api4webtrees",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "api4webtrees",
+    "description": "JSON interface for the apps wtAnd, wtWin and wtTux – and any other client. Reads and writes with the rights of the signed-in user.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.50.0",
+      "time": "2026-12-30",
+      "conflict": ""
+    },
+    {
+      "version": "1.26.0",
+      "time": "2026-11-01",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

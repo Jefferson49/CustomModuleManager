@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-admin-shortcuts",
+  "module_name": "_potts-admin-shortcuts_",
+  "repository": "https://github.com/PottsNet/potts-admin-shortcuts",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-admin-shortcuts",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Administration shortcuts",
+    "description": "Quick links to an administrator's favourite module settings and user administration.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2026-07-05",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

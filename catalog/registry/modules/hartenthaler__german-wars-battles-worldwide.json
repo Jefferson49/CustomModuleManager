@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/german-wars-battles-worldwide",
+  "module_name": "_german-wars-battles-worldwide_",
+  "repository": "https://github.com/hartenthaler/german-wars-battles-worldwide",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/german-wars-battles-worldwide",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Wars and Battles Worldwide 🇩🇪",
+    "description": "Historical facts (in German) - Wars and Battles Worldwide (since 900)",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "fact",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.1.0",
+      "time": "2024-12-22",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

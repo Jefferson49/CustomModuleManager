@@ -1,0 +1,26 @@
+{
+  "default": "general",
+  "max_per_module": 3,
+  "categories": [
+    {"key": "charts",     "label": "Charts and diagrams",                    "cmm": ["charts"]},
+    {"key": "individual", "label": "Individual page: tabs, sidebar, facts",  "cmm": ["frontend_tab", "frontend_sidebar", "fact"]},
+    {"key": "lists",      "label": "Lists, reports and books",               "cmm": ["reports"]},
+    {"key": "places",     "label": "Places and maps",                        "cmm": ["places", "maps"]},
+    {"key": "media",      "label": "Photos and media",                       "cmm": ["media"]},
+    {"key": "sources",    "label": "Sources and research",                   "cmm": ["sources"]},
+    {"key": "data",       "label": "Import, export and data quality",        "cmm": ["gedcom", "data_validation", "clippings_cart", "tags"]},
+    {"key": "themes",     "label": "Themes and look",                        "cmm": ["theme"]},
+    {"key": "notify",     "label": "Email and notifications",                "cmm": ["email", "messages"]},
+    {"key": "site",       "label": "Site, menus and pages",                  "cmm": ["menu", "footer", "signin", "frontend"]},
+    {"key": "admin",      "label": "Administration",                         "cmm": ["admin"]},
+    {"key": "apps",       "label": "Apps and connections",                   "cmm": []},
+    {"key": "history",    "label": "Historic facts",                         "cmm": []},
+    {"key": "language",   "label": "Languages and translations",             "cmm": ["language"]},
+    {"key": "general",    "label": "General",                                "cmm": ["none"]}
+  ],
+  "webtrees_series": [
+    {"series": "2.1", "test_version": "2.1.99"},
+    {"series": "2.2", "test_version": "2.2.99"},
+    {"series": "2.3", "test_version": "2.3.0-dev"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_relatives",
+  "module_name": "_vesta_relatives_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_relatives",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_relatives"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Families",
+    "description": "A tab showing the close relatives of an individual. Replacement for the original 'Families' module.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

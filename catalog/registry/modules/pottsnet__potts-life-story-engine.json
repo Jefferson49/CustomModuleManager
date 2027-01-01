@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-life-story-engine",
+  "module_name": "_potts-life-story-engine_",
+  "repository": "https://github.com/PottsNet/potts-life-story-engine",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-life-story-engine",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Biography",
+    "description": "Creates an intelligent, illustrated biography from the genealogy records visible to each visitor.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0-rc.6",
+      "time": "2026-07-18",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

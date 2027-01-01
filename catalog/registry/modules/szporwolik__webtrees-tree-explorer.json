@@ -1,0 +1,33 @@
+{
+  "package": "szporwolik/webtrees-tree-explorer",
+  "module_name": "_tree-explorer_",
+  "repository": "https://github.com/szporwolik/webtrees-tree-explorer",
+  "maintainer": null,
+  "added": "2026-03-28",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "szporwolik/webtrees-tree-explorer",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Tree Explorer",
+    "description": "An interactive tree explorer showing ancestors and descendants.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Szymon Porwolik"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.7.4",
+      "time": "2026-12-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

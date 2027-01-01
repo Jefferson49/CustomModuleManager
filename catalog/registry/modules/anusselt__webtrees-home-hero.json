@@ -1,0 +1,28 @@
+{
+  "package": "anusselt/webtrees-home-hero",
+  "module_name": "_home-hero_",
+  "repository": "https://github.com/anusselt/webtrees-home-hero",
+  "maintainer": null,
+  "added": "2026-12-30",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "anusselt/webtrees-home-hero",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Home page hero",
+    "description": "Timeline, key figures, paternal line and origin map for the tree home page.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend"
+  },
+  "versions": [
+    {
+      "version": "1.0.1",
+      "time": "2026-12-30",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

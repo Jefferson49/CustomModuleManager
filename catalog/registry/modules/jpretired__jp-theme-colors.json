@@ -1,0 +1,35 @@
+{
+  "package": "jpretired/jp-theme-colors",
+  "module_name": "_jp-theme-colors_",
+  "repository": "https://github.com/jpretired/jp-theme-colors",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "jpretired/jp-theme-colors",
+    "tag_prefix": "v",
+    "is_theme": true,
+    "get_latest_version_from_github": true
+  },
+  "list_data": {
+    "title": "Jp-barvy",
+    "description": "This module adds titles to main menu icons.",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "Josef Prause"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.3",
+      "time": "2026-08-22",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "ardorix/webtrees-mbl-charts",
+  "module_name": "_webtrees-mbl-charts_",
+  "repository": "https://github.com/Ardorix/webtrees-mbl-charts",
+  "maintainer": null,
+  "added": "2026-12-30",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Ardorix/webtrees-mbl-charts",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "MBL Charts",
+    "description": "An interactive family tree with pan, zoom and quick profiles.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Ardorix"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.23.1",
+      "time": "2026-12-31",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

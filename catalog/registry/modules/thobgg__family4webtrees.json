@@ -1,0 +1,33 @@
+{
+  "package": "thobgg/family4webtrees",
+  "module_name": "_family4webtrees_",
+  "repository": "https://github.com/thobgg/family4webtrees",
+  "maintainer": null,
+  "added": "2026-12-14",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/family4webtrees",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Family4Webtrees",
+    "description": "A modern interface for webtrees, currently read-only.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.12.1",
+      "time": "2026-12-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "thobgg/webtrees-sammlungen",
+  "module_name": "_sammlungen_",
+  "repository": "https://github.com/thobgg/webtrees-sammlungen",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "thobgg/webtrees-sammlungen",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Sammlungen",
+    "description": "Foto- und Dokumenten-Sammlungen mit EXIF-Anreicherung, Galerie und Lightbox.",
+    "categories": [
+      "media"
+    ],
+    "cmm_category": "media",
+    "authors": [
+      {
+        "name": "Thomas Bugge"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.11.0",
+      "time": "2026-12-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,32 @@
+{
+  "package": "justcarmen/webtrees-fancy-research-links",
+  "module_name": "_jc-fancy-research-links_",
+  "repository": "https://github.com/JustCarmen/webtrees-fancy-research-links",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-fancy-research-links"
+  },
+  "list_data": {
+    "title": "Fancy Research Links",
+    "description": "A sidebar tool to provide quick links to popular research web sites.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_sidebar",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.6.1",
+      "time": "2026-08-13",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

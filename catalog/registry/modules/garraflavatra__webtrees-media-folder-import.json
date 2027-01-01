@@ -1,0 +1,33 @@
+{
+  "package": "garraflavatra/webtrees-media-folder-import",
+  "module_name": "_media-folder-import_",
+  "repository": "https://github.com/garraflavatra/webtrees-media-folder-import",
+  "maintainer": null,
+  "added": "2026-05-31",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "garraflavatra/webtrees-media-folder-import",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Import media files from folder",
+    "description": "This module adds the possibility to import all media files in the same folder at once from within the admin panel.",
+    "categories": [
+      "media"
+    ],
+    "cmm_category": "media",
+    "authors": [
+      {
+        "name": "Romein van Buren"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1.0",
+      "time": "2026-05-30",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

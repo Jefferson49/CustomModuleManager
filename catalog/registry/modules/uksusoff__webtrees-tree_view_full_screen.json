@@ -1,0 +1,33 @@
+{
+  "package": "uksusoff/webtrees-tree_view_full_screen",
+  "module_name": "_webtrees-tree_view_full_screen_",
+  "repository": "https://github.com/UksusoFF/webtrees-tree_view_full_screen",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "UksusoFF/webtrees-tree_view_full_screen",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Tree View Full Screen",
+    "description": "This module allow switch tree view to full screen mode.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "UksusoFF"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "time": "2022-04-30",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

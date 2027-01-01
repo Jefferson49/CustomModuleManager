@@ -1,0 +1,36 @@
+{
+  "package": "magicsunday/webtrees-statistics",
+  "module_name": "_webtrees-statistics_",
+  "repository": "https://github.com/magicsunday/webtrees-statistics",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "magicsunday/webtrees-statistics",
+    "install_clean": true
+  },
+  "list_data": {
+    "title": "Statistics",
+    "description": "Various statistics charts.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Rico Sonntag",
+        "email": "mail@ricosonntag.de",
+        "homepage": "https://ricosonntag.de",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.8.4",
+      "time": "2026-07-06",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

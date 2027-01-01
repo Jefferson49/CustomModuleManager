@@ -1,0 +1,39 @@
+{
+  "package": "elysch/webtrees-mitalteli-report-researchtasks",
+  "module_name": "_mitalteli-report-researchtasks_",
+  "repository": "https://github.com/elysch/webtrees-mitalteli-report-researchtasks",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "elysch/webtrees-mitalteli-report-researchtasks"
+  },
+  "list_data": {
+    "title": "Research tasks report",
+    "description": "A research tasks Report with filters and other options.",
+    "categories": [
+      "lists"
+    ],
+    "cmm_category": "reports",
+    "authors": [
+      {
+        "name": "Ely Schoenfeld",
+        "homepage": "https://github.com/elysch",
+        "role": "Developer"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "3.4.8",
+      "time": "2026-12-13",
+      "conflict": "<2.0.0"
+    },
+    {
+      "version": "3.4.7",
+      "time": "2026-12-10",
+      "conflict": "<2.0.0 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,31 @@
+{
+  "package": "vesta-webtrees-2-custom-modules/vesta_clippings_cart",
+  "module_name": "_vesta_clippings_cart_",
+  "repository": "https://github.com/vesta-webtrees-2-custom-modules/vesta_clippings_cart",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "VestaModuleUpdate",
+    "repository": "vesta-webtrees-2-custom-modules/vesta_clippings_cart"
+  },
+  "list_data": {
+    "title": "⚶ Vesta Clippings Cart",
+    "description": "Select records from your family tree and save them as a GEDCOM file. Replacement for the original 'Clippings Cart' module.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "clippings_cart",
+    "authors": [
+      {
+        "name": "Richard Cissée"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.8.0.0",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

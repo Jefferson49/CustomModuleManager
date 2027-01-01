@@ -1,0 +1,33 @@
+{
+  "package": "squatteur/webtrees-branch-statistics",
+  "module_name": "_webtrees-branch-statistics_",
+  "repository": "https://github.com/squatteur/webtrees-branch-statistics",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "squatteur/webtrees-branch-statistics",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Branch statistics",
+    "description": "Statistics of an individual’s ancestors.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts",
+    "authors": [
+      {
+        "name": "Bestel Squatteur"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.0",
+      "time": "2024-12-04",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "ekdahl/webtrees-primer-theme",
+  "module_name": "_webtrees-primer-theme_",
+  "repository": "https://github.com/ekdahl/webtrees-primer-theme",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "ekdahl/webtrees-primer-theme",
+    "is_theme": true
+  },
+  "list_data": {
+    "title": "Primer",
+    "description": "Theme — Primer",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "Fredrik Ekdahl"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.3",
+      "time": "2026-10-07",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,32 @@
+{
+  "package": "justcarmen/webtrees-simple-media-display",
+  "module_name": "_jc-simple-media-display_",
+  "repository": "https://github.com/JustCarmen/webtrees-simple-media-display",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "JustCarmen/webtrees-simple-media-display"
+  },
+  "list_data": {
+    "title": "Media Display (as in webtrees 2.0)",
+    "description": "Display media objects as in webtrees 2.0, showing multiple media items and additional notes belonging to the same object on the individual page.",
+    "categories": [
+      "media"
+    ],
+    "cmm_category": "media",
+    "authors": [
+      {
+        "name": "JustCarmen"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.0",
+      "time": "2024-12-08",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

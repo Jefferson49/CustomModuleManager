@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-help-centre",
+  "module_name": "_potts-help-centre_",
+  "repository": "https://github.com/PottsNet/potts-help-centre",
+  "maintainer": null,
+  "added": "2026-08-09",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-help-centre",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Help Centre",
+    "description": "An inclusive webtrees help centre for visitors and members, with searchable, contextual and module-aware guidance.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.0-rc.2",
+      "time": "2026-07-28",
+      "conflict": ""
+    }
+  ],
+  "last_updated": null
+}

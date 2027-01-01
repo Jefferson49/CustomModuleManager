@@ -1,0 +1,28 @@
+{
+  "package": "neriderc/gvexport",
+  "module_name": "_GVExport_",
+  "repository": "https://github.com/Neriderc/GVExport",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "Neriderc/GVExport",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "GVExport",
+    "description": "Generate a diagram of everyone in your family tree. Highly customisable, with the ability to navigate in your browser or export the diagram to a file.",
+    "categories": [
+      "charts"
+    ],
+    "cmm_category": "charts"
+  },
+  "versions": [
+    {
+      "version": "2.2.7",
+      "time": "2026-02-14",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

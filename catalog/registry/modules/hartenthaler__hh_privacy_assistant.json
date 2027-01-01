@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_privacy_assistant",
+  "module_name": "_hh_privacy_assistant_",
+  "repository": "https://github.com/hartenthaler/hh_privacy_assistant",
+  "maintainer": null,
+  "added": "2026-06-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_privacy_assistant",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Privacy and Security Assistant",
+    "description": "Monitors privacy and security tasks for this webtrees site.",
+    "categories": [
+      "admin"
+    ],
+    "cmm_category": "admin",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.2",
+      "time": "2026-07-27",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

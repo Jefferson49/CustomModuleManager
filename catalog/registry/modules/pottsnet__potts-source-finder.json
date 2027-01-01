@@ -1,0 +1,33 @@
+{
+  "package": "pottsnet/potts-source-finder",
+  "module_name": "_potts_source_finder_",
+  "repository": "https://github.com/PottsNet/potts-source-finder",
+  "maintainer": null,
+  "added": "2026-12-29",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "PottsNet/potts-source-finder",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Potts Source Finder",
+    "description": "Event-aware external genealogy research links for webtrees.",
+    "categories": [
+      "individual"
+    ],
+    "cmm_category": "frontend_tab",
+    "authors": [
+      {
+        "name": "Jason Potts"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "time": "2026-12-29",
+      "conflict": "<2.2 || >=2.3"
+    }
+  ],
+  "last_updated": null
+}

@@ -1,0 +1,33 @@
+{
+  "package": "hartenthaler/hh_exid",
+  "module_name": "_hh_exid_",
+  "repository": "https://github.com/hartenthaler/hh_exid",
+  "maintainer": null,
+  "added": "2026-09-20",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "hartenthaler/hh_exid",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "External identifiers (EXID)",
+    "description": "Support for GEDCOM external identifiers.",
+    "categories": [
+      "data"
+    ],
+    "cmm_category": "gedcom",
+    "authors": [
+      {
+        "name": "Hermann Hartenthaler"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.2.6.4",
+      "time": "2026-10-04",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

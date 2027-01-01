@@ -1,0 +1,40 @@
+{
+  "package": "06games/webtrees-argonlight",
+  "module_name": "_ArgonLight_",
+  "repository": "https://github.com/06Games/Webtrees-ArgonLight",
+  "maintainer": null,
+  "added": null,
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "06Games/Webtrees-ArgonLight",
+    "is_theme": true
+  },
+  "list_data": {
+    "title": "Argon Light",
+    "description": "A light theme for Webtrees based on Argon Design System",
+    "categories": [
+      "themes"
+    ],
+    "cmm_category": "theme",
+    "authors": [
+      {
+        "name": "Evan Galli",
+        "role": "Developer",
+        "homepage": "https://github.com/06Games"
+      },
+      {
+        "name": "jchue",
+        "role": "Initial Developer",
+        "homepage": "https://github.com/jchue"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "2.0.2",
+      "time": "2026-06-07",
+      "conflict": ">=2.3.0"
+    }
+  ],
+  "last_updated": null
+}

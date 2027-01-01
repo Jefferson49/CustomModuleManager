@@ -1,0 +1,33 @@
+{
+  "package": "schoaf/webtrees-contribution-request",
+  "module_name": "_webtrees-contribution-request_",
+  "repository": "https://github.com/schoaf/webtrees-contribution-request",
+  "maintainer": null,
+  "added": "2026-12-18",
+  "install": {
+    "update_service": "GithubModuleUpdate",
+    "repository": "schoaf/webtrees-contribution-request",
+    "tag_prefix": "v"
+  },
+  "list_data": {
+    "title": "Contribution Request",
+    "description": "Asks someone without an account to fill in details about one person in the family tree.",
+    "categories": [
+      "site"
+    ],
+    "cmm_category": "frontend",
+    "authors": [
+      {
+        "name": "Andreas Scharf"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.5.1",
+      "time": "2026-12-30",
+      "conflict": "<2.2 || >=2.3.0"
+    }
+  ],
+  "last_updated": null
+}
