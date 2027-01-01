@@ -4775,6 +4775,9 @@
             {
                 "version": "0.1.1",
                 "time": "2026-12-27",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
                 "name": "pottsnet/potts-relationship-context",
                 "description": "Shows relationship context between the current individual, the logged-in user and close-relative events.",
                 "extra": {
