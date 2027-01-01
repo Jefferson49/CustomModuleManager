@@ -4501,6 +4501,45 @@
                 ]
             }
         ],
+        "pottsnet/potts-family-contributions": [
+            {
+                "version": "0.9.0",
+                "time": "2027-01-01",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
+                "name": "pottsnet/potts-family-contributions",
+                "description": "Receive family history contributions without granting direct GEDCOM editing access.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts-family-contributions_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-family-contributions",
+                            "tag_prefix": "v",
+                            "category": "frontend",
+                            "title": "Potts Family Contributions",
+                            "description": "Receive family history contributions without granting direct GEDCOM editing access."
+                        },
+                        "date_added": "2027-01-01"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ],
+                "type": "webtrees-module",
+                "license": "GPL-3.0-or-later",
+                "homepage": "https://github.com/PottsNet/potts-family-contributions",
+                "support": {
+                    "issues": "https://github.com/PottsNet/potts-family-contributions/issues"
+                },
+                "require": {
+                    "php": ">=8.3"
+                }
+            }
+        ],
         "pottsnet/potts-help-centre": [
             {
                 "version": "1.0.0-rc.2",
@@ -4757,6 +4796,45 @@
                         "name": "Jason Potts"
                     }
                 ]
+            }
+        ],
+        "pottsnet/potts-relationship-matrix": [
+            {
+                "version": "0.2.1",
+                "time": "2027-01-01",
+                "conflict": {
+                    "fisharebest/webtrees": "<2.2 || >=2.3"
+                },
+                "name": "pottsnet/potts-relationship-matrix",
+                "description": "Explore multiple relationships between selected individuals in webtrees.",
+                "extra": {
+                    "custom-module-manager": {
+                        "module_name": "_potts-relationship-matrix_",
+                        "update_service": "GithubModuleUpdate",
+                        "params": {
+                            "repository": "PottsNet/potts-relationship-matrix",
+                            "tag_prefix": "v",
+                            "category": "charts",
+                            "title": "Potts Relationship Matrix",
+                            "description": "Explore multiple relationships between selected individuals in webtrees."
+                        },
+                        "date_added": "2027-01-01"
+                    }
+                },
+                "authors": [
+                    {
+                        "name": "Jason Potts"
+                    }
+                ],
+                "type": "webtrees-module",
+                "license": "GPL-3.0-or-later",
+                "homepage": "https://github.com/PottsNet/potts-relationship-matrix",
+                "support": {
+                    "issues": "https://github.com/PottsNet/potts-relationship-matrix/issues"
+                },
+                "require": {
+                    "php": ">=8.3"
+                }
             }
         ],
         "pottsnet/potts-seo-helper": [
