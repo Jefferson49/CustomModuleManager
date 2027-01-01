@@ -113,7 +113,7 @@ class CustomModuleManager extends AbstractModule implements
 
 
 	//Custom module version
-	public const CUSTOM_VERSION = 'v3.2.1';
+	public const CUSTOM_VERSION = 'v3.2.2';
 
 	//GitHub repository
 	public const GITHUB_REPO = 'Jefferson49/CustomModuleManager';
