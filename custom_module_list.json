@@ -4750,45 +4750,6 @@
                 ]
             }
         ],
-        "pottsnet/potts-relationship-matrix": [
-            {
-                "version": "0.2.0",
-                "time": "2027-01-01",
-                "conflict": {
-                    "fisharebest/webtrees": "<2.2 || >=2.3"
-                },
-                "name": "pottsnet/potts-relationship-matrix",
-                "description": "Explore multiple relationships between selected individuals in webtrees.",
-                "extra": {
-                    "custom-module-manager": {
-                        "module_name": "_potts-relationship-matrix_",
-                        "update_service": "GithubModuleUpdate",
-                        "params": {
-                            "repository": "PottsNet/potts-relationship-matrix",
-                            "tag_prefix": "v",
-                            "category": "frontend",
-                            "title": "Potts Relationship Matrix",
-                            "description": "Explore multiple relationships between selected individuals in webtrees."
-                        },
-                        "date_added": "2027-01-01"
-                    }
-                },
-                "authors": [
-                    {
-                        "name": "Jason Potts"
-                    }
-                ],
-                "type": "webtrees-module",
-                "license": "GPL-3.0-or-later",
-                "homepage": "https://github.com/PottsNet/potts-relationship-matrix",
-                "support": {
-                    "issues": "https://github.com/PottsNet/potts-relationship-matrix/issues"
-                },
-                "require": {
-                    "php": ">=8.3"
-                }
-            }
-        ],
         "pottsnet/potts-seo-helper": [
             {
                 "version": "1.0.1",
