@@ -133,7 +133,9 @@ Robustness:
 Written as Custom Module Manager's own generator writes it, so diffs stay small:
 
 - 4 spaces, `\u` escapes, keys in the order of `sortComposerJsonData` (`version`, `time`, `conflict`, … first).
-- The newest version carries the module's `composer.json` as it is, plus `version`, `time`
+- The newest version starts from its entry in the current list (for a new release: the newest
+  listed entry), so nothing gets lost (`disclaimer`, authors' roles, …). The module's
+  `composer.json` at the release tag replaces what it contains. Then `version`, `time`
   (`published_at` of the release), `conflict`, `name`/`description`/`authors` if missing, and `extra`.
 - Older versions keep their entry from the last list unchanged.
 - A version is dropped when its webtrees rule equals the rule of the next newer version

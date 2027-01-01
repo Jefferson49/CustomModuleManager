@@ -192,6 +192,20 @@ class Building(unittest.TestCase):
         self.assertEqual(cmm["packages"]["someone/webtrees-example"][0]["conflict"], {"fisharebest/webtrees": ">=2.3.0"})
         self.assertTrue(any("differs from the list's" in w for w in module["warnings"]))
 
+    def test_a_new_release_starts_from_the_newest_listed_entry(self):
+        self.out.mkdir()
+        listed = {"version": "1.0.0", "time": "2026-01-01", "conflict": {"fisharebest/webtrees": ">=2.3.0"}, "name": "someone/example",
+                  "description": "Old", "disclaimer": "Use at your own risk", "authors": [{"name": "Some One", "role": "Developer"}]}
+        (self.out / "custom_module_list.json").write_text(json.dumps({"packages": {"someone/webtrees-example": [listed]}}))
+        composer = {"description": "New", "license": "GPL-3.0-or-later"}
+        _, cmm = self.run_with(FakeHost({("v1.1.0", "composer.json"): json.dumps(composer).encode()}, self.facts(),
+                                        {("v1.1.0", "composer.json"): "2026-12-01T09:00:00Z"}))
+        newest = cmm["packages"]["someone/webtrees-example"][0]
+        self.assertEqual((newest["version"], newest["time"]), ("1.1.0", "2026-12-01"))
+        self.assertEqual(newest["disclaimer"], "Use at your own risk")
+        self.assertEqual(newest["authors"], [{"name": "Some One", "role": "Developer"}])
+        self.assertEqual((newest["description"], newest["license"]), ("New", "GPL-3.0-or-later"))
+
     def test_an_empty_rule_is_not_copied_over(self):
         self.entry["versions"] = [{"version": "1.0.0", "time": "2026-01-01", "conflict": ">=2.3.0"},
                                   {"version": "1.1.0", "time": "2026-12-01", "conflict": ""}]

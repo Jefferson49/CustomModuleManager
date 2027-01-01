@@ -538,8 +538,8 @@ class Builder:
     def _cmm_versions(self, entry: dict, record: dict, composer: dict | None = None) -> list[dict]:
         """Custom Module Manager's entries, newest first.
 
-        The latest version carries the module's composer.json as it is (as Custom Module Manager's own
-        generator does), older versions keep their entry from the last list unchanged.
+        The latest version starts from its entry in the last list (or the newest listed entry) and takes
+        over what the module's composer.json contains; older versions keep their entry unchanged.
         """
         install = dict(entry.get("install") or {})
         update_service = install.pop("update_service", None) or {"github": "GithubModuleUpdate", "codeberg": "CodebergModuleUpdate"}.get(record["host"], "GithubModuleUpdate")
@@ -552,13 +552,18 @@ class Builder:
         }
         manager = {"module_name": entry["module_name"], "update_service": update_service,
                    "params": params, "date_added": entry.get("added") or ""}
-        listed = {v.get("version"): v for v in self.previous_cmm.get(entry["package"]) or [] if isinstance(v, dict)}
+        listed_entries = [v for v in self.previous_cmm.get(entry["package"]) or [] if isinstance(v, dict)]
+        listed = {v.get("version"): v for v in listed_entries}
+        newest_listed = listed_entries[0] if listed_entries else None
         versions = []
         for index, version in enumerate(record["versions"]):
-            if index == 0 and composer is not None:
-                item = json.loads(json.dumps(composer))
-            else:
-                item = json.loads(json.dumps(listed.get(version["version"], {})))
+            item = json.loads(json.dumps(listed.get(version["version"], {})))
+            if index == 0:
+                if not item and newest_listed:
+                    # A new release starts from the newest listed entry (disclaimer, authors' roles, ...).
+                    item = {k: v for k, v in json.loads(json.dumps(newest_listed)).items() if k not in ("version", "time")}
+                # The author's composer.json replaces only what it contains.
+                item.update(json.loads(json.dumps(composer or {})))
             item["version"] = version["version"]
             if version.get("date") and not item.get("time"):
                 item["time"] = version["date"]
