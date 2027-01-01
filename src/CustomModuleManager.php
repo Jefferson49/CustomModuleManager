@@ -62,7 +62,7 @@ use Fisharebest\Webtrees\Webtrees;
 use Jefferson49\Webtrees\Exceptions\GithubCommunicationError;
 use Jefferson49\Webtrees\Exceptions\HostingPlatformCommunicationError;
 use Jefferson49\Webtrees\Helpers\Functions;
-use Jefferson49\Webtrees\Helpers\GithubService;
+use Jefferson49\Webtrees\Helpers\WebtreesVersion;
 use Jefferson49\Webtrees\Http\Middleware\RequireHttpPostMethod;
 use Jefferson49\Webtrees\Log\CustomModuleLogInterface;
 use Jefferson49\Webtrees\Log\CustomModuleLogTrait;
@@ -203,7 +203,7 @@ class CustomModuleManager extends AbstractModule implements
     //Versions
     public const VERSION_NOT_AVAILABLE         = 'not available';
     public const VERSION_LATEST                = 'latest';
-    public const VERSION_WEBTREES_COMP_DEFAULT = '2.3';
+    public const VERSION_WEBTREES_COMP_DEFAULT = '2.3.0-alpha.1';
     public const VERSION_WEBTREES_MINIMUM      = '2.2.6';
 
     //Path
@@ -670,7 +670,7 @@ class CustomModuleManager extends AbstractModule implements
 
         $languages = $module_service->findByInterface(ModuleLanguageInterface::class, true, true)
             ->mapWithKeys(static function (ModuleLanguageInterface $module): array {
-                if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+                if (version_compare(Webtrees::VERSION, WebtreesVersion::VERSION_2_3, '>=')) {
                     $language = $module->language();
                 }
                 else {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6b6da12f63c3dc3e21fd1d205c59d223",
+    "content-hash": "2858c9f135da313564d7c97e98cfaa1c",
     "packages": [
         {
             "name": "composer/semver",
@@ -681,11 +681,11 @@
         },
         {
             "name": "jefferson49/webtrees-common",
-            "version": "1.4.89",
+            "version": "1.4.90",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Jefferson49/webtrees-common.git",
-                "reference": "4d734775e01a6e2be78cdea156c088ffd71c6f0c"
+                "reference": "233b568b2faf6b49a5dba5b2288ccb03b776d9a6"
             },
             "require": {
                 "composer/semver": "=3.4.4",
@@ -730,7 +730,7 @@
                 "webtrees",
                 "webtrees-module"
             ],
-            "time": "2026-12-29T10:01:36+00:00"
+            "time": "2027-01-01T17:08:48+00:00"
         },
         {
             "name": "psr/simple-cache",

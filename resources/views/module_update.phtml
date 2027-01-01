@@ -13,6 +13,7 @@ use Fisharebest\Webtrees\View;
 use Fisharebest\Webtrees\Webtrees;
 use Illuminate\Support\Collection as IllluminateCollection;
 use Jefferson49\Webtrees\Helpers\ClassName;
+use Jefferson49\Webtrees\Helpers\WebtreesVersion;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleCompatibility;
@@ -59,7 +60,7 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInforma
 
 
 // Class for module update table
-if (version_compare(Webtrees::VERSION, '2.3', '>=')) {
+if (version_compare(Webtrees::VERSION, WebtreesVersion::VERSION_2_3, '>=')) {
     $data_tables_class = "wt-datatables d-none";
 } else {
     $data_tables_class = "datatables";
