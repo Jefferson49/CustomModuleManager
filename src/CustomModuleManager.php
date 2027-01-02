@@ -73,6 +73,7 @@ use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\GithubModuleUp
 use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\PlatformModuleUpdate;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ColumnConfigurationAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ColumnConfigurationModal;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CompatibilityCheckModal;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleUpdateAction;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleUpdatePage;
 use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\IgnoreUpdateAction;
@@ -175,6 +176,7 @@ class CustomModuleManager extends AbstractModule implements
     public const ROUTE_ACTIVATE_ACTION     = '/activate-action';
     public const ROUTE_IGNORE_UPDATE       = '/ignore-update';
     public const ROUTE_COLUMN_CONF_MODAL   = '/column-config-modal';
+    public const ROUTE_COMPAT_CHECK_MODAL  = '/compatibility-check-modal';
     public const ROUTE_COLUMN_CONF_ACTION  = '/column-config-action';
     public const ROUTE_VESTA_INFORMATION   = '/vesta-information';
     public const ROUTE_VESTA_INFO_ACTION   = '/vesta-information-action';
@@ -278,6 +280,7 @@ class CustomModuleManager extends AbstractModule implements
         Functions::registerRoute(self::ROUTE_ACTIVATE_ACTION, CustomModuleUpdateAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_IGNORE_UPDATE, IgnoreUpdateAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_COLUMN_CONF_MODAL, ColumnConfigurationModal::class, null, [AuthAdministrator::class]);
+        Functions::registerRoute(self::ROUTE_COMPAT_CHECK_MODAL, CompatibilityCheckModal::class, null, [AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_COLUMN_CONF_ACTION, ColumnConfigurationAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_VESTA_INFORMATION, VestaInformationModal::class, null, [AuthAdministrator::class]);
         Functions::registerRoute(self::ROUTE_VESTA_INFO_ACTION, VestaInformationAction::class, null, [RequireHttpPostMethod::class, AuthAdministrator::class]);
