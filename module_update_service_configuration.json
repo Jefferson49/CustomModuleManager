@@ -1343,28 +1343,6 @@
         },
         "date_added": "2026-08-09"
     },
-    "_ortsregister_": {
-        "update_service": "GithubModuleUpdate",
-        "params": {
-            "github_repo": "thobgg/webtrees-ortsregister",
-            "tag_prefix": "v",
-            "category": "places",
-            "title": "Ortsregister",
-            "description": "Ortsregister mit visueller Landing-Page, Medien-Verkn\u00fcpfung und (geplant) GOV-Integration."
-        },
-        "date_added": "2026-07-15"
-    },
-    "_theme-farbwelten_": {
-        "update_service": "GithubModuleUpdate",
-        "params": {
-            "github_repo": "thobgg/webtrees-theme-farbwelten",
-            "tag_prefix": "v",
-            "category": "theme",
-            "title": "Farbwelten",
-            "description": "One theme, four palettes: light, dark, sepia and bordeaux \u2013 switchable from the header menu."
-        },
-        "date_added": "2026-08-09"
-    },
     "_api4webtrees_": {
         "update_service": "GithubModuleUpdate",
         "params": {
@@ -1373,18 +1351,6 @@
             "category": "admin",
             "title": "api4webtrees",
             "description": "JSON interface for the apps wtAnd, wtWin and wtTux \u2013 and any other client. Reads and writes with the rights of the signed-in user."
-        },
-        "date_added": "2026-10-25"
-    },
-    "_ofb4webtrees_": {
-        "update_service": "GithubModuleUpdate",
-        "params": {
-            "github_repo": "thobgg/ofb4webtrees",
-            "no_release": true,
-            "default_branch": "main",
-            "category": "gedcom",
-            "title": "ofb4webtrees",
-            "description": "Connector for OFB-Werkstatt: labels the tags of a local family register, exports the tree as evidence, receives handover packages as pending changes."
         },
         "date_added": "2026-10-25"
     },
