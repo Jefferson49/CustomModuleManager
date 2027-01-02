@@ -42,6 +42,7 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\User;
 use Fisharebest\Webtrees\Validator;
+use Fisharebest\Webtrees\Webtrees;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Configuration\ModuleUpdateServiceConfiguration;
 use Jefferson49\Webtrees\Module\CustomModuleManager\CustomModuleManager;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Exceptions\CustomModuleManagerException;
@@ -93,7 +94,7 @@ class CustomModuleUpdatePage implements RequestHandlerInterface
             FlashMessages::addMessage($ex->getMessage(), 'danger');
         }
 
-        return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::module_update', [
+        return $this->viewResponse(CustomModuleManager::viewsNamespace() . (version_compare(Webtrees::VERSION, '2.3.0-dev', '>=') ? '::module_catalog' : '::module_update'), [
             'title'                                           => I18N::translate('Custom Module Updates'),
             'custom_module_manager'                           => $custom_module_manager,
             'module_service'                                  => $module_service,

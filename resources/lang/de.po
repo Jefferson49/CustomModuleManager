@@ -858,3 +858,159 @@ msgstr ""
 #~ msgstr ""
 #~ "Dies ist die neueste Version des Moduls %s. Es ist keine Aktualisierung "
 #~ "verfügbar."
+
+msgid "Administration"
+msgstr "Verwaltung"
+
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+msgid "Apps and connections"
+msgstr "Apps und Verbindungen"
+
+msgid "A–Z"
+msgstr "A–Z"
+
+msgid "Cards"
+msgstr "Karten"
+
+msgid "Charts and diagrams"
+msgstr "Diagramme"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Date added"
+msgstr "Hinzugefügt"
+
+msgid "Email and notifications"
+msgstr "E-Mail und Benachrichtigungen"
+
+msgid "Historic facts"
+msgstr "Historische Ereignisse"
+
+msgid "Import, export and data quality"
+msgstr "Import, Export und Datenqualität"
+
+msgid "Individual page: tabs, sidebar, facts"
+msgstr "Personenseite: Reiter, Seitenleiste, Fakten"
+
+msgid "Installed"
+msgstr "Installiert"
+
+msgid "Languages and translations"
+msgstr "Sprachen und Übersetzungen"
+
+msgid "Lists, reports and books"
+msgstr "Listen, Berichte und Bücher"
+
+msgid "Most downloaded"
+msgstr "Meiste Downloads"
+
+msgid "No modules match the filter."
+msgstr "Keine Module passen zum Filter."
+
+msgid "Photos and media"
+msgstr "Fotos und Medien"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Places and maps"
+msgstr "Orte und Karten"
+
+msgid "Recently added"
+msgstr "Zuletzt hinzugefügt"
+
+msgid "Site, menus and pages"
+msgstr "Website, Menüs und Seiten"
+
+msgid "Sources and research"
+msgstr "Quellen und Forschung"
+
+msgid "Themes and look"
+msgstr "Themes und Aussehen"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "With picture"
+msgstr "Mit Bild"
+
+msgid "Without picture"
+msgstr "Ohne Bild"
+
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+msgid "Only compatible"
+msgstr "Nur kompatible"
+
+msgid "Compatible or presumably compatible"
+msgstr "Kompatibel oder vermutlich kompatibel"
+
+msgid "At least possibly compatible"
+msgstr "Mindestens möglicherweise kompatibel"
+
+msgid "Compatibility check"
+msgstr "Kompatibilitäts-Check"
+
+msgid "Target webtrees version"
+msgstr "Ziel-Version von webtrees"
+
+msgid "Check"
+msgstr "Prüfen"
+
+msgid "Installed: webtrees %s"
+msgstr "Installiert: webtrees %s"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "The installed version is compatible."
+msgstr "Die installierte Version ist kompatibel."
+
+msgid "Update needed"
+msgstr "Update nötig"
+
+msgid "A compatible version is available. Update the module before you change the webtrees version."
+msgstr "Es gibt eine kompatible Version. Aktualisieren Sie das Modul, bevor Sie die webtrees-Version wechseln."
+
+msgid "Uncertain"
+msgstr "Unsicher"
+
+msgid "The module is possibly compatible. Test it before you change the webtrees version."
+msgstr "Das Modul ist möglicherweise kompatibel. Testen Sie es, bevor Sie die webtrees-Version wechseln."
+
+msgid "No compatible version is known. Disable the module or look for a replacement."
+msgstr "Es ist keine kompatible Version bekannt. Deaktivieren Sie das Modul oder suchen Sie einen Ersatz."
+
+msgid "No information"
+msgstr "Keine Angabe"
+
+msgid "There is no compatibility information for these modules."
+msgstr "Für diese Module gibt es keine Angaben zur Kompatibilität."
+
+msgid "Compatible version"
+msgstr "Kompatible Version"
+
+msgid "older version"
+msgstr "ältere Version"
+
+msgid "Update"
+msgstr "Aktualisieren"
+
+msgid "Other version"
+msgstr "Andere Version"
+
+msgid "Install selected version"
+msgstr "Ausgewählte Version installieren"
+
+msgid "Active filters:"
+msgstr "Aktive Filter:"
+
+msgid "Reset all filters"
+msgstr "Alle Filter zurücksetzen"
