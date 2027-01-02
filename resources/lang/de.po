@@ -880,6 +880,9 @@ msgstr "Diagramme"
 msgid "Columns"
 msgstr "Spalten"
 
+msgid "Properties"
+msgstr "Eigenschaften"
+
 msgid "Date added"
 msgstr "Hinzugefügt"
 

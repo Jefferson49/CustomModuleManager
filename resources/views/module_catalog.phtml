@@ -336,7 +336,7 @@ foreach ($cards as $i => $card) {
 $count_installed = count(array_filter($cards, static fn (array $c): bool => $c['module'] !== null));
 $count_updates   = count(array_filter($cards, static fn (array $c): bool => $c['action'] === CustomModuleManager::ACTION_UPDATE));
 
-// Columns of the list view that the user can show or hide (kept in the browser)
+// Columns of the list view and properties of the cards that the user can show or hide (kept in the browser, per view)
 $list_columns = [
     'picture'     => I18N::translate('Picture'),
     'author'      => I18N::translate('Author'),
@@ -349,6 +349,7 @@ $list_columns = [
     'added'       => I18N::translate('Date added'),
 ];
 $list_columns_hidden = ['description', 'added'];
+$card_properties_hidden = [];
 // Head of the list view, in the order of the cells in a card; each column can be sorted and filtered
 $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::translate('Module')] + $list_columns;
 
@@ -416,12 +417,13 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
 
             <div class="dropdown cmm-columns-menu">
                 <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                    <?= I18N::translate('Columns') ?>
+                    <span class="cmm-menu-list"><?= I18N::translate('Columns') ?></span>
+                    <span class="cmm-menu-cards"><?= I18N::translate('Properties') ?></span>
                 </button>
                 <div class="dropdown-menu p-2">
                     <?php foreach ($list_columns as $key => $label) : ?>
                         <div class="form-check">
-                            <input class="form-check-input cmm-col-toggle" type="checkbox" id="cmm-col-<?= $key ?>" value="<?= $key ?>" <?= in_array($key, $list_columns_hidden, true) ? '' : 'checked' ?>>
+                            <input class="form-check-input cmm-col-toggle" type="checkbox" id="cmm-col-<?= $key ?>" value="<?= $key ?>" <?= in_array($key, $card_properties_hidden, true) ? '' : 'checked' ?>>
                             <label class="form-check-label text-nowrap" for="cmm-col-<?= $key ?>"><?= e($label) ?></label>
                         </div>
                     <?php endforeach ?>
@@ -642,7 +644,10 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
     /* webtrees 2.3 shows .card as a block; as a column the bottom part of every card lines up */
     .cmm-card > .card { display: flex; flex-direction: column; }
 
-    .cmm-blank, .cmm-head, .cmm-columns-menu { display: none; }
+    .cmm-blank, .cmm-head, .cmm-menu-list { display: none; }
+    <?php foreach (array_keys($list_columns) as $key) : ?>
+    #cmm-grid.cmm-hide-<?= $key ?> [data-col="<?= $key ?>"] { display: none !important; }
+    <?php endforeach ?>
     .cmm-sort { all: unset; cursor: pointer; font-weight: 600; display: inline-flex; gap: .25rem; align-items: baseline; }
     .cmm-sort:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
     .cmm-sort-arrow::after { content: "\2195"; opacity: .35; }
@@ -677,10 +682,8 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
         #cmm-grid.cmm-list .cmm-pair.cmm-blank dd { visibility: hidden; }
         #cmm-grid.cmm-list .card-footer { background: none; border: 0; padding: 0; }
         #cmm-grid.cmm-list .card-footer .btn { font-size: .8rem; }
-        #module-update-form:has(.cmm-list) .cmm-columns-menu { display: block; }
-        <?php foreach (array_keys($list_columns) as $key) : ?>
-        #cmm-grid.cmm-list.cmm-hide-<?= $key ?> [data-col="<?= $key ?>"] { display: none !important; }
-        <?php endforeach ?>
+        #module-update-form:has(.cmm-list) .cmm-menu-list { display: inline; }
+        #module-update-form:has(.cmm-list) .cmm-menu-cards { display: none; }
     }
     [data-bs-theme="dark"] #module-update-form .btn-outline-primary {
         --bs-btn-color: #6ea8fe;
@@ -988,13 +991,18 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
 
     // Cards or list; the choice is kept in the browser
     const VIEW_KEY = 'cmm-view';
-    const COLS_KEY = 'cmm-columns';
+    const COLS_KEY = {list: 'cmm-columns', cards: 'cmm-properties'};
+    const COLS_HIDDEN = {list: <?= json_encode($list_columns_hidden) ?>, cards: <?= json_encode($card_properties_hidden) ?>};
+    const toggles = [...document.querySelectorAll('.cmm-col-toggle')];
+    const currentView = () => isList() ? 'list' : 'cards';
     const widths = {
         picture: '7rem', author: '8rem', description: 'minmax(12rem, 1.5fr)', categories: '8rem',
         current: '7.5rem', latest: '7.5rem', compat: '9.5rem', downloads: '6.5rem', added: '6.5rem',
     };
     const setColumns = () => {
-        const hidden = [...document.querySelectorAll('.cmm-col-toggle')].filter(el => !el.checked).map(el => el.value);
+        const saved = JSON.parse(localStorage.getItem(COLS_KEY[currentView()]) || 'null');
+        const hidden = Array.isArray(saved) ? saved : COLS_HIDDEN[currentView()];
+        toggles.forEach(el => { el.checked = !hidden.includes(el.value); });
         [...grid.classList].filter(c => c.startsWith('cmm-hide-')).forEach(c => grid.classList.remove(c));
         hidden.forEach(key => grid.classList.add('cmm-hide-' + key));
         const cols = [];
@@ -1004,16 +1012,12 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
         cols.push('minmax(9rem, 16rem)');
         grid.style.setProperty('--cmm-cols', cols.join(' '));
     };
-    const savedCols = JSON.parse(localStorage.getItem(COLS_KEY) || 'null');
-    if (Array.isArray(savedCols)) {
-        document.querySelectorAll('.cmm-col-toggle').forEach(el => { el.checked = !savedCols.includes(el.value); });
-    }
-    document.querySelectorAll('.cmm-col-toggle').forEach(el => el.addEventListener('change', () => {
-        localStorage.setItem(COLS_KEY, JSON.stringify([...document.querySelectorAll('.cmm-col-toggle')].filter(c => !c.checked).map(c => c.value)));
+    toggles.forEach(el => el.addEventListener('change', () => {
+        localStorage.setItem(COLS_KEY[currentView()], JSON.stringify(toggles.filter(c => !c.checked).map(c => c.value)));
         setColumns();
         apply();
     }));
-    setColumns();
+    wideScreen.addEventListener('change', setColumns);
     const controls = document.querySelector('.cmm-controls');
     const setHeadTop = () => grid.style.setProperty('--cmm-controls-height', controls.offsetHeight + 'px');
     window.addEventListener('resize', setHeadTop);
@@ -1027,9 +1031,11 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
     document.querySelectorAll('input[name="cmm-view"]').forEach(el => el.addEventListener('change', () => {
         localStorage.setItem(VIEW_KEY, el.value);
         setView(el.value);
+        setColumns();
         apply();
     }));
     setView(localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'cards');
+    setColumns();
 
     const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
     sessionStorage.removeItem(KEY);
