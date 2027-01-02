@@ -137,7 +137,7 @@ class CompatibilityCheckModal implements RequestHandlerInterface
             }
 
             foreach ($groups as $key => $rows) {
-                usort($rows, static fn (array $a, array $b): int => I18N::compare($a['title'], $b['title']));
+                usort($rows, static fn (array $a, array $b): int => CustomModuleManager::compareTexts($a['title'], $b['title']));
                 $groups[$key] = $rows;
             }
         }

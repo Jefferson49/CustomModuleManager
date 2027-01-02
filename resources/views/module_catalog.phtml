@@ -316,7 +316,7 @@ foreach ($cards as $card) {
     }
 }
 $category_label = static fn (string $key): string => $cmm_category_labels[$key] ?? $category_labels[$key] ?? $key;
-uksort($category_counts, static fn (string $a, string $b): int => I18N::compare($category_label($a), $category_label($b)));
+uksort($category_counts, static fn (string $a, string $b): int => CustomModuleManager::compareTexts($category_label($a), $category_label($b)));
 
 // The module information shows what the card shows: picture, author, categories (as filter links), versions, downloads
 foreach ($cards as $i => $card) {

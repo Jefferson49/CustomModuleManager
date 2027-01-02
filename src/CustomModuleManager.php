@@ -1289,6 +1289,23 @@ class CustomModuleManager extends AbstractModule implements
     }
 
     /**
+     * Compare two texts in the order of the current language (webtrees 2.2 and 2.3)
+     *
+     * @param string $first
+     * @param string $second
+     *
+     * @return int
+     */
+    public static function compareTexts(string $first, string $second): int
+    {
+        if (method_exists(I18N::class, 'compare')) {
+            return I18N::compare($first, $second);
+        }
+
+        return (I18N::comparator())($first, $second);
+    }
+
+    /**
      * Compare two module version number strings
      *
      * @param string $module_name
