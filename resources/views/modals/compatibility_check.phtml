@@ -1,0 +1,108 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Jefferson49\Webtrees\Module\CustomModuleManager;
+
+use Fisharebest\Webtrees\I18N;
+use Jefferson49\Webtrees\Internationalization\MoreI18N;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CompatibilityCheckModal;
+
+/**
+ * Compatibility check of the installed modules with a webtrees version (catalog view, webtrees 2.3)
+ *
+ * @var string                                $title
+ * @var string                                $webtrees_version
+ * @var bool                                  $is_version_valid
+ * @var string                                $installed         The installed webtrees version
+ * @var array<string,array<int,array<mixed>>> $groups
+ */
+
+// Suggestions: the installed minor version and the next one
+[$major, $minor] = array_map('intval', array_pad(explode('.', $installed), 2, '0'));
+$suggestions     = array_unique([$major . '.' . $minor, $major . '.' . ($minor + 1), $webtrees_version]);
+
+$group_info = [
+    CompatibilityCheckModal::GROUP_READY        => ['✅', I18N::translate('Ready'), I18N::translate('The installed version is compatible.'), 'success'],
+    CompatibilityCheckModal::GROUP_UPDATE       => ['⬆️', I18N::translate('Update needed'), I18N::translate('A compatible version is available. Update the module before you change the webtrees version.'), 'primary'],
+    CompatibilityCheckModal::GROUP_UNCERTAIN    => ['⚠️', I18N::translate('Uncertain'), I18N::translate('The module is possibly compatible. Test it before you change the webtrees version.'), 'warning'],
+    CompatibilityCheckModal::GROUP_INCOMPATIBLE => ['❌', I18N::translate('Not compatible'), I18N::translate('No compatible version is known. Disable the module or look for a replacement.'), 'danger'],
+    CompatibilityCheckModal::GROUP_UNKNOWN      => ['❔', I18N::translate('No information'), I18N::translate('There is no compatibility information for these modules.'), 'secondary'],
+];
+
+?>
+
+<?= view('modals/header', ['title' => $title]) ?>
+
+<div class="modal-body">
+    <form class="cmm-compat-form d-flex flex-wrap gap-2 align-items-end mb-3" data-url="<?= e(route(CompatibilityCheckModal::class)) ?>">
+        <div>
+            <label class="form-label mb-1" for="cmm-compat-version"><?= I18N::translate('Target webtrees version') ?></label>
+            <input class="form-control" id="cmm-compat-version" name="webtrees_version" list="cmm-compat-versions" value="<?= e($webtrees_version) ?>" style="width: 10rem;" autocomplete="off">
+            <datalist id="cmm-compat-versions">
+                <?php foreach ($suggestions as $suggestion) : ?>
+                    <option value="<?= e($suggestion) ?>"></option>
+                <?php endforeach ?>
+            </datalist>
+        </div>
+        <button type="submit" class="btn btn-primary"><?= I18N::translate('Check') ?></button>
+        <span class="small text-body-secondary ms-auto"><?= I18N::translate('Installed: webtrees %s', e($installed)) ?></span>
+    </form>
+
+    <?php if (!$is_version_valid) : ?>
+        <div class="alert alert-warning mb-0">
+            <?= I18N::translate('Compatibility information is only available for webtrees versions >= %s.', CustomModuleManager::VERSION_WEBTREES_MINIMUM) ?>
+        </div>
+    <?php else : ?>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <?php foreach ($group_info as $key => [$icon, $label, , $color]) : ?>
+                <?php if ($groups[$key] !== []) : ?>
+                    <a href="#cmm-compat-<?= $key ?>" class="badge text-bg-<?= $color ?> text-decoration-none fs-6 fw-normal"><?= $icon ?> <?= count($groups[$key]) ?> <?= e($label) ?></a>
+                <?php endif ?>
+            <?php endforeach ?>
+        </div>
+
+        <?php foreach ($group_info as $key => [$icon, $label, $explanation, $color]) : ?>
+            <?php if ($groups[$key] !== []) : ?>
+                <h3 class="h5 mt-3 mb-1" id="cmm-compat-<?= $key ?>"><?= $icon ?> <?= e($label) ?> <span class="badge text-bg-<?= $color ?>"><?= count($groups[$key]) ?></span></h3>
+                <p class="small text-body-secondary mb-2"><?= e($explanation) ?></p>
+                <table class="table table-sm align-middle mb-3">
+                    <thead>
+                        <tr class="small text-body-secondary">
+                            <th class="fw-normal"><?= I18N::translate('Module') ?></th>
+                            <th class="fw-normal"><?= I18N::translate('Current Version') ?></th>
+                            <?php if ($key === CompatibilityCheckModal::GROUP_UPDATE) : ?>
+                                <th class="fw-normal"><?= I18N::translate('Compatible version') ?></th>
+                            <?php endif ?>
+                            <th class="fw-normal">webtrees <?= e($webtrees_version) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($groups[$key] as $row) : ?>
+                            <tr>
+                                <td>
+                                    <a href="#" data-bs-dismiss="modal" data-cmm-goto="<?= e($row['name']) ?>"><?= e($row['title']) ?></a>
+                                    <?php if (!$row['is_enabled']) : ?>
+                                        <span class="badge text-bg-secondary"><?= MoreI18N::xlate('Disabled') ?></span>
+                                    <?php endif ?>
+                                </td>
+                                <td><?= e($row['current']) ?></td>
+                                <?php if ($key === CompatibilityCheckModal::GROUP_UPDATE) : ?>
+                                    <td>
+                                        <?= e($row['version']) ?>
+                                        <?php if ($row['is_older']) : ?>
+                                            <span class="badge text-bg-warning"><?= I18N::translate('older version') ?></span>
+                                        <?php endif ?>
+                                    </td>
+                                <?php endif ?>
+                                <td class="small"><?= $row['compat']->label() ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                    </tbody>
+                </table>
+            <?php endif ?>
+        <?php endforeach ?>
+    <?php endif ?>
+</div>
+
+<?= view('modals/footer-close') ?>

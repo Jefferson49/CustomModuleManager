@@ -37,6 +37,7 @@ use Fisharebest\Webtrees\FlashMessages;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Validator;
+use Fisharebest\Webtrees\Webtrees;
 use Jefferson49\Webtrees\Helpers\Functions;
 use Jefferson49\Webtrees\Internationalization\MoreI18N;
 use Jefferson49\Webtrees\Module\CustomModuleManager\Configuration\ModuleUpdateServiceConfiguration;
@@ -105,11 +106,16 @@ final class CustomModuleUpdateAction implements RequestHandlerInterface
 
                 if ($enabled_status_included && $new_status !== $old_status) {
 
-                    //ToDo: Check new database schema in webtrees 2.2.6?
-
-                    DB::table('module')
-                        ->where('module_name', '=', $module->name())
-                        ->update(['status' => $new_status ? 'enabled' : 'disabled']);
+                    // webtrees 2.3: DB::table() defines a table schema; queries start with DB::query()
+                    if (version_compare(Webtrees::VERSION, '2.3.0-dev', '>=')) {
+                        DB::query('module')
+                            ->whereEqual('module_name', $module->name())
+                            ->update(['status' => $new_status ? 'enabled' : 'disabled']);
+                    } else {
+                        DB::table('module')
+                            ->where('module_name', '=', $module->name())
+                            ->update(['status' => $new_status ? 'enabled' : 'disabled']);
+                    }
 
                     if ($new_status) {
                         $message = MoreI18N::xlate('The module “%s” has been enabled.', $module->title());

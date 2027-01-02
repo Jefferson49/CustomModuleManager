@@ -1,0 +1,1098 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Jefferson49\Webtrees\Module\CustomModuleManager;
+
+use Fisharebest\Webtrees\I18N;
+use Fisharebest\Webtrees\Registry;
+use Fisharebest\Webtrees\Services\ModuleService;
+use Fisharebest\Webtrees\Session;
+use Fisharebest\Webtrees\View;
+use Fisharebest\Webtrees\Webtrees;
+use Jefferson49\Webtrees\Helpers\ClassName;
+use Jefferson49\Webtrees\Internationalization\MoreI18N;
+use Jefferson49\Webtrees\Module\CustomModuleManager\Configuration\ModuleUpdateServiceConfiguration;
+use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleCompatibility;
+use Jefferson49\Webtrees\Module\CustomModuleManager\Enums\CustomModuleStatus;
+use Jefferson49\Webtrees\Module\CustomModuleManager\Factories\CustomModuleUpdateFactory;
+use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\AbstractModuleUpdate;
+use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\PlatformModuleUpdate;
+use Jefferson49\Webtrees\Module\CustomModuleManager\ModuleUpdates\VestaModuleUpdate;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CompatibilityCheckModal;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleUpdateAction;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\CustomModuleUpdatePage;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ModuleInformationModal;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ModuleUpgradeWizardPage;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\ReleaseNotesModal;
+use Jefferson49\Webtrees\Module\CustomModuleManager\RequestHandlers\VestaInformationModal;
+
+/**
+ * Module updates as a catalog of cards (webtrees 2.3): search, category, status and sort,
+ * without DataTables and jQuery. Filters and the scroll position survive an install or update.
+ *
+ * Uses the same data as module_update.phtml. Extra data from the module list (extra.catalog:
+ * categories, screenshots, stars) is shown when the list contains it.
+ *
+ * @var string                $title
+ * @var CustomModuleManager   $custom_module_manager
+ * @var ModuleService         $module_service
+ * @var iterable              $themes
+ * @var array<string,string>  $module_names
+ * @var bool                  $fetch_latest
+ * @var string                $modules_to_show
+ * @var bool                  $show_column_compatibility
+ * @var bool                  $show_column_select_version
+ * @var bool                  $vesta_confirmed
+ * @var string                $webtrees_version
+ * @var string                $version_selected
+ * @var string                $module_name_selected
+ */
+
+// extra.catalog of the newest entry per module, if the list has it
+$catalog = [];
+try {
+    foreach (ModuleUpdateServiceConfiguration::getCustomModuleList()['packages'] ?? [] as $versions) {
+        $latest = is_array($versions) ? ($versions[array_key_first($versions)] ?? []) : [];
+        $name   = $latest['extra']['custom-module-manager']['module_name'] ?? null;
+        if (is_string($name) && is_array($latest['extra']['catalog'] ?? null)) {
+            $catalog[$name] = $latest['extra']['catalog'];
+        }
+    }
+} catch (\Throwable) {
+    $catalog = [];
+}
+
+$category_labels = [
+    'charts'   => I18N::translate('Charts and diagrams'),
+    'individual' => I18N::translate('Individual page: tabs, sidebar, facts'),
+    'lists'    => I18N::translate('Lists, reports and books'),
+    'places'   => I18N::translate('Places and maps'),
+    'media'    => I18N::translate('Photos and media'),
+    'sources'  => I18N::translate('Sources and research'),
+    'data'     => I18N::translate('Import, export and data quality'),
+    'themes'   => I18N::translate('Themes and look'),
+    'notify'   => I18N::translate('Email and notifications'),
+    'site'     => I18N::translate('Site, menus and pages'),
+    'admin'    => I18N::translate('Administration'),
+    'apps'     => I18N::translate('Apps and connections'),
+    'history'  => I18N::translate('Historic facts'),
+    'language' => I18N::translate('Languages and translations'),
+    'general'  => I18N::translate('General'),
+];
+
+$cmm_category_labels   = [];
+// No preferences in the catalog: versions can always be chosen in the install dialog, and compatibility is
+// shown for the installed webtrees version (other versions: compatibility check)
+$show_column_select_version = true;
+$show_column_compatibility  = true;
+$comp_webtrees_version      = Webtrees::VERSION;
+$webtrees_version           = implode('.', array_slice(explode('.', Webtrees::VERSION), 0, 2));
+$current_language      = Session::get('language', '');
+$cards                 = [];
+
+if ($version_selected !== '') {
+    $module_names = [$module_name_selected => $module_name_selected];
+}
+
+foreach ($module_names as $module_name => $standard_module_name) {
+    $module = $module_service->findByName($module_name, true);
+
+    if ($module === null) {
+        if ($modules_to_show === CustomModuleManager::PREF_SHOW_INSTALLED) {
+            continue;
+        }
+        $module_status = CustomModuleStatus::NOT_INSTALLED;
+    } else {
+        if ($modules_to_show === CustomModuleManager::PREF_SHOW_NOT_INSTALLED) {
+            continue;
+        }
+        $module_status = $module->isEnabled() ? CustomModuleStatus::ENABLED : CustomModuleStatus::DISABLED;
+    }
+
+    $update_service_available = ModuleUpdateServiceConfiguration::getUpdateServiceName($module_name) !== '';
+    $module_update_service    = CustomModuleUpdateFactory::make($module_name);
+
+    if ($update_service_available) {
+        $module_update_service_name = $module_update_service->name();
+        $module_title               = $module_update_service->title($current_language);
+        $default_module_title       = $module_update_service->title();
+        $module_description         = $module_update_service->description($current_language);
+        $default_module_description = $module_update_service->description();
+        $is_theme                   = $module_update_service->moduleIsTheme();
+        $category                   = $module_update_service->getCategory();
+        $date_added                 = $module_update_service->getDateAdded();
+        $current_version            = $module_update_service->customModuleVersion();
+        $documentation_url          = $module_update_service->documentationUrl();
+        if ($version_selected !== '') {
+            $compatiblilty             = $module_update_service->getCompatibilityForVersion($version_selected);
+            $latest_compatible_version = CustomModuleManager::VERSION_NOT_AVAILABLE;
+        } else {
+            $compatible_version_info   = $module_update_service->getCompatibleVersionInfo($fetch_latest);
+            $latest_compatible_version = $compatible_version_info['version'];
+            $compatiblilty             = $compatible_version_info['compatiblilty'];
+        }
+    } else {
+        $module_update_service_name = I18N::translate('Not available');
+        $module_title               = $module->title();
+        $module_description         = $module->description();
+        $default_module_title       = $module_title;
+        $default_module_description = $module_description;
+        $is_theme                   = false;
+        foreach ($themes as $theme) {
+            $is_theme = $is_theme || $theme === $module;
+        }
+        $category                   = $is_theme ? MoreI18N::xlate('Theme') : '';
+        $date_added                 = '';
+        $current_version            = $module->customModuleVersion();
+        $documentation_url          = '';
+        $latest_compatible_version  = $module->customModuleLatestVersion();
+        $compatiblilty              = CustomModuleCompatibility::NOT_COMPATIBLE;
+    }
+
+    $installation_folder      = AbstractModuleUpdate::getInstallationFolderFromModuleName($module_name);
+    $show_default_description = $module_description === '' || $module_description === $default_module_description;
+    if ($module_title === '') {
+        $module_title = $default_module_title;
+    }
+    $module_title_sort = str_replace(["\u{26b6} ", "\u{210d} ", "\u{210d}&\u{210d}wt "], '', $module_title);
+    $short_module_name = substr($module_name, 0, 25) . '_';
+    $ignore_version    = $custom_module_manager->getPreference($short_module_name . CustomModuleManager::PREF_IGNORE_VERSION, '');
+    $target_version    = $version_selected !== '' ? $version_selected : $latest_compatible_version;
+
+    // Compatibility of the current version with the webtrees version chosen in the settings
+    $compatibility_text = '';
+    if ($show_column_compatibility && $update_service_available && $latest_compatible_version !== CustomModuleManager::VERSION_LATEST
+        && version_compare($comp_webtrees_version, CustomModuleManager::VERSION_WEBTREES_MINIMUM) >= 0
+        && !($module === null && $latest_compatible_version === '')) {
+        $general = $module_update_service->getCompatibleVersionInfo(false, $comp_webtrees_version)['compatiblilty'];
+        if ($general->value < CustomModuleCompatibility::POSSIBLY_COMPATIBLE->value) {
+            $compatibility_text = I18N::translate('No compatible version available');
+        } elseif ($module !== null) {
+            $compatibility_text = $module_update_service->getCompatibilityForVersion($current_version, $comp_webtrees_version)->label();
+        }
+    }
+
+    // Best compatibility of the module with that webtrees version: of the installed version or of a version to install
+    $compat_level = CustomModuleCompatibility::NOT_AVAILABLE->value;
+    if ($update_service_available && version_compare($comp_webtrees_version, CustomModuleManager::VERSION_WEBTREES_MINIMUM) >= 0) {
+        $compat_level = ($general ?? $module_update_service->getCompatibleVersionInfo(false, $comp_webtrees_version)['compatiblilty'])->value;
+        if ($module !== null) {
+            $compat_level = max($compat_level, $module_update_service->getCompatibilityForVersion($current_version, $comp_webtrees_version)->value);
+        }
+    }
+    unset($general);
+
+    // The action: install, update or nothing (same rules as the table)
+    $action       = '';
+    $action_label = '';
+    $action_note  = '';
+    if (!$update_service_available) {
+        $action_note = I18N::translate('No update service available');
+    } elseif ($module === null && $latest_compatible_version === '') {
+        $action_note = I18N::translate('No compatible version available');
+    } elseif ($module !== null
+        && !in_array($target_version, [CustomModuleManager::VERSION_NOT_AVAILABLE, ''], true)
+        && $latest_compatible_version !== $ignore_version
+        && ($version_selected !== '' || CustomModuleManager::versionCompare($module_name, $latest_compatible_version, $current_version) > 0)) {
+        $action = CustomModuleManager::ACTION_UPDATE;
+        if ($module_update_service->updateManually()) {
+            $action_note = I18N::translate('Manual updating/merging required');
+        } elseif ($module_update_service_name === VestaModuleUpdate::NAME && $vesta_confirmed) {
+            $action_label = I18N::translate('Update all Vesta modules');
+        } elseif ($latest_compatible_version === CustomModuleManager::VERSION_LATEST) {
+            $action_label = I18N::translate('Update to latest version');
+        } else {
+            $action_label = I18N::translate('Update to version %s', e(CustomModuleManager::normalizeVersion($module_name, $target_version)));
+            if ($compatiblilty !== CustomModuleCompatibility::COMPATIBLE) {
+                $action_label .= ' (' . $compatiblilty->label() . ')';
+            }
+        }
+    } elseif ($module === null && $target_version !== CustomModuleManager::VERSION_NOT_AVAILABLE) {
+        $action = CustomModuleManager::ACTION_INSTALL;
+        if ($module_update_service_name === VestaModuleUpdate::NAME && $vesta_confirmed) {
+            $action_label = I18N::translate('Install all Vesta modules');
+        } elseif ($latest_compatible_version === CustomModuleManager::VERSION_LATEST
+            || ($module_update_service instanceof PlatformModuleUpdate && $module_update_service->noRelease() && $version_selected === '')) {
+            $action_label = I18N::translate('Install latest version');
+        } else {
+            $action_label = I18N::translate('Install version %s', e(CustomModuleManager::normalizeVersion($module_name, $target_version)));
+            if ($compatiblilty !== CustomModuleCompatibility::COMPATIBLE) {
+                $action_label .= ' (' . $compatiblilty->label() . ')';
+            }
+        }
+    }
+
+    if ($action_label !== '') {
+        $action_url = $module_update_service_name === VestaModuleUpdate::NAME && !$vesta_confirmed
+            ? route(VestaInformationModal::class)
+            : route(ModuleUpgradeWizardPage::class, [
+                'module_name'     => $module_name,
+                'current_version' => $current_version,
+                'version'         => $target_version,
+                'action'          => $action,
+            ]);
+    } else {
+        $action_url = '';
+    }
+
+    $release_notes_url = '';
+    // Like the table: also for an ignored version, so that its update can be activated again in the release notes
+    if ($module !== null
+        && !in_array($target_version, [CustomModuleManager::VERSION_NOT_AVAILABLE, CustomModuleManager::VERSION_LATEST, ''], true)
+        && ($version_selected !== '' || CustomModuleManager::versionCompare($module_name, $latest_compatible_version, $current_version) > 0)
+        && $module_update_service instanceof PlatformModuleUpdate && $module_update_service->providesReleasesInRepository()) {
+        $release_notes_url = route(ReleaseNotesModal::class, [
+            'module_name'    => $module_name,
+            'module_title'   => $module_title,
+            'version'        => $target_version,
+            'ignore_version' => $ignore_version,
+        ]);
+    }
+
+    $extra      = $catalog[$module_name] ?? [];
+    $categories = array_values(array_intersect(is_array($extra['categories'] ?? null) ? $extra['categories'] : [], array_keys($category_labels)));
+    if ($categories === []) {
+        $key = $category !== '' ? 'cmm-' . substr(md5($category), 0, 8) : 'general';
+        $cmm_category_labels[$key] = $category;
+        $categories = [$key];
+    }
+
+    $cards[] = [
+        'name'         => $module_name,
+        'title'        => $module_title,
+        'sort'         => mb_strtolower($module_title_sort),
+        'description'  => $show_default_description ? $default_module_description : $module_description,
+        'author'       => $update_service_available ? $module_update_service->getRepositoryOwner() : ($module?->customModuleAuthorName() ?? ''),
+        'folder'       => $installation_folder,
+        'status'       => $module_status,
+        'module'       => $module,
+        'categories'   => $categories,
+        'date_added'   => $date_added,
+        'current'      => $module !== null ? CustomModuleManager::normalizeVersion($module_name, $current_version !== '' ? $current_version : I18N::translate('Not available')) : '',
+        'latest'       => !in_array($latest_compatible_version, [CustomModuleManager::VERSION_NOT_AVAILABLE, CustomModuleManager::VERSION_LATEST, ''], true)
+            ? CustomModuleManager::normalizeVersion($module_name, $latest_compatible_version) : '',
+        'compat'       => $compatibility_text !== '' || $compat_level === CustomModuleCompatibility::NOT_AVAILABLE->value
+            ? $compatibility_text : CustomModuleCompatibility::from($compat_level)->label(),
+        'compat_level' => $compat_level,
+        'current_raw'  => $current_version,
+        'action'       => $action,
+        'action_label' => $action_label,
+        'action_url'   => $action_url,
+        'action_note'  => $action_note,
+        'notes_url'    => $release_notes_url,
+        'is_ignored'   => $release_notes_url !== '' && $target_version === $ignore_version,
+        'is_vesta'     => $module_update_service_name === VestaModuleUpdate::NAME,
+        'screenshot'   => is_string($extra['screenshots'][0] ?? null) ? $extra['screenshots'][0] : '',
+        'stars'        => (int) ($extra['stars'] ?? 0),
+        'downloads'    => $module_update_service instanceof PlatformModuleUpdate ? $module_update_service->getDownloadCount() : -1,
+        'versions'     => $show_column_select_version && $update_service_available && $module_update_service instanceof PlatformModuleUpdate
+            ? $module_update_service->getVersionsWithCompatibility() : [],
+        'info_url'     => route(ModuleInformationModal::class, [
+            'module_name'                => $module_name,
+            'module_update_service_name' => $module_update_service_name,
+            'module_title'               => $module_title,
+            'module_description'         => $module_description,
+            'default_module_description' => $default_module_description,
+            'date_added'                 => $date_added,
+            'show_default_description'   => $show_default_description,
+            'module_status'              => $module_status->value,
+            'is_theme'                   => $is_theme,
+            'category'                   => $category,
+            'current_version'            => $current_version,
+            'installation_folder'        => $installation_folder,
+            'documentation_url'          => $documentation_url,
+            'current_language'           => $current_language,
+        ]),
+    ];
+}
+
+
+// Categories that occur, with counts
+$category_counts = [];
+foreach ($cards as $card) {
+    foreach ($card['categories'] as $key) {
+        $category_counts[$key] = ($category_counts[$key] ?? 0) + 1;
+    }
+}
+$category_label = static fn (string $key): string => $cmm_category_labels[$key] ?? $category_labels[$key] ?? $key;
+uksort($category_counts, static fn (string $a, string $b): int => CustomModuleManager::compareTexts($category_label($a), $category_label($b)));
+
+// The module information shows what the card shows: picture, author, categories (as filter links), versions, downloads
+foreach ($cards as $i => $card) {
+    $cards[$i]['info_url'] .= '&' . http_build_query([
+        'screenshot'     => $card['screenshot'],
+        'author'         => $card['author'],
+        'categories'     => json_encode(array_combine($card['categories'], array_map($category_label, $card['categories']))),
+        'latest_version' => $card['latest'],
+        'compatibility'  => $card['compat'] !== '' ? 'webtrees ' . $webtrees_version . ': ' . $card['compat'] : '',
+        'action_label'   => $card['action_url'] !== '' ? html_entity_decode(strip_tags($card['action_label'])) : '',
+        'is_update'      => $card['action'] === CustomModuleManager::ACTION_UPDATE,
+        'downloads'      => $card['downloads'],
+        'stars'          => $card['stars'],
+    ]);
+}
+
+$count_installed = count(array_filter($cards, static fn (array $c): bool => $c['module'] !== null));
+$count_updates   = count(array_filter($cards, static fn (array $c): bool => $c['action'] === CustomModuleManager::ACTION_UPDATE));
+
+// Columns of the list view and properties of the cards that the user can show or hide (kept in the browser, per view)
+$list_columns = [
+    'picture'     => I18N::translate('Picture'),
+    'author'      => I18N::translate('Author'),
+    'description' => I18N::translate('Description'),
+    'categories'  => I18N::translate('Categories'),
+    'current'     => I18N::translate('Current Version'),
+    'latest'      => I18N::translate('Latest Version'),
+    'compat'      => 'webtrees ' . $webtrees_version,
+    'downloads'   => I18N::translate('Downloads'),
+    'added'       => I18N::translate('Date added'),
+];
+$list_columns_hidden = ['description', 'added'];
+$card_properties_hidden = [];
+// Head of the list view, in the order of the cells in a card; each column can be sorted and filtered
+$head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::translate('Module')] + $list_columns;
+
+?>
+
+<?= view('components/breadcrumbs', ['links' => [
+    route(ClassName::get(ClassName::CONTROL_PANEL)) => MoreI18N::xlate('Control panel'),
+    $custom_module_manager->getConfigLink() => $custom_module_manager->title(),
+    $title
+    ]]) ?>
+
+<h1><?= $title ?></h1>
+
+<?= view(CustomModuleManager::viewsNamespace() . '::deactivated', [
+        'runs_with_webtrees_version' => CustomModuleManager::runsWithInstalledWebtreesVersion(),
+        'php_extension_zip_missing'  => !extension_loaded('zip'),
+]) ?>
+
+<?php if ($custom_module_manager->isLowerThanLatestVersion()) : ?>
+    <div class="alert alert-warning" role="alert"><?= I18N::translate('A new version of "%s" is available. It is recommended to upgrade to the latest version before other custom modules are installed/upgraded.', $custom_module_manager->title()) ?></div>
+<?php endif ?>
+
+<form method="post" id="module-update-form" action="<?= e(route(CustomModuleUpdateAction::class)) ?>">
+    <div class="cmm-controls sticky-top py-2 mb-3 border-bottom bg-body">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <input type="search" id="cmm-q" class="form-control" style="flex: 1 1 16rem; max-width: 28rem;" placeholder="<?= e(MoreI18N::xlate('Search')) ?>" aria-label="<?= e(MoreI18N::xlate('Search')) ?>" autocomplete="off">
+
+            <select id="cmm-cat" class="form-select w-auto" aria-label="<?= e(MoreI18N::xlate('Category')) ?>">
+                <option value=""><?= I18N::translate('All categories') ?> (<?= count($cards) ?>)</option>
+                <?php foreach ($category_counts as $key => $count) : ?>
+                    <option value="<?= e($key) ?>" data-label="<?= e($category_label($key)) ?>"><?= e($category_label($key)) ?> (<?= $count ?>)</option>
+                <?php endforeach ?>
+            </select>
+
+            <div class="btn-group" role="group" aria-label="<?= e(MoreI18N::xlate('Status')) ?>">
+                <input type="radio" class="btn-check" name="cmm-status" id="cmm-status-all" value="" checked>
+                <label class="btn btn-outline-secondary" for="cmm-status-all"><?= MoreI18N::xlate('All') ?></label>
+                <input type="radio" class="btn-check" name="cmm-status" id="cmm-status-installed" value="installed">
+                <label class="btn btn-outline-secondary" for="cmm-status-installed"><?= I18N::translate('Installed') ?> <span class="badge text-bg-secondary"><?= $count_installed ?></span></label>
+                <input type="radio" class="btn-check" name="cmm-status" id="cmm-status-updates" value="updates">
+                <label class="btn btn-outline-secondary" for="cmm-status-updates"><?= I18N::translate('Updates') ?> <span class="badge text-bg-primary"><?= $count_updates ?></span></label>
+                <input type="radio" class="btn-check" name="cmm-status" id="cmm-status-new" value="new">
+                <label class="btn btn-outline-secondary" for="cmm-status-new"><?= I18N::translate('Not installed') ?></label>
+            </div>
+
+            <select id="cmm-sort" class="form-select w-auto" aria-label="<?= e(MoreI18N::xlate('Sort')) ?>">
+                <option value="az"><?= I18N::translate('A–Z') ?></option>
+                <option value="added"><?= I18N::translate('Recently added') ?></option>
+                <option value="downloads"><?= I18N::translate('Most downloaded') ?></option>
+            </select>
+
+            <!-- Small screens always show cards -->
+            <div class="btn-group d-none d-md-inline-flex" role="group" aria-label="<?= e(I18N::translate('View')) ?>">
+                <input type="radio" class="btn-check" name="cmm-view" id="cmm-view-cards" value="cards">
+                <label class="btn btn-outline-secondary" for="cmm-view-cards" title="<?= e(I18N::translate('Cards')) ?>">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+                    <span class="visually-hidden"><?= I18N::translate('Cards') ?></span>
+                </label>
+                <input type="radio" class="btn-check" name="cmm-view" id="cmm-view-list" value="list" checked>
+                <label class="btn btn-outline-secondary" for="cmm-view-list" title="<?= e(I18N::translate('List')) ?>">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="3" rx="1"/><rect x="1" y="7" width="14" height="3" rx="1"/><rect x="1" y="12" width="14" height="3" rx="1"/></svg>
+                    <span class="visually-hidden"><?= I18N::translate('List') ?></span>
+                </label>
+            </div>
+
+            <div class="dropdown cmm-columns-menu">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                    <span class="cmm-menu-list"><?= I18N::translate('Columns') ?></span>
+                    <span class="cmm-menu-cards"><?= I18N::translate('Properties') ?></span>
+                </button>
+                <div class="dropdown-menu p-2">
+                    <?php foreach ($list_columns as $key => $label) : ?>
+                        <div class="form-check">
+                            <input class="form-check-input cmm-col-toggle" type="checkbox" id="cmm-col-<?= $key ?>" value="<?= $key ?>" <?= in_array($key, $card_properties_hidden, true) ? '' : 'checked' ?>>
+                            <label class="form-check-label text-nowrap" for="cmm-col-<?= $key ?>"><?= e($label) ?></label>
+                        </div>
+                    <?php endforeach ?>
+                </div>
+            </div>
+
+            <span class="ms-auto d-flex gap-2">
+                <a href="<?= e(route(CustomModuleUpdatePage::class, ['fetch_latest' => true])) ?>" class="btn btn-outline-primary" data-cmm-remember>
+                    <?= MoreI18N::xlate('check now') ?>
+                </a>
+                <a href="#" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-wt-href="<?= e(route(CompatibilityCheckModal::class)) ?>" class="btn btn-outline-secondary">
+                    <?= I18N::translate('Compatibility check') ?>
+                </a>
+            </span>
+        </div>
+        <div class="small text-body-secondary mt-1">
+            <span id="cmm-count"></span>
+        </div>
+        <div id="cmm-active" class="d-flex flex-wrap gap-1 align-items-center mt-1 d-none" aria-live="polite">
+            <span class="small text-body-secondary me-1"><?= I18N::translate('Active filters:') ?></span>
+            <span id="cmm-active-list" style="display: contents;"></span>
+            <button type="button" class="btn btn-link btn-sm p-0 ms-1" data-cmm-clear="all"><?= I18N::translate('Reset all filters') ?></button>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" id="cmm-grid">
+        <div class="cmm-head small text-body-secondary">
+            <?php foreach ($head_columns as $key => $label) : ?>
+                <div data-col="<?= $key ?>" class="cmm-sort-cell">
+                    <button type="button" class="cmm-sort" data-key="<?= $key ?>"><?= e($label) ?><span class="cmm-sort-arrow" aria-hidden="true"></span></button>
+                </div>
+            <?php endforeach ?>
+            <div class="cmm-actions"></div>
+            <?php foreach ($head_columns as $key => $label) : ?>
+                <div data-col="<?= $key ?>">
+                    <?php if ($key === 'picture') : ?>
+                        <select class="form-select form-select-sm cmm-filter" data-key="picture" aria-label="<?= e(MoreI18N::xlate('Filter') . ': ' . $label) ?>">
+                            <option value=""><?= MoreI18N::xlate('All') ?></option>
+                            <option value="1"><?= I18N::translate('With picture') ?></option>
+                            <option value="0"><?= I18N::translate('Without picture') ?></option>
+                        </select>
+                    <?php elseif ($key === 'compat') : ?>
+                        <select class="form-select form-select-sm cmm-filter" data-key="compat" aria-label="<?= e(MoreI18N::xlate('Filter') . ': ' . $label) ?>">
+                            <option value=""><?= MoreI18N::xlate('All') ?></option>
+                            <option value="<?= CustomModuleCompatibility::COMPATIBLE->value ?>"><?= I18N::translate('Only compatible') ?></option>
+                            <option value="<?= CustomModuleCompatibility::PRESUMABLY_COMPATIBLE->value ?>"><?= I18N::translate('Compatible or presumably compatible') ?></option>
+                            <option value="<?= CustomModuleCompatibility::POSSIBLY_COMPATIBLE->value ?>"><?= I18N::translate('At least possibly compatible') ?></option>
+                            <option value="-<?= CustomModuleCompatibility::NOT_COMPATIBLE->value ?>"><?= CustomModuleCompatibility::NOT_COMPATIBLE->label() ?></option>
+                        </select>
+                    <?php else : ?>
+                        <input type="search" class="form-control form-control-sm cmm-filter" data-key="<?= $key ?>" autocomplete="off"
+                            <?= $key === 'downloads' ? 'inputmode="numeric" placeholder="≥"' : 'placeholder="' . e(MoreI18N::xlate('Filter')) . '"' ?>
+                            aria-label="<?= e(MoreI18N::xlate('Filter') . ': ' . $label) ?>">
+                    <?php endif ?>
+                </div>
+            <?php endforeach ?>
+            <div class="cmm-actions">
+                <button type="button" class="btn btn-sm btn-link p-0 d-none" id="cmm-filter-reset"><?= I18N::translate('Reset filters') ?></button>
+            </div>
+        </div>
+        <?php foreach ($cards as $card) : ?>
+            <?php $installed = $card['module'] !== null ?>
+            <div class="col cmm-card"
+                id="cmm-<?= e($card['name']) ?>"
+                data-module="<?= e($card['name']) ?>"
+                data-sort="<?= e($card['sort']) ?>"
+                data-added="<?= e($card['date_added']) ?>"
+                data-downloads="<?= max(0, $card['downloads']) ?>"
+                data-cats="<?= e(implode(' ', $card['categories'])) ?>"
+                data-installed="<?= $installed ? '1' : '0' ?>"
+                data-update="<?= $card['action'] === CustomModuleManager::ACTION_UPDATE ? '1' : '0' ?>"
+                data-text="<?= e(mb_strtolower($card['title'] . ' ' . strip_tags($card['description']) . ' ' . $card['author'] . ' ' . $card['folder'])) ?>"
+                data-f-picture="<?= $card['screenshot'] !== '' ? '1' : '0' ?>"
+                data-f-module="<?= e($card['sort']) ?>"
+                data-f-author="<?= e(mb_strtolower($card['author'])) ?>"
+                data-f-description="<?= e(mb_strtolower(strip_tags($card['description']))) ?>"
+                data-f-categories="<?= e(mb_strtolower(implode(', ', array_map($category_label, $card['categories'])))) ?>"
+                data-f-current="<?= e(mb_strtolower($card['current'])) ?>"
+                data-f-latest="<?= e(mb_strtolower($card['latest'])) ?>"
+                data-f-compat="<?= $card['compat_level'] ?>"
+                data-f-downloads="<?= $card['downloads'] >= 0 ? $card['downloads'] : '' ?>"
+                data-f-added="<?= e($card['date_added']) ?>">
+                <div class="card h-100 <?= $card['action'] === CustomModuleManager::ACTION_UPDATE ? 'border-primary' : '' ?>">
+                    <?php if ($card['screenshot'] !== '') : ?>
+                        <img src="<?= e($card['screenshot']) ?>" class="card-img-top border-bottom cmm-thumb" data-col="picture" alt="">
+                    <?php else : ?>
+                        <div class="cmm-thumb cmm-no-thumb card-img-top border-bottom bg-body-tertiary text-body-secondary" data-col="picture" aria-hidden="true">
+                            <?= view('icons/module') ?>
+                        </div>
+                    <?php endif ?>
+                    <div class="card-body d-flex flex-column gap-2">
+                        <div class="cmm-main d-flex flex-column gap-2">
+                            <div class="d-flex justify-content-between gap-2 align-items-start" data-col="module">
+                                <h2 class="h5 card-title mb-0">
+                                    <a href="#" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-wt-href="<?= e($card['info_url']) ?>" class="text-decoration-none">
+                                        <?= e($card['title']) ?>
+                                    </a>
+                                </h2>
+                                <?php if ($card['status'] === CustomModuleStatus::ENABLED) : ?>
+                                    <span class="badge text-bg-success cmm-status-badge"><?= MoreI18N::xlate('Enabled') ?></span>
+                                <?php elseif ($card['status'] === CustomModuleStatus::DISABLED) : ?>
+                                    <span class="badge text-bg-secondary cmm-status-badge"><?= MoreI18N::xlate('Disabled') ?></span>
+                                <?php endif ?>
+                            </div>
+                            <div class="small text-body-secondary <?= $card['author'] !== '' ? '' : 'cmm-blank' ?>" data-col="author"><?= e($card['author']) ?></div>
+                            <p class="card-text small mb-0 cmm-desc" data-col="description"><?= e(html_entity_decode(strip_tags($card['description']))) ?></p>
+                        </div>
+                        <!-- Cards: categories, properties and actions always at the bottom; the free space is above them -->
+                        <div class="d-flex flex-wrap gap-1 mt-auto pt-2" data-col="categories">
+                            <?php foreach ($card['categories'] as $key) : ?>
+                                <span class="badge rounded-pill bg-body-secondary text-body border"><?= e($category_label($key)) ?></span>
+                            <?php endforeach ?>
+                        </div>
+                        <dl class="cmm-meta small mb-0">
+                            <div class="row cmm-pair <?= $installed ? '' : 'cmm-blank' ?>" data-col="current">
+                                <dt class="col-5 fw-normal text-body-secondary"><?= I18N::translate('Current Version') ?></dt>
+                                <dd class="col-7 mb-0"><?= e($card['current']) ?></dd>
+                            </div>
+                            <div class="row cmm-pair <?= $card['latest'] !== '' ? '' : 'cmm-blank' ?>" data-col="latest">
+                                <dt class="col-5 fw-normal text-body-secondary"><?= I18N::translate('Latest Version') ?></dt>
+                                <dd class="col-7 mb-0">
+                                    <?php if ($card['notes_url'] !== '') : ?>
+                                        <a href="#" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-wt-href="<?= e($card['notes_url']) ?>"<?php if ($card['is_ignored']) : ?> class="link-secondary text-decoration-line-through" title="<?= e(I18N::translate('activate update for this version')) ?>"<?php endif ?>><?= e($card['latest']) ?></a>
+                                    <?php else : ?>
+                                        <?= e($card['latest']) ?>
+                                    <?php endif ?>
+                                </dd>
+                            </div>
+                            <div class="row cmm-pair <?= $card['compat'] !== '' ? '' : 'cmm-blank' ?>" data-col="compat">
+                                <dt class="col-5 fw-normal text-body-secondary">webtrees <?= e($webtrees_version) ?></dt>
+                                <dd class="col-7 mb-0"><?= e($card['compat']) ?></dd>
+                            </div>
+                            <div class="row cmm-pair <?= $card['downloads'] > 0 || $card['stars'] > 0 ? '' : 'cmm-blank' ?>" data-col="downloads">
+                                <dt class="col-5 fw-normal text-body-secondary"><?= I18N::translate('Downloads') ?></dt>
+                                <dd class="col-7 mb-0">
+                                    <?= $card['downloads'] > 0 ? I18N::number($card['downloads']) : '–' ?>
+                                    <?php if ($card['stars'] > 0) : ?>
+                                        <span class="ms-2" title="GitHub stars">★ <?= I18N::number($card['stars']) ?></span>
+                                    <?php endif ?>
+                                </dd>
+                            </div>
+                            <div class="row cmm-pair <?= $card['date_added'] !== '' ? '' : 'cmm-blank' ?>" data-col="added">
+                                <dt class="col-5 fw-normal text-body-secondary"><?= I18N::translate('Date added') ?></dt>
+                                <dd class="col-7 mb-0"><?= e($card['date_added']) ?></dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="card-footer cmm-actions d-flex flex-wrap gap-2 align-items-center">
+                        <?php if ($card['action_url'] !== '') : ?>
+                            <a href="#" class="cmm-action d-none" tabindex="-1" aria-hidden="true" data-cmm-label="<?= e(html_entity_decode(strip_tags($card['action_label']))) ?>"
+                                data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-wt-href="<?= e($card['action_url']) ?>" data-cmm-remember></a>
+                        <?php endif ?>
+                        <?php if ($card['action_url'] !== '' || $card['versions'] !== []) : ?>
+                            <button type="button" class="btn btn-sm btn-<?= $card['action'] === CustomModuleManager::ACTION_UPDATE ? 'primary' : 'outline-primary' ?>"
+                                data-bs-toggle="modal" data-bs-target="#cmm-install-modal" data-cmm-install-of="<?= e($card['name']) ?>">
+                                <?php if ($card['action'] === CustomModuleManager::ACTION_UPDATE) : ?>
+                                    <?= I18N::translate('Update') ?>…
+                                <?php elseif ($card['action_url'] !== '' && !$installed) : ?>
+                                    <?= I18N::translate('Install') ?>…
+                                <?php else : ?>
+                                    <?= I18N::translate('Select Version') ?>…
+                                <?php endif ?>
+                            </button>
+                        <?php endif ?>
+                        <?php if ($card['action_url'] === '' && $card['action_note'] !== '') : ?>
+                            <span class="small text-body-secondary cmm-action-note"><?= e($card['action_note']) ?></span>
+                        <?php endif ?>
+                        <?php if ($card['versions'] !== []) : ?>
+                            <template class="cmm-versions">
+                                <?php foreach ($card['versions'] as $value => $label) : ?>
+                                    <option value="<?= e((string) $value) ?>" data-url="<?= e($card['is_vesta'] && !$vesta_confirmed ? route(VestaInformationModal::class) : route(ModuleUpgradeWizardPage::class, [
+                                        'module_name'     => $card['name'],
+                                        'current_version' => $card['current_raw'],
+                                        'version'         => (string) $value,
+                                        'action'          => $installed ? CustomModuleManager::ACTION_UPDATE : CustomModuleManager::ACTION_INSTALL,
+                                    ])) ?>"><?= e((string) $label) ?></option>
+                                <?php endforeach ?>
+                            </template>
+                        <?php endif ?>
+
+                        <?php if ($installed) : ?>
+                            <span class="ms-auto d-flex gap-2 align-items-center">
+                                <input type="hidden" name="<?= CustomModuleManager::ENABLED_STATUS_INCLUDED . e($card['name']) ?>" value="1">
+                                <span class="form-check form-switch mb-0">
+                                    <input class="form-check-input cmm-enable" type="checkbox" role="switch" data-module="<?= e($card['name']) ?>" name="status-<?= e($card['name']) ?>" id="status-<?= e($card['name']) ?>" <?= $card['status'] === CustomModuleStatus::ENABLED ? 'checked' : '' ?>>
+                                    <label class="form-check-label small" for="status-<?= e($card['name']) ?>"><?= MoreI18N::xlate('Enabled') ?></label>
+                                </span>
+                                <a href="#" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-cmm-remember
+                                    data-wt-href="<?= e($card['is_vesta'] && !$vesta_confirmed ? route(VestaInformationModal::class) : route(ModuleUpgradeWizardPage::class, ['module_name' => $card['name'], 'action' => CustomModuleManager::ACTION_DELETE])) ?>"
+                                    class="btn btn-sm btn-outline-danger" title="<?= e($card['is_vesta'] && $vesta_confirmed ? I18N::translate('Delete all Vesta modules') : I18N::translate('Delete module')) ?>">
+                                    <?= view('icons/delete') ?>
+                                    <span class="visually-hidden"><?= I18N::translate('Delete module') ?></span>
+                                </a>
+                            </span>
+                        <?php endif ?>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach ?>
+    </div>
+
+    <p id="cmm-empty" class="text-center text-body-secondary p-5 border rounded mt-3 d-none"><?= I18N::translate('No modules match the filter.') ?></p>
+
+    <?php if ($version_selected !== '') : ?>
+        <p class="mt-3"><a href="<?= e(route(CustomModuleUpdatePage::class)) ?>" class="btn btn-secondary"><?= MoreI18N::xlate('Reset') ?></a></p>
+    <?php endif ?>
+
+    <?= csrf_field() ?>
+</form>
+
+<?php View::push('styles') ?>
+<style>
+    .cmm-controls { z-index: 2; }
+    .cmm-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+    .cmm-card:target .card, .cmm-card.cmm-last .card { box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .35); }
+    .cmm-thumb { aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+    .cmm-no-thumb { display: flex; align-items: center; justify-content: center; font-size: 2.5rem; opacity: .6; }
+    /* webtrees 2.3 shows .card as a block; as a column the bottom part of every card lines up */
+    .cmm-card > .card { display: flex; flex-direction: column; }
+
+    .cmm-blank, .cmm-head, .cmm-menu-list { display: none; }
+    <?php foreach (array_keys($list_columns) as $key) : ?>
+    #cmm-grid.cmm-hide-<?= $key ?> [data-col="<?= $key ?>"] { display: none !important; }
+    <?php endforeach ?>
+    .cmm-sort { all: unset; cursor: pointer; font-weight: 600; display: inline-flex; gap: .25rem; align-items: baseline; }
+    .cmm-sort:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+    .cmm-sort-arrow::after { content: "\2195"; opacity: .35; }
+    [aria-sort="ascending"] .cmm-sort-arrow::after { content: "\25B2"; opacity: 1; }
+    [aria-sort="descending"] .cmm-sort-arrow::after { content: "\25BC"; opacity: 1; }
+
+    /* List view: one row per module, columns can be shown or hidden */
+    @media (min-width: 768px) {
+        #cmm-grid.cmm-list { --bs-gutter-y: 0; display: block; margin: 0; }
+        #cmm-grid.cmm-list > * { width: 100%; padding: 0; margin: 0; }
+        #cmm-grid.cmm-list .cmm-head,
+        #cmm-grid.cmm-list .card { display: grid; grid-template-columns: var(--cmm-cols); column-gap: .75rem; row-gap: .35rem; align-items: center; padding: .5rem .75rem; }
+        #cmm-grid.cmm-list .cmm-head > * { min-width: 0; }
+        #cmm-grid.cmm-list .cmm-blank { display: block; }
+        #cmm-grid.cmm-list .cmm-head { position: sticky; top: var(--cmm-controls-height, 0); z-index: 1; background: var(--bs-body-bg); border-bottom: 1px solid var(--bs-border-color); }
+        #cmm-grid.cmm-list .card { border-width: 0 0 1px; border-radius: 0; height: auto !important; }
+        #cmm-grid.cmm-list .card.border-primary { box-shadow: inset 3px 0 0 var(--bs-primary); border-color: var(--bs-border-color) !important; }
+        #cmm-grid.cmm-list .card-body, #cmm-grid.cmm-list .cmm-meta { display: contents !important; }
+        #cmm-grid.cmm-list .cmm-main { display: contents !important; }
+        #cmm-grid.cmm-list .card > *, #cmm-grid.cmm-list .card-body > *, #cmm-grid.cmm-list .cmm-main > * { min-width: 0; }
+        #cmm-grid.cmm-list [data-col="categories"] { margin-top: 0 !important; padding-top: 0 !important; }
+        #cmm-grid.cmm-list .cmm-thumb.cmm-no-thumb { display: flex; font-size: 1.5rem; }
+        #cmm-grid.cmm-list .card-footer .form-switch .form-check-label { display: none; }
+        #cmm-grid.cmm-list .card-footer { flex-wrap: nowrap !important; justify-content: flex-end; }
+        #cmm-grid.cmm-list .card-footer .ms-auto { margin-left: 0 !important; }
+        #cmm-grid.cmm-list .card-title { font-size: 1rem; }
+        #cmm-grid.cmm-list .cmm-desc { -webkit-line-clamp: 2; }
+        #cmm-grid.cmm-list .cmm-thumb { display: block; width: 100%; border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius-sm); }
+        #cmm-grid.cmm-list .cmm-pair { display: block; margin: 0; }
+        #cmm-grid.cmm-list .cmm-pair > * { width: auto; padding: 0; }
+        #cmm-grid.cmm-list .cmm-pair dt { display: none; }
+        #cmm-grid.cmm-list .cmm-pair.cmm-blank dd { visibility: hidden; }
+        #cmm-grid.cmm-list .card-footer { background: none; border: 0; padding: 0; }
+        #cmm-grid.cmm-list .card-footer .btn { font-size: .8rem; }
+        #module-update-form:has(.cmm-list) .cmm-menu-list { display: inline; }
+        #module-update-form:has(.cmm-list) .cmm-menu-cards { display: none; }
+    }
+    [data-bs-theme="dark"] #module-update-form .btn-outline-primary {
+        --bs-btn-color: #6ea8fe;
+        --bs-btn-border-color: #6ea8fe;
+        --bs-btn-bg: rgba(110, 168, 254, .12);
+    }
+</style>
+<?php View::endpush() ?>
+
+<?php View::push('javascript') ?>
+<script>
+(() => {
+    const KEY = 'cmm-catalog';
+    const grid = document.getElementById('cmm-grid');
+    const cards = Array.from(grid.querySelectorAll('.cmm-card'));
+    const q = document.getElementById('cmm-q');
+    const cat = document.getElementById('cmm-cat');
+    const sort = document.getElementById('cmm-sort');
+    const count = document.getElementById('cmm-count');
+    const empty = document.getElementById('cmm-empty');
+    const status = () => document.querySelector('input[name="cmm-status"]:checked').value;
+    const filters = [...document.querySelectorAll('.cmm-filter')];
+    const sortButtons = [...document.querySelectorAll('.cmm-sort')];
+    const resetFilters = document.getElementById('cmm-filter-reset');
+    const NUMERIC = ['picture', 'downloads', 'compat'];
+    // Sorting by a column of the list: key and direction (1 ascending, -1 descending)
+    let colSort = {key: '', dir: 1};
+
+    // The list needs a wide screen; below it the cards are shown, with their filters and sorting
+    const wideScreen = window.matchMedia('(min-width: 768px)');
+    const isList = () => grid.classList.contains('cmm-list') && wideScreen.matches;
+    wideScreen.addEventListener('change', () => apply());
+    const isColumnShown = (key) => !grid.classList.contains('cmm-hide-' + key);
+    const value = (card, key) => card.getAttribute('data-f-' + key) || '';
+    const byTitle = (a, b) => a.dataset.sort.localeCompare(b.dataset.sort);
+
+    // Filter of one column: "contains" for text, "at least" for downloads, exact for picture
+    const matches = (card, key, wanted) => {
+        const have = value(card, key);
+        if (key === 'picture') return have === wanted;
+        // Compatibility: at least this level, or "-1" for exactly not compatible
+        if (key === 'compat') return wanted.startsWith('-') ? have === wanted.slice(1) : (+have) >= (+wanted);
+        if (key === 'downloads') return !/^\d+$/.test(wanted) || (+have) >= (+wanted);
+        return wanted.split(/\s+/).every(w => have.includes(w));
+    };
+
+    // Active filters as chips, each can be removed; the same filters as in the controls and column heads
+    const activeBox = document.getElementById('cmm-active');
+    const activeList = document.getElementById('cmm-active-list');
+    const chip = (label, clear) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-sm btn-outline-secondary py-0';
+        button.dataset.cmmClear = clear;
+        button.textContent = label + ' ✕';
+        button.title = <?= json_encode(MoreI18N::xlate('Reset')) ?>;
+        return button;
+    };
+    const showActiveFilters = (active) => {
+        const chips = [];
+        if (q.value.trim() !== '') chips.push(chip('„' + q.value.trim() + '“', 'q'));
+        if (cat.value !== '') chips.push(chip(cat.selectedOptions[0].dataset.label, 'cat'));
+        const statusRadio = document.querySelector('input[name="cmm-status"]:checked');
+        if (statusRadio.value !== '') chips.push(chip(document.querySelector('label[for="' + statusRadio.id + '"]').firstChild.textContent.trim(), 'status'));
+        active.forEach(([key]) => {
+            const f = filters.find(el => el.dataset.key === key);
+            const head = sortButtons.find(btn => btn.dataset.key === key).textContent.trim();
+            chips.push(chip(head + ': ' + (f.tagName === 'SELECT' ? f.selectedOptions[0].textContent.trim() : f.value.trim()), 'col:' + key));
+        });
+        activeList.replaceChildren(...chips);
+        activeBox.classList.toggle('d-none', chips.length === 0);
+        // The sticky list head sits below the controls, which grow with the chips
+        grid.style.setProperty('--cmm-controls-height', document.querySelector('.cmm-controls').offsetHeight + 'px');
+    };
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-cmm-clear]');
+        if (!button) return;
+        const what = button.dataset.cmmClear;
+        if (what === 'q' || what === 'all') q.value = '';
+        if (what === 'cat' || what === 'all') cat.value = '';
+        if (what === 'status' || what === 'all') document.getElementById('cmm-status-all').checked = true;
+        filters.forEach(f => { if (what === 'all' || what === 'col:' + f.dataset.key) f.value = ''; });
+        apply();
+    });
+
+    const apply = () => {
+        const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        const active = isList()
+            ? filters.filter(f => f.value.trim() !== '' && isColumnShown(f.dataset.key)).map(f => [f.dataset.key, f.value.trim().toLowerCase()])
+            : [];
+        let shown = 0;
+        for (const card of cards) {
+            const d = card.dataset;
+            const visible = words.every(w => d.text.includes(w))
+                && (cat.value === '' || d.cats.split(' ').includes(cat.value))
+                && (status() === '' || (status() === 'installed' && d.installed === '1') || (status() === 'updates' && d.update === '1') || (status() === 'new' && d.installed === '0'))
+                && active.every(([key, wanted]) => matches(card, key, wanted));
+            card.classList.toggle('d-none', !visible);
+            shown += visible ? 1 : 0;
+        }
+        let order;
+        if (isList() && colSort.key !== '') {
+            // Empty values always last
+            order = (a, b) => {
+                const x = value(a, colSort.key);
+                const y = value(b, colSort.key);
+                if (x === '' || y === '') return (x === '') - (y === '') || byTitle(a, b);
+                const diff = NUMERIC.includes(colSort.key) ? (+x) - (+y) : x.localeCompare(y, undefined, {numeric: true});
+                return diff * colSort.dir || byTitle(a, b);
+            };
+        } else {
+            const by = {
+                az: byTitle,
+                added: (a, b) => (b.dataset.added || '').localeCompare(a.dataset.added || '') || byTitle(a, b),
+                downloads: (a, b) => (+b.dataset.downloads) - (+a.dataset.downloads) || byTitle(a, b),
+            }[sort.value];
+            // Modules with an update first
+            order = (a, b) => (+b.dataset.update) - (+a.dataset.update) || by(a, b);
+        }
+        cards.slice().sort(order).forEach(card => grid.appendChild(card));
+        sortButtons.forEach(btn => {
+            const cell = btn.parentElement;
+            if (btn.dataset.key === colSort.key) {
+                cell.setAttribute('aria-sort', colSort.dir === 1 ? 'ascending' : 'descending');
+            } else {
+                cell.removeAttribute('aria-sort');
+            }
+        });
+        resetFilters.classList.toggle('d-none', active.length === 0);
+        showActiveFilters(active);
+        count.textContent = shown + ' / ' + cards.length;
+        empty.classList.toggle('d-none', shown > 0);
+    };
+
+    sortButtons.forEach(btn => btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        // First click: A–Z, or most/newest first for numbers and dates
+        colSort = colSort.key === key ? {key, dir: -colSort.dir} : {key, dir: ['downloads', 'added', 'picture', 'compat'].includes(key) ? -1 : 1};
+        apply();
+    }));
+    filters.forEach(f => f.addEventListener('input', apply));
+    resetFilters.addEventListener('click', () => {
+        filters.forEach(f => { f.value = ''; });
+        apply();
+    });
+    // Enter in a filter field must not submit the form
+    [q, ...filters].forEach(el => el.addEventListener('keydown', event => {
+        if (event.key === 'Enter') event.preventDefault();
+    }));
+
+    // Category link in the module information: show all modules of this category
+    document.addEventListener('click', event => {
+        const link = event.target.closest('[data-cmm-category]');
+        if (!link) return;
+        event.preventDefault();
+        const options = [...cat.options];
+        let option = options.find(o => o.value === link.dataset.cmmCategoryKey)
+            || options.find(o => o.dataset.label === link.dataset.cmmCategory);
+        if (!option) {
+            const keys = document.getElementById('cmm-' + link.dataset.cmmModule)?.dataset.cats.split(' ') ?? [];
+            option = options.find(o => keys.includes(o.value));
+        }
+        if (!option) return;
+        cat.value = option.value;
+        q.value = '';
+        document.getElementById('cmm-status-all').checked = true;
+        filters.forEach(f => { f.value = ''; });
+        apply();
+        window.scrollTo(0, 0);
+    });
+
+    // Install/update button in the module information: close it, then start the action of the card
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-cmm-action-of]');
+        if (!button) return;
+        const action = document.getElementById('cmm-' + button.dataset.cmmActionOf)?.querySelector('.cmm-action');
+        if (!action) return;
+        document.getElementById('wt-ajax-modal').addEventListener('hidden.bs.modal', () => action.click(), {once: true});
+    });
+
+    // Compatibility check: check again for another webtrees version, in the same dialog
+    document.addEventListener('submit', event => {
+        const form = event.target.closest('.cmm-compat-form');
+        if (!form) return;
+        event.preventDefault();
+        const url = new URL(form.dataset.url, location.href);
+        url.searchParams.set('webtrees_version', form.elements.webtrees_version.value.trim());
+        const content = form.closest('.modal-content');
+        form.querySelector('button[type="submit"]').disabled = true;
+        fetch(url, {credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}})
+            .then(response => response.text())
+            .then(html => { content.innerHTML = html; });
+    });
+
+    // Module in the compatibility check: close it and show the module in the list
+    document.addEventListener('click', event => {
+        const link = event.target.closest('[data-cmm-goto]');
+        if (!link) return;
+        event.preventDefault();
+        const card = document.getElementById('cmm-' + link.dataset.cmmGoto);
+        if (!card) return;
+        document.getElementById('wt-ajax-modal').addEventListener('hidden.bs.modal', () => {
+            if (card.classList.contains('d-none')) {
+                q.value = '';
+                cat.value = '';
+                document.getElementById('cmm-status-all').checked = true;
+                filters.forEach(f => { f.value = ''; });
+                apply();
+            }
+            cards.forEach(c => c.classList.remove('cmm-last'));
+            card.classList.add('cmm-last');
+            // After Bootstrap has put the focus back on the button that opened the dialog
+            setTimeout(() => card.scrollIntoView({block: 'center'}), 50);
+        }, {once: true});
+    });
+
+    // Install dialog: fill it from the card
+    const installModal = document.getElementById('cmm-install-modal');
+    const installStart = document.getElementById('cmm-install-start');
+    let installCard = null;
+    installModal.addEventListener('show.bs.modal', event => {
+        installCard = document.getElementById('cmm-' + event.relatedTarget?.dataset.cmmInstallOf);
+        if (!installCard) return;
+        const show = (selector, isShown) => installModal.querySelector(selector).classList.toggle('d-none', !isShown);
+        const text = (selector, value) => { installModal.querySelector(selector).textContent = value; show(selector, value !== ''); };
+        const cellText = (key) => installCard.querySelector('[data-col="' + key + '"]:not(.cmm-blank) dd')?.textContent.trim() ?? '';
+        const img = installCard.querySelector('img.cmm-thumb');
+        installModal.querySelector('.cmm-install-img').src = img ? img.src : '';
+        show('.cmm-install-img', img !== null);
+        text('#cmm-install-title', installCard.querySelector('.card-title').textContent.trim());
+        text('.cmm-install-author', installCard.querySelector('[data-col="author"]').textContent.trim());
+        installModal.querySelector('.cmm-install-desc').innerHTML = installCard.querySelector('.cmm-desc').innerHTML;
+        const current = cellText('current');
+        const latest = cellText('latest');
+        text('.cmm-install-versions', [
+            current !== '' ? <?= json_encode(I18N::translate('Current Version')) ?> + ': ' + current : '',
+            latest !== '' ? <?= json_encode(I18N::translate('Latest Version')) ?> + ': ' + latest : '',
+        ].filter(Boolean).join(' · '));
+        const action = installCard.querySelector('.cmm-action');
+        installModal.querySelector('[data-cmm-install="latest"]').textContent = action ? action.dataset.cmmLabel : '';
+        show('.cmm-install-latest', action !== null);
+        text('.cmm-install-note', installCard.querySelector('.cmm-action-note')?.textContent.trim() ?? '');
+        const versions = installCard.querySelector('template.cmm-versions');
+        installModal.querySelector('#cmm-install-version').replaceChildren(...(versions ? versions.content.cloneNode(true).children : []));
+        show('.cmm-install-other', versions !== null);
+    });
+    installModal.addEventListener('click', event => {
+        const button = event.target.closest('[data-cmm-install]');
+        if (!button || !installCard) return;
+        const url = button.dataset.cmmInstall === 'latest'
+            ? installCard.querySelector('.cmm-action')?.dataset.wtHref
+            : installModal.querySelector('#cmm-install-version').selectedOptions[0]?.dataset.url;
+        if (!url) return;
+        const module = installCard.dataset.module;
+        installModal.addEventListener('hidden.bs.modal', () => {
+            remember(module);
+            installStart.dataset.wtHref = url;
+            installStart.click();
+        }, {once: true});
+    });
+
+    // Enable or disable a module at once, without saving the form
+    const enabledText = <?= json_encode(MoreI18N::xlate('Enabled')) ?>;
+    const disabledText = <?= json_encode(MoreI18N::xlate('Disabled')) ?>;
+    const form = document.getElementById('module-update-form');
+    document.addEventListener('change', event => {
+        const toggle = event.target.closest('.cmm-enable');
+        if (!toggle) return;
+        const module = toggle.dataset.module;
+        const body = new FormData();
+        body.append('_csrf', form.querySelector('input[name="_csrf"]').value);
+        body.append(<?= json_encode(CustomModuleManager::ENABLED_STATUS_INCLUDED) ?> + module, '1');
+        if (toggle.checked) body.append('status-' + module, 'on');
+        toggle.disabled = true;
+        fetch(form.action, {method: 'POST', body, credentials: 'same-origin'})
+            .then(response => {
+                if (!response.ok) throw new Error(response.statusText);
+                const badge = document.getElementById('cmm-' + module)?.querySelector('.cmm-status-badge');
+                if (badge) {
+                    badge.textContent = toggle.checked ? enabledText : disabledText;
+                    badge.classList.toggle('text-bg-success', toggle.checked);
+                    badge.classList.toggle('text-bg-secondary', !toggle.checked);
+                }
+            })
+            .catch(() => { toggle.checked = !toggle.checked; })
+            .finally(() => { toggle.disabled = false; });
+    });
+
+    // Filters and position survive the reload after an install, update, delete or save (webtrees issue: too much scrolling).
+    const remember = (module) => sessionStorage.setItem(KEY, JSON.stringify({
+        q: q.value, cat: cat.value, status: status(), sort: sort.value, scroll: window.scrollY, module: module || '',
+        colSort, filters: Object.fromEntries(filters.map(f => [f.dataset.key, f.value])),
+    }));
+
+    document.addEventListener('click', event => {
+        const link = event.target.closest('[data-cmm-remember]');
+        if (link) {
+            remember(link.closest('.cmm-card')?.dataset.module);
+        }
+    });
+    document.getElementById('module-update-form').addEventListener('submit', () => remember(''));
+    [q, cat].forEach(el => el.addEventListener('input', apply));
+    sort.addEventListener('input', () => { colSort = {key: '', dir: 1}; apply(); });
+    document.querySelectorAll('input[name="cmm-status"]').forEach(el => el.addEventListener('change', apply));
+
+    // Cards or list; the choice is kept in the browser
+    const VIEW_KEY = 'cmm-view';
+    const COLS_KEY = {list: 'cmm-columns', cards: 'cmm-properties'};
+    const COLS_HIDDEN = {list: <?= json_encode($list_columns_hidden) ?>, cards: <?= json_encode($card_properties_hidden) ?>};
+    const toggles = [...document.querySelectorAll('.cmm-col-toggle')];
+    const currentView = () => isList() ? 'list' : 'cards';
+    const widths = {
+        picture: '7rem', author: '8rem', description: 'minmax(12rem, 1.5fr)', categories: '8rem',
+        current: '7.5rem', latest: '7.5rem', compat: '9.5rem', downloads: '6.5rem', added: '6.5rem',
+    };
+    const setColumns = () => {
+        const saved = JSON.parse(localStorage.getItem(COLS_KEY[currentView()]) || 'null');
+        const hidden = Array.isArray(saved) ? saved : COLS_HIDDEN[currentView()];
+        toggles.forEach(el => { el.checked = !hidden.includes(el.value); });
+        [...grid.classList].filter(c => c.startsWith('cmm-hide-')).forEach(c => grid.classList.remove(c));
+        hidden.forEach(key => grid.classList.add('cmm-hide-' + key));
+        const cols = [];
+        if (!hidden.includes('picture')) cols.push(widths.picture);
+        cols.push('minmax(10rem, 1fr)');
+        ['author', 'description', 'categories', 'current', 'latest', 'compat', 'downloads', 'added'].forEach(key => { if (!hidden.includes(key)) cols.push(widths[key]); });
+        cols.push('minmax(9rem, 16rem)');
+        grid.style.setProperty('--cmm-cols', cols.join(' '));
+    };
+    toggles.forEach(el => el.addEventListener('change', () => {
+        localStorage.setItem(COLS_KEY[currentView()], JSON.stringify(toggles.filter(c => !c.checked).map(c => c.value)));
+        setColumns();
+        apply();
+    }));
+    wideScreen.addEventListener('change', setColumns);
+    const controls = document.querySelector('.cmm-controls');
+    const setHeadTop = () => grid.style.setProperty('--cmm-controls-height', controls.offsetHeight + 'px');
+    window.addEventListener('resize', setHeadTop);
+    setHeadTop();
+
+    const setView = (view) => {
+        grid.classList.toggle('cmm-list', view === 'list');
+        const radio = document.getElementById('cmm-view-' + view);
+        if (radio) radio.checked = true;
+    };
+    document.querySelectorAll('input[name="cmm-view"]').forEach(el => el.addEventListener('change', () => {
+        localStorage.setItem(VIEW_KEY, el.value);
+        setView(el.value);
+        setColumns();
+        apply();
+    }));
+    setView(localStorage.getItem(VIEW_KEY) === 'cards' ? 'cards' : 'list');
+    setColumns();
+
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    sessionStorage.removeItem(KEY);
+    if (saved) {
+        q.value = saved.q || '';
+        if ([...cat.options].some(o => o.value === saved.cat)) cat.value = saved.cat;
+        const radio = document.querySelector('input[name="cmm-status"][value="' + (saved.status || '') + '"]');
+        if (radio) radio.checked = true;
+        if ([...sort.options].some(o => o.value === saved.sort)) sort.value = saved.sort;
+        if (saved.colSort && sortButtons.some(b => b.dataset.key === saved.colSort.key)) colSort = saved.colSort;
+        filters.forEach(f => { f.value = saved.filters?.[f.dataset.key] ?? ''; });
+    }
+    apply();
+    if (saved) {
+        const last = saved.module ? document.getElementById('cmm-' + saved.module) : null;
+        if (last && !last.classList.contains('d-none')) {
+            last.classList.add('cmm-last');
+            last.scrollIntoView({block: 'center'});
+        } else {
+            window.scrollTo(0, saved.scroll || 0);
+        }
+    }
+})();
+</script>
+<?php View::endpush() ?>
+
+<!-- Install or update: the newest suitable version, or another version -->
+<div class="modal fade" id="cmm-install-modal" tabindex="-1" aria-labelledby="cmm-install-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h4" id="cmm-install-title"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= e(MoreI18N::xlate('close')) ?>"></button>
+            </div>
+            <div class="modal-body">
+                <img class="cmm-install-img img-fluid w-100 rounded border mb-3" style="max-height: 40vh; object-fit: contain;" alt="">
+                <p class="cmm-install-author small text-body-secondary mb-1"></p>
+                <p class="cmm-install-desc"></p>
+                <p class="cmm-install-versions small mb-3"></p>
+                <div class="cmm-install-latest mb-3">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-cmm-install="latest"></button>
+                </div>
+                <p class="cmm-install-note small text-body-secondary"></p>
+                <div class="cmm-install-other">
+                    <label class="form-label" for="cmm-install-version"><?= I18N::translate('Other version') ?></label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <select class="form-select w-auto" id="cmm-install-version"></select>
+                        <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal" data-cmm-install="selected"><?= I18N::translate('Install selected version') ?></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= MoreI18N::xlate('close') ?></button>
+            </div>
+        </div>
+    </div>
+</div>
+<a href="#" id="cmm-install-start" class="d-none" tabindex="-1" aria-hidden="true" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal"></a>
+
+<?= view('modals/ajax') ?>

@@ -72,6 +72,17 @@ class ModuleInformationModal implements RequestHandlerInterface
         $installation_folder        = Validator::queryParams($request)->string('installation_folder', '');
         $documentation_url          = Validator::queryParams($request)->string('documentation_url', '');
         $current_language           = Validator::queryParams($request)->string('current_language', '');
+        // Sent by the catalog view (webtrees 2.3)
+        $date_added                 = Validator::queryParams($request)->string('date_added', '');
+        $screenshot                 = Validator::queryParams($request)->string('screenshot', '');
+        $author                     = Validator::queryParams($request)->string('author', '');
+        $categories                 = json_decode(Validator::queryParams($request)->string('categories', '[]'), true);
+        $latest_version             = Validator::queryParams($request)->string('latest_version', '');
+        $compatibility              = Validator::queryParams($request)->string('compatibility', '');
+        $downloads                  = Validator::queryParams($request)->integer('downloads', -1);
+        $stars                      = Validator::queryParams($request)->integer('stars', 0);
+        $action_label               = Validator::queryParams($request)->string('action_label', '');
+        $is_update                  = Validator::queryParams($request)->boolean('is_update', false);
 
         $module_service = new ModuleService;
         $module = $module_service->findByName($module_name, true);
@@ -104,6 +115,16 @@ class ModuleInformationModal implements RequestHandlerInterface
                 'installation_folder'        => $installation_folder,
                 'documentation_url'          => $documentation_url,
                 'current_language'           => $current_language,
+                'date_added'                 => $date_added,
+                'screenshot'                 => preg_match('/^(https?:\/\/|\/|index\.php)/', $screenshot) === 1 ? $screenshot : '',
+                'author'                     => $author,
+                'categories'                 => is_array($categories) ? array_filter($categories, 'is_string') : [],
+                'latest_version'             => $latest_version,
+                'compatibility'              => $compatibility,
+                'downloads'                  => $downloads,
+                'stars'                      => $stars,
+                'action_label'               => $action_label,
+                'is_update'                  => $is_update,
         ]);
     }
 }

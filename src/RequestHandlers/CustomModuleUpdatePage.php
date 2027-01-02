@@ -93,7 +93,7 @@ class CustomModuleUpdatePage implements RequestHandlerInterface
             FlashMessages::addMessage($ex->getMessage(), 'danger');
         }
 
-        return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::module_update', [
+        return $this->viewResponse(CustomModuleManager::viewsNamespace() . '::module_catalog', [
             'title'                                           => I18N::translate('Custom Module Updates'),
             'custom_module_manager'                           => $custom_module_manager,
             'module_service'                                  => $module_service,
