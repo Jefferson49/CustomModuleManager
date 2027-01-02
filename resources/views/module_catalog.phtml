@@ -403,12 +403,12 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
 
             <!-- Small screens always show cards -->
             <div class="btn-group d-none d-md-inline-flex" role="group" aria-label="<?= e(I18N::translate('View')) ?>">
-                <input type="radio" class="btn-check" name="cmm-view" id="cmm-view-cards" value="cards" checked>
+                <input type="radio" class="btn-check" name="cmm-view" id="cmm-view-cards" value="cards">
                 <label class="btn btn-outline-secondary" for="cmm-view-cards" title="<?= e(I18N::translate('Cards')) ?>">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
                     <span class="visually-hidden"><?= I18N::translate('Cards') ?></span>
                 </label>
-                <input type="radio" class="btn-check" name="cmm-view" id="cmm-view-list" value="list">
+                <input type="radio" class="btn-check" name="cmm-view" id="cmm-view-list" value="list" checked>
                 <label class="btn btn-outline-secondary" for="cmm-view-list" title="<?= e(I18N::translate('List')) ?>">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="3" rx="1"/><rect x="1" y="7" width="14" height="3" rx="1"/><rect x="1" y="12" width="14" height="3" rx="1"/></svg>
                     <span class="visually-hidden"><?= I18N::translate('List') ?></span>
@@ -1034,7 +1034,7 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
         setColumns();
         apply();
     }));
-    setView(localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'cards');
+    setView(localStorage.getItem(VIEW_KEY) === 'cards' ? 'cards' : 'list');
     setColumns();
 
     const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
