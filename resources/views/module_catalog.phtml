@@ -237,7 +237,11 @@ foreach ($module_names as $module_name => $standard_module_name) {
     }
 
     $release_notes_url = '';
-    if ($action === CustomModuleManager::ACTION_UPDATE && $module_update_service instanceof PlatformModuleUpdate && $module_update_service->providesReleasesInRepository()) {
+    // Like the table: also for an ignored version, so that its update can be activated again in the release notes
+    if ($module !== null
+        && !in_array($target_version, [CustomModuleManager::VERSION_NOT_AVAILABLE, CustomModuleManager::VERSION_LATEST, ''], true)
+        && ($version_selected !== '' || CustomModuleManager::versionCompare($module_name, $latest_compatible_version, $current_version) > 0)
+        && $module_update_service instanceof PlatformModuleUpdate && $module_update_service->providesReleasesInRepository()) {
         $release_notes_url = route(ReleaseNotesModal::class, [
             'module_name'    => $module_name,
             'module_title'   => $module_title,
@@ -277,6 +281,7 @@ foreach ($module_names as $module_name => $standard_module_name) {
         'action_url'   => $action_url,
         'action_note'  => $action_note,
         'notes_url'    => $release_notes_url,
+        'is_ignored'   => $release_notes_url !== '' && $target_version === $ignore_version,
         'is_vesta'     => $module_update_service_name === VestaModuleUpdate::NAME,
         'screenshot'   => is_string($extra['screenshots'][0] ?? null) ? $extra['screenshots'][0] : '',
         'stars'        => (int) ($extra['stars'] ?? 0),
@@ -539,7 +544,7 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
                                 <dt class="col-5 fw-normal text-body-secondary"><?= I18N::translate('Latest Version') ?></dt>
                                 <dd class="col-7 mb-0">
                                     <?php if ($card['notes_url'] !== '') : ?>
-                                        <a href="#" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-wt-href="<?= e($card['notes_url']) ?>"><?= e($card['latest']) ?></a>
+                                        <a href="#" data-bs-toggle="modal" data-bs-backdrop="static" data-bs-target="#wt-ajax-modal" data-wt-href="<?= e($card['notes_url']) ?>"<?php if ($card['is_ignored']) : ?> class="link-secondary text-decoration-line-through" title="<?= e(I18N::translate('activate update for this version')) ?>"<?php endif ?>><?= e($card['latest']) ?></a>
                                     <?php else : ?>
                                         <?= e($card['latest']) ?>
                                     <?php endif ?>
