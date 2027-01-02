@@ -522,7 +522,7 @@ $head_columns = ['picture' => $list_columns['picture'], 'module' => I18N::transl
                                 <?php endif ?>
                             </div>
                             <div class="small text-body-secondary <?= $card['author'] !== '' ? '' : 'cmm-blank' ?>" data-col="author"><?= e($card['author']) ?></div>
-                            <p class="card-text small mb-0 cmm-desc" data-col="description"><?= strip_tags(substr($card['description'], 0, 300), '<b><i><em><strong><a>') ?></p>
+                            <p class="card-text small mb-0 cmm-desc" data-col="description"><?= e(html_entity_decode(strip_tags($card['description']))) ?></p>
                         </div>
                         <!-- Cards: categories, properties and actions always at the bottom; the free space is above them -->
                         <div class="d-flex flex-wrap gap-1 mt-auto pt-2" data-col="categories">
